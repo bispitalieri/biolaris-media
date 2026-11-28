@@ -190,7 +190,7 @@ jobs:
           releaseName: "Biolaris Media v__VERSION__"
           releaseDraft: true
           args: --target ${{ matrix.target }}
-          releaseAssetNamePattern: "[name]_[version]_[platform]-[arch].[ext]"
+          releaseAssetNamePattern: "biolaris-media_[version]_[platform]-[arch][ext]"
 
   publish:
     name: Publish GitHub release
@@ -219,7 +219,7 @@ jobs:
             exit 1
           fi
 
-          printf '\nFull Changelog: %s...%s\n' "$PREVIOUS_TAG" "$RELEASE_VERSION" >> release-notes.md
+          printf '\n[Full Changelog](https://github.com/%s/compare/%s...%s)\n' "$GITHUB_REPOSITORY" "$PREVIOUS_TAG" "$RELEASE_VERSION" >> release-notes.md
 
           echo "Extracted release notes for $VERSION:"
           cat release-notes.md

@@ -41,7 +41,7 @@ if (currentBranch?.trim() !== 'main') {
 }
 
 const status = run('git status --porcelain', { capture: true });
-if (status && status.trim()) {
+if (status?.trim()) {
   console.error('❌ Errore: il branch ha modifiche non commitate.');
   console.error('Esegui: git add . && git commit -m "msg" prima di rilasciare.');
   process.exit(1);
