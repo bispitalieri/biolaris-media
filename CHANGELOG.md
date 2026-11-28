@@ -1,9 +1,15 @@
+## [0.1.9] - 2026-11-28
+
+### 🐛 Bug Fixes
+
+- *(release)* Correct asset naming pattern and changelog URL in release workflow
 ## [0.1.8] - 2026-11-27
 
 ### ⚙️ Miscellaneous Tasks
 
 - *(release)* Slim validate job to signing checks and extend CI wait
 - *(release)* Add full changelog link to release notes
+- Release v0.1.8
 ## [0.1.7] - 2026-11-27
 
 ### 🐛 Bug Fixes
