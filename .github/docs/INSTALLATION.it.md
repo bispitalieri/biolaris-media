@@ -8,14 +8,14 @@ Scarica gli installer aggiornati da [GitHub Releases](https://github.com/bispita
 
 | Piattaforma | Pacchetto | Note |
 | --- | --- | --- |
-| Windows x64 | `.msi` o `.exe` | Avvia l’installer e segui le istruzioni. |
+| Windows x64 | `.exe` | Avvia l’installer e segui le istruzioni. |
 | macOS Apple silicon | `.dmg` `darwin-aarch64` | Apri l’immagine disco e installa Biolaris Media. |
 | macOS Intel | `.dmg` `darwin-x86_64` | Apri l’immagine disco e installa Biolaris Media. |
 | Linux x64 | `.AppImage`, `.deb` o `.rpm` | Avvia l’AppImage oppure installa il pacchetto con il gestore della tua distribuzione. |
 
 I nomi dei file includono versione e architettura; consulta gli asset della release desiderata invece di fare affidamento su un vecchio nome.
 
-Il workflow può pubblicare build macOS senza firma o notarizzazione Apple. macOS potrebbe mostrare un avviso all’apertura. Le build Windows e Linux sono per x64; non vengono pubblicati pacchetti Linux ARM64 o Windows ARM64.
+Le release macOS non sono firmate con un Apple Developer ID e non sono sottoposte a notarizzazione; macOS potrebbe mostrare un avviso all’apertura. Le build Windows e Linux sono per x64; non vengono pubblicati pacchetti Linux ARM64 o Windows ARM64.
 
 ## Primo avvio e connessione Internet
 
@@ -28,7 +28,7 @@ Il workflow può pubblicare build macOS senza firma o notarizzazione Apple. macO
 
 **L’installer non è adatto al mio computer.** Controlla l’architettura indicata nell’asset: `windows-x86_64`, `linux-x86_64`, `darwin-x86_64` (Intel) o `darwin-aarch64` (Apple silicon).
 
-**macOS avvisa che l’app non può essere verificata.** Alcune build possono essere non firmate perché la firma Apple è facoltativa. Procedi solo se hai scaricato l’app dalla pagina Releases ufficiale del repository e accetti l’avviso relativo alle app non firmate.
+**macOS avvisa che l’app non può essere verificata.** Le release non sono firmate con un Apple Developer ID e non sono notarizzate. Procedi solo se hai scaricato l’app dalla pagina Releases ufficiale del repository e accetti l’avviso.
 
 **Un file o un formato di output non è supportato.** L’estensione non garantisce che ogni codec o variante sia leggibile. Consulta la [guida a funzionalità e formati](FEATURES.it.md) e prova un formato alternativo supportato se il codec di origine non è compatibile.
 

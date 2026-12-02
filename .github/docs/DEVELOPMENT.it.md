@@ -31,9 +31,11 @@ Per compilare soltanto il frontend, esegui `npm run build`. Per creare il bundle
 
 ## Strumenti runtime
 
-Il downloader cerca prima un bundle runtime compatibile e verificato tramite checksum nella release `runtime-latest` di [bispitalieri/biolaris-runtime](https://github.com/bispitalieri/biolaris-runtime/releases). Se non è disponibile un bundle compatibile, lo script scarica e verifica singolarmente gli strumenti configurati. Il runtime include FFmpeg/FFprobe, ImageMagick, le utility Poppler e `yt-dlp`. I runtime Windows includono anche libvips, che l’app attuale non esegue.
+Il downloader cerca prima un bundle runtime compatibile e verificato tramite checksum nella prerelease pubblicata `runtime-latest` di [bispitalieri/biolaris-runtime](https://github.com/bispitalieri/biolaris-runtime/releases). Se non è disponibile un bundle compatibile, lo script scarica e verifica singolarmente gli strumenti configurati. Il runtime include FFmpeg/FFprobe, ImageMagick, le utility Poppler e `yt-dlp`. I runtime Windows includono anche libvips, che l’app attuale non esegue.
 
 Prima dei comandi di sviluppo o build Tauri, l’app prepara i soli binari per la piattaforma host in `src-tauri/binaries/runtime-current/`. Non includere nel repository i binari runtime scaricati.
+
+La finestra delle licenze usa il catalogo statico e specifico per piattaforma in `src-tauri/binaries/runtime-license-inventory.json`, incluso nell’app in fase di compilazione e indipendente dai bundle runtime scaricati. Aggiorna il catalogo quando cambiano i prodotti inclusi o le relative licenze note. Consulta gli [avvisi di terze parti](../THIRD_PARTY_NOTICES.md) prima di modificare le sorgenti runtime o pubblicare un bundle aggiornato.
 
 ## Panoramica dell’architettura
 

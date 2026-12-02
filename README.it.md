@@ -57,7 +57,7 @@
 
 Biolaris riunisce in un’unica applicazione desktop strumenti di uso quotidiano per file multimediali. Scegli uno strumento, aggiungi i file, configura le opzioni e segui l’avanzamento delle operazioni. Conversione ed elaborazione avvengono sul tuo computer: i file non vengono inviati a un servizio di conversione online.
 
-> **Stato del progetto:** Biolaris è in sviluppo attivo. I formati supportati variano in base allo strumento e ai codec inclusi. Non è stata pubblicata una roadmap.
+> **Stato delle release:** consulta la [pagina Releases](https://github.com/bispitalieri/biolaris-media/releases) per la versione attuale. I formati supportati variano in base allo strumento e ai codec inclusi; i limiti noti sono descritti nella [guida alle funzionalità](.github/docs/FEATURES.it.md).
 
 ## Anteprima
 
@@ -143,11 +143,13 @@ Scarica l’app dalla [pagina ufficiale GitHub Releases](https://github.com/bisp
 
 | Piattaforma | Pacchetti disponibili |
 | --- | --- |
-| Windows x64 | Installer `.msi` o `.exe` |
+| Windows x64 | Installer `.exe` |
 | macOS Apple silicon o Intel | `.dmg` |
 | Linux x64 | `.AppImage`, `.deb` o `.rpm` |
 
 Consulta le [istruzioni di installazione](.github/docs/INSTALLATION.it.md) per i dettagli sui pacchetti e la risoluzione dei problemi.
+
+Apri **Impostazioni → Componenti di terze parti** per consultare nomi, autori e identificatori delle licenze del runtime incluso nella tua build. Il catalogo viene generato con ogni asset runtime da [biolaris-runtime](https://github.com/bispitalieri/biolaris-runtime).
 
 ## Compilare dai sorgenti
 
@@ -170,7 +172,6 @@ Per creare una build desktop, esegui `npm run tauri:build`; per compilare solo i
 - [Guida per contribuire](.github/CONTRIBUTING.it.md)
 - [Politica di sicurezza](.github/SECURITY.it.md)
 - [Codice di condotta](.github/CODE_OF_CONDUCT.it.md)
-- [Avvisi sui runtime e sul modello di terze parti (in inglese)](.github/THIRD_PARTY_NOTICES.md)
 
 La documentazione è mantenuta in questo repository; Biolaris non ha un sito o un portale documentale separato.
 

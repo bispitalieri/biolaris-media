@@ -279,6 +279,7 @@ pub fn run() {
       commands::app_icon::create_app_icons,
       commands::remove_background::save_background_removed_png,
       commands::download_video::enqueue_video_download,
+      commands::runtime_licenses::get_runtime_licenses,
       available_parallelism
     ])
     .run(tauri::generate_context!())

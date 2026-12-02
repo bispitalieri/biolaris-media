@@ -219,7 +219,7 @@ jobs:
             exit 1
           fi
 
-          printf '\n[Full Changelog](https://github.com/%s/compare/%s...%s)\n' "$GITHUB_REPOSITORY" "$PREVIOUS_TAG" "$RELEASE_VERSION" >> release-notes.md
+          printf '\nFull Changelog [%s...%s](https://github.com/%s/compare/%s...%s)\n' "$PREVIOUS_TAG" "$RELEASE_VERSION" "$GITHUB_REPOSITORY" "$PREVIOUS_TAG" "$RELEASE_VERSION" >> release-notes.md
 
           echo "Extracted release notes for $VERSION:"
           cat release-notes.md

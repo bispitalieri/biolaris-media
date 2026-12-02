@@ -1,11 +1,11 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "identifier": "io.github.bspitalieri.biolaris-media",
+  "identifier": "io.github.bispitalieri.biolaris-media",
   "bundle": {
     "targets": ["deb", "rpm", "appimage"],
     "category": "Utility",
-    "shortDescription": "AI-powered media analysis and transcription tool",
-    "longDescription": "Biolaris Media is an AI-powered desktop application for analyzing, transcribing, and managing media files including images, videos, audio, and PDF documents. It leverages local AI models to provide intelligent media processing capabilities.",
+    "shortDescription": "Convert and organize media and PDF files locally.",
+    "longDescription": "A local desktop toolbox for converting and compressing media, working with images, and organizing PDF files.",
     "linux": {
       "deb": {
         "desktopTemplate": "packages/linux/Biolaris-Media.desktop"

@@ -1,0 +1,1854 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "name": "FFmpeg / FFprobe",
+      "author": "FFmpeg project contributors",
+      "license": "GPL-3.0-or-later",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "bzip2",
+      "author": "Julian Seward and contributors",
+      "license": "bzip2-1.0.6",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Chromaprint",
+      "author": "AcoustID and Chromaprint contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "dav1d",
+      "author": "VideoLAN and dav1d contributors",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "fontconfig",
+      "author": "Keith Packard and fontconfig contributors",
+      "license": "MIT-Modern-Variant",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "FreeType",
+      "author": "FreeType Project contributors",
+      "license": "FTL OR GPL-2.0-only",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "FriBidi",
+      "author": "FriBidi contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Game Music Emu",
+      "author": "Game Music Emu contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "HarfBuzz",
+      "author": "HarfBuzz contributors",
+      "license": "MIT-Modern-Variant",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "LAME",
+      "author": "LAME project contributors",
+      "license": "LGPL-2.0-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libaom",
+      "author": "Alliance for Open Media contributors",
+      "license": "BSD-2-Clause; AOM Patent License 1.0",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libass",
+      "author": "libass contributors",
+      "license": "ISC",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libbluray",
+      "author": "VideoLAN and libbluray contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libbs2b",
+      "author": "Boris Mikhaylov and contributors",
+      "license": "MIT",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libcaca",
+      "author": "Sam Hocevar and libcaca contributors",
+      "license": "WTFPL",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libcdio",
+      "author": "GNU libcdio contributors",
+      "license": "GPL-3.0-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libcdio-paranoia",
+      "author": "GNU libcdio-paranoia contributors",
+      "license": "GPL-3.0-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libdrm",
+      "author": "freedesktop.org and libdrm contributors",
+      "license": "MIT",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libmysofa",
+      "author": "libmysofa contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libqrencode",
+      "author": "FUKUCHI Kentaro and libqrencode contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "librist",
+      "author": "librist contributors",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "librsvg",
+      "author": "GNOME and librsvg contributors",
+      "license": "LGPL-2.0-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libsrt",
+      "author": "SRT Alliance contributors",
+      "license": "MPL-2.0",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libssh",
+      "author": "libssh contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libtheora",
+      "author": "Xiph.Org Foundation and contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libvorbis",
+      "author": "Xiph.Org Foundation and contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libvpx",
+      "author": "WebM Project contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libwebp",
+      "author": "Google and libwebp contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libxml2",
+      "author": "Daniel Veillard and libxml2 contributors",
+      "license": "MIT",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libzvbi",
+      "author": "zapping-vbi contributors",
+      "license": "GPL-2.0-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "OpenCORE-AMR",
+      "author": "The Android Open Source Project contributors",
+      "license": "Apache-2.0",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "OpenJPEG",
+      "author": "OpenJPEG contributors",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "OpenMPT",
+      "author": "OpenMPT contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "OpenSSL",
+      "author": "OpenSSL Project contributors",
+      "license": "Apache-2.0",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Opus",
+      "author": "Xiph.Org Foundation and contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "quirc",
+      "author": "Daniel Beer and quirc contributors",
+      "license": "ISC",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Rubber Band",
+      "author": "BreakFast Solutions Ltd. and contributors",
+      "license": "GPL-2.0-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "SoX Resampler (soxr)",
+      "author": "SoX Resampler contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Speex",
+      "author": "Xiph.Org Foundation and contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "SVT-AV1",
+      "author": "Alliance for Open Media contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "TwoLAME",
+      "author": "TwoLAME project contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "vid.stab",
+      "author": "Georg Martius and vid.stab contributors",
+      "license": "GPL-2.0-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "x264",
+      "author": "VideoLAN x264 contributors",
+      "license": "GPL-2.0-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "x265",
+      "author": "MulticoreWare and x265 contributors",
+      "license": "GPL-2.0-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "XCB",
+      "author": "X.Org Foundation and XCB contributors",
+      "license": "MIT",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "Xvid",
+      "author": "Xvid Solutions contributors",
+      "license": "GPL-2.0-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "XZ Utils / liblzma",
+      "author": "The Tukaani Project",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "zimg",
+      "author": "sekrit-twc and zimg contributors",
+      "license": "WTFPL",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "zlib",
+      "author": "Jean-loup Gailly and Mark Adler",
+      "license": "Zlib",
+      "dependencyOf": "FFmpeg / FFprobe",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Poppler utilities",
+      "author": "Poppler contributors",
+      "license": "GPL-2.0-or-later; GPL-2.0-only; GPL-3.0-only",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Cairo",
+      "author": "Cairo contributors",
+      "license": "MPL-1.1",
+      "dependencyOf": "Poppler utilities",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Expat",
+      "author": "Expat project contributors",
+      "license": "MIT",
+      "dependencyOf": "Poppler utilities",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "fontconfig",
+      "author": "Keith Packard and fontconfig contributors",
+      "license": "MIT-Modern-Variant",
+      "dependencyOf": "Poppler utilities",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "FreeType",
+      "author": "FreeType Project contributors",
+      "license": "FTL OR GPL-2.0-only",
+      "dependencyOf": "Poppler utilities",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libcurl",
+      "author": "Daniel Stenberg and curl contributors",
+      "license": "curl",
+      "dependencyOf": "Poppler utilities",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libjpeg-turbo",
+      "author": "D. R. Commander and libjpeg-turbo contributors",
+      "license": "BSD-3-Clause; IJG; Zlib",
+      "dependencyOf": "Poppler utilities",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Little CMS",
+      "author": "Marti Maria and Little CMS contributors",
+      "license": "MIT",
+      "dependencyOf": "Poppler utilities",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "mbedTLS",
+      "author": "TrustedFirmware.org and mbedTLS contributors",
+      "license": "Apache-2.0 OR GPL-2.0-or-later",
+      "dependencyOf": "Poppler utilities",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "OpenJPEG",
+      "author": "OpenJPEG contributors",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "Poppler utilities",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "OpenSSL",
+      "author": "OpenSSL Project contributors",
+      "license": "Apache-2.0",
+      "dependencyOf": "Poppler utilities",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Poppler CMaps and encoding data",
+      "author": "Adobe Systems Incorporated and other contributors",
+      "license": "Adobe-2006; multiple",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ],
+      "dependencyOf": "Poppler utilities"
+    },
+    {
+      "name": "ImageMagick",
+      "author": "ImageMagick Studio LLC",
+      "license": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "AOM",
+      "author": "Alliance for Open Media",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Brotli",
+      "author": "Brotli Authors",
+      "license": "MIT",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "bzip2",
+      "author": "Julian Seward and contributors",
+      "license": "bzip2-1.0.6",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Cairo",
+      "author": "Cairo contributors",
+      "license": "MPL-1.1",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "Cairo",
+      "author": "Cairo library",
+      "license": "MPL-1.1",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "DjVuLibre",
+      "author": "DjVuLibre contributors",
+      "license": "GPL-2.0-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "FFTW",
+      "author": "FFTW authors and contributors",
+      "license": "GPL-2.0-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "fontconfig",
+      "author": "Keith Packard and fontconfig contributors",
+      "license": "MIT-Modern-Variant",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "fontconfig",
+      "author": "Keith Packard",
+      "license": "MIT-Modern-Variant",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "FreeType",
+      "author": "FreeType Project contributors",
+      "license": "FTL OR GPL-2.0-only",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "FreeType",
+      "author": "David Turner, Robert Wilhelm, Werner Lemberg and contributors",
+      "license": "FTL",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "FriBidi",
+      "author": "Sharif FarsiWeb, Inc. and contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "GdkPixbuf",
+      "author": "GNOME contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "GLib",
+      "author": "GNOME contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "HarfBuzz",
+      "author": "HarfBuzz contributors",
+      "license": "MIT-Modern-Variant",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Imath",
+      "author": "Contributors to the OpenEXR Project",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "JBIG-KIT",
+      "author": "Markus Kuhn and JBIG-KIT contributors",
+      "license": "GPL-2.0-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libcroco",
+      "author": "Dodji Seketeli",
+      "license": "LGPL-2.0-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libde265",
+      "author": "Struktur AG",
+      "license": "LGPL-3.0-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libffi",
+      "author": "Anthony Green and contributors",
+      "license": "MIT",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libheif",
+      "author": "struktur AG and libheif contributors",
+      "license": "LGPL-3.0-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libheif",
+      "author": "struktur AG",
+      "license": "LGPL-3.0-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libhwy (Highway)",
+      "author": "Google LLC",
+      "license": "Apache-2.0",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libjpeg-turbo",
+      "author": "libjpeg-turbo contributors",
+      "license": "IJG AND BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libjpeg-turbo",
+      "author": "D. R. Commander",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libjxl",
+      "author": "JPEG XL Project contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libjxl",
+      "author": "The JPEG XL Project",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "liblqr",
+      "author": "Carlo Baldassi",
+      "license": "LGPL-3.0-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libltdl",
+      "author": "GNU Libtool contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libpng",
+      "author": "libpng authors",
+      "license": "libpng-2.0",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libpng",
+      "author": "The PNG Development Group",
+      "license": "libpng-2.0",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libraqm",
+      "author": "Information Technology Authority (ITA) and contributors",
+      "license": "MIT",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "FriBidi",
+      "author": "FriBidi contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "libraqm",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "FriBidi",
+      "author": "Sharif FarsiWeb, Inc. and contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "libraqm",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "HarfBuzz",
+      "author": "HarfBuzz contributors",
+      "license": "MIT-Modern-Variant",
+      "dependencyOf": "libraqm",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libraqm",
+      "author": "Information Technology Authority (ITA)",
+      "license": "MIT",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "LibRaw",
+      "author": "LibRaw contributors",
+      "license": "LGPL-2.1-only OR CDDL-1.0",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "LibRaw",
+      "author": "LibRaw LLC",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "librsvg",
+      "author": "GNOME and librsvg contributors",
+      "license": "LGPL-2.0-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "librsvg",
+      "author": "GNOME contributors",
+      "license": "LGPL-2.0-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "LibTIFF",
+      "author": "LibTIFF contributors",
+      "license": "libtiff",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "LibTIFF",
+      "author": "Silicon Graphics, Inc.",
+      "license": "libtiff",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libultrahdr",
+      "author": "Google and libultrahdr contributors",
+      "license": "MIT",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libwebp",
+      "author": "Google and libwebp contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libwebp",
+      "author": "Google Inc.",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libwmf",
+      "author": "libwmf contributors",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libxml2",
+      "author": "Daniel Veillard and libxml2 contributors",
+      "license": "MIT",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "libxml2",
+      "author": "Daniel Veillard",
+      "license": "MIT",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libzip",
+      "author": "Dieter Baron and Thomas Klausner",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Little CMS",
+      "author": "Marti Maria and Little CMS contributors",
+      "license": "MIT",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "Little CMS",
+      "author": "Marti Maria",
+      "license": "MIT",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "OpenEXR",
+      "author": "Academy Software Foundation and OpenEXR contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "OpenEXR",
+      "author": "Contributors to the OpenEXR Project",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "OpenH264",
+      "author": "Cisco Systems Inc.",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "OpenJPEG",
+      "author": "OpenJPEG contributors",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "OpenJPEG",
+      "author": "Communications and Remote Sensing Lab",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "OpenJPH",
+      "author": "Aous Naman",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Pango",
+      "author": "GNOME and Pango contributors",
+      "license": "LGPL-2.0-only",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "Pango",
+      "author": "Red Hat Software",
+      "license": "LGPL-2.0-only",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Pixman",
+      "author": "Pixman contributors",
+      "license": "MIT",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "X.Org X11 libraries",
+      "author": "X.Org Foundation contributors",
+      "license": "MIT",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "XZ Utils / liblzma",
+      "author": "The Tukaani Project",
+      "license": "LGPL-2.1-or-later",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "zlib",
+      "author": "Jean-loup Gailly and Mark Adler",
+      "license": "Zlib",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "zlib",
+      "author": "Mark Adler",
+      "license": "Zlib",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "zstd",
+      "author": "Meta Platforms, Inc. and contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "zstd",
+      "author": "Meta Platforms, Inc. and affiliates",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "ImageMagick",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "yt-dlp executable",
+      "author": "yt-dlp contributors",
+      "license": "GPL-3.0-or-later",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Brotli",
+      "author": "Brotli Authors",
+      "license": "MIT",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "certifi",
+      "author": "Kenneth Reitz and certifi contributors",
+      "license": "MPL-2.0",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "curl-cffi",
+      "author": "lexiforest and curl-cffi contributors",
+      "license": "MIT",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "cffi",
+      "author": "Armin Rigo, Maciej Fijalkowski and cffi contributors",
+      "license": "MIT",
+      "dependencyOf": "curl-cffi",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "pycparser",
+      "author": "Eli Bendersky and pycparser contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "cffi",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Mutagen",
+      "author": "Christof Hoene and Mutagen contributors",
+      "license": "GPL-2.0-or-later",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "pycryptodomex",
+      "author": "Legrandin and PyCryptodome contributors",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "PyInstaller bootloader",
+      "author": "PyInstaller contributors",
+      "license": "GPL-2.0-or-later WITH Bootloader-exception",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "Python runtime",
+      "author": "Python Software Foundation and Python contributors",
+      "license": "PSF-2.0",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "requests",
+      "author": "Python Software Foundation and requests contributors",
+      "license": "Apache-2.0",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "charset-normalizer",
+      "author": "Olivier Meunier and contributors",
+      "license": "MIT",
+      "dependencyOf": "requests",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "idna",
+      "author": "Kim Davies and idna contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "requests",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "urllib3",
+      "author": "urllib3 contributors",
+      "license": "MIT",
+      "dependencyOf": "requests",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "secretstorage",
+      "author": "SecretStorage contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "jeepney",
+      "author": "Thomas Kluyver and jeepney contributors",
+      "license": "MIT",
+      "dependencyOf": "secretstorage",
+      "targets": [
+        "x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "name": "websockets",
+      "author": "websockets contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "yt-dlp core",
+      "author": "yt-dlp contributors",
+      "license": "Unlicense",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "yt-dlp-ejs",
+      "author": "yt-dlp contributors",
+      "license": "Unlicense",
+      "dependencyOf": "yt-dlp executable",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "astring",
+      "author": "yt-dlp/ejs contributors",
+      "license": "MIT",
+      "dependencyOf": "yt-dlp-ejs",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "meriyah",
+      "author": "yt-dlp/ejs contributors",
+      "license": "ISC",
+      "dependencyOf": "yt-dlp-ejs",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    },
+    {
+      "name": "libvips",
+      "author": "libvips contributors",
+      "license": "LGPL-2.1-or-later",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "AOM",
+      "author": "Alliance for Open Media contributors",
+      "license": "BSD-2-Clause; AOM Patent License 1.0",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Cairo",
+      "author": "Cairo contributors",
+      "license": "MPL-1.1",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "cgif",
+      "author": "cgif contributors",
+      "license": "MIT",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Expat",
+      "author": "Expat project contributors",
+      "license": "MIT",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "fontconfig",
+      "author": "Keith Packard and fontconfig contributors",
+      "license": "MIT-Modern-Variant",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "FreeType",
+      "author": "FreeType Project contributors",
+      "license": "FTL",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "FriBidi",
+      "author": "FriBidi contributors",
+      "license": "LGPL-3.0-or-later",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "GLib",
+      "author": "GNOME contributors",
+      "license": "LGPL-3.0-or-later",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "HarfBuzz",
+      "author": "HarfBuzz contributors",
+      "license": "MIT",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Highway",
+      "author": "Google LLC",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libarchive",
+      "author": "libarchive contributors",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libexif",
+      "author": "libexif contributors",
+      "license": "LGPL-3.0-or-later",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libffi",
+      "author": "Anthony Green and contributors",
+      "license": "MIT",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libheif",
+      "author": "struktur AG and libheif contributors",
+      "license": "LGPL-3.0-or-later",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libimagequant",
+      "author": "libimagequant contributors",
+      "license": "BSD-2-Clause",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libpng",
+      "author": "The PNG Development Group",
+      "license": "libpng-2.0",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "librsvg",
+      "author": "GNOME and librsvg contributors",
+      "license": "LGPL-3.0-or-later",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "LibTIFF",
+      "author": "LibTIFF contributors",
+      "license": "libtiff",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libultrahdr",
+      "author": "Google and libultrahdr contributors",
+      "license": "MIT",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libwebp",
+      "author": "Google and libwebp contributors",
+      "license": "BSD-3-Clause",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "libxml2",
+      "author": "Daniel Veillard and libxml2 contributors",
+      "license": "MIT",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Little CMS",
+      "author": "Marti Maria and Little CMS contributors",
+      "license": "MIT",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "mozjpeg",
+      "author": "Mozilla and mozjpeg contributors",
+      "license": "Zlib; IJG; BSD-3-Clause",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Pango",
+      "author": "GNOME and Pango contributors",
+      "license": "LGPL-3.0-or-later",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "Pixman",
+      "author": "Pixman contributors",
+      "license": "MIT",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "proxy-libintl",
+      "author": "Frida contributors",
+      "license": "LGPL-3.0-or-later",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "zlib-ng",
+      "author": "zlib-ng contributors",
+      "license": "Zlib",
+      "dependencyOf": "libvips",
+      "targets": [
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    {
+      "name": "BiRefNet Lite 512 model",
+      "author": "ZhengPeng; Studio Ludens V.O.F.",
+      "license": "MIT",
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin"
+      ]
+    }
+  ]
+}

@@ -8,14 +8,14 @@ Get the current installers from [GitHub Releases](https://github.com/bispitalier
 
 | Platform | Package | Notes |
 | --- | --- | --- |
-| Windows x64 | `.msi` or `.exe` | Run the installer and follow its prompts. |
+| Windows x64 | `.exe` | Run the installer and follow its prompts. |
 | macOS Apple silicon | `darwin-aarch64` `.dmg` | Open the disk image and install Biolaris Media. |
 | macOS Intel | `darwin-x86_64` `.dmg` | Open the disk image and install Biolaris Media. |
 | Linux x64 | `.AppImage`, `.deb`, or `.rpm` | Run the AppImage or install the package using your distribution's package manager. |
 
 Release filenames include the version and target architecture; consult each release's asset list rather than relying on an old filename.
 
-The release workflow can publish macOS builds without Apple signing/notarization. macOS may warn when opening an unsigned app. Windows and Linux builds are produced for x64; Linux ARM64 and Windows ARM64 packages are not published.
+macOS releases are not signed with an Apple Developer ID and are not notarized; macOS may warn when opening the app. Windows and Linux builds are produced for x64; Linux ARM64 and Windows ARM64 packages are not published.
 
 ## First use and network requirements
 
@@ -28,7 +28,7 @@ The release workflow can publish macOS builds without Apple signing/notarization
 
 **The installer does not match my computer.** Check the release asset's target: `windows-x86_64`, `linux-x86_64`, `darwin-x86_64` (Intel), or `darwin-aarch64` (Apple silicon).
 
-**macOS warns that the app cannot be verified.** Some release builds are unsigned because Apple signing is optional. Only proceed if you downloaded the app from this repository's official Releases page and accept the unsigned-build warning.
+**macOS warns that the app cannot be verified.** Releases are not signed with an Apple Developer ID or notarized. Only proceed if you downloaded the app from this repository's official Releases page and accept the warning.
 
 **A file or output format is rejected.** Format labels are not a guarantee that every codec or variant is readable. Check the [feature and format reference](FEATURES.md); try a supported alternative if the source file uses an unsupported codec.
 

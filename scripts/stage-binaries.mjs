@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import {cp, mkdir, readFile, rm, stat} from "node:fs/promises";
+import {cp, mkdir, readFile, rm, stat, writeFile} from "node:fs/promises";
 import {dirname, join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {spawnSync} from "node:child_process";
@@ -38,13 +38,17 @@ async function main() {
   if (manifest.schemaVersion !== 2 || manifest.targetTriple !== target || !Array.isArray(manifest.tools)) {
     throw new Error("Manifest runtime non valido per il target " + target + ".");
   }
-
   const sourceStats = await stat(sourceDir);
   if (!sourceStats.isDirectory()) throw new Error("Runtime non trovato: " + sourceDir);
   await rm(stageRoot, {recursive: true, force: true});
   await mkdir(stageRoot, {recursive: true});
   const stagedDir = join(stageRoot, target);
   await cp(sourceDir, stagedDir, {recursive: true, force: false});
+  await rm(join(stagedDir, "runtime-license-inventory.json"), {force: true});
+  const stagedManifestPath = join(stagedDir, "runtime-manifest.json");
+  const stagedManifest = JSON.parse(await readFile(stagedManifestPath, "utf8"));
+  delete stagedManifest.licenseInventory;
+  await writeFile(stagedManifestPath, JSON.stringify(stagedManifest, null, 2) + "\n");
 
   const executableExtension = target.startsWith("x86_64-pc-windows") ? ".exe" : "";
   const aliases = [["ffprobe", "ffmpeg"], ["convert", "magick"], ["pdfunite", "pdftoppm"]];

@@ -2,17 +2,17 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Biolaris Media",
   "version": "0.1.9",
-  "identifier": "io.github.bspitalieri.biolaris-media",
+  "identifier": "io.github.bispitalieri.biolaris-media",
   "bundle": {
     "active": true,
-    "longDescription": "Biolaris Media",
-    "shortDescription": "Biolaris Media",
+    "longDescription": "A local desktop toolbox for converting and compressing media, working with images, and organizing PDF files.",
+    "shortDescription": "Convert and organize media and PDF files locally.",
     "publisher": "Biolaris Media",
-    "copyright": "AGPL-3.0-only",
-    "category": "DeveloperTool",
+    "license": "AGPL-3.0-only",
+    "licenseFile": "../LICENSE",
+    "category": "Utility",
     "resources": {
-      "binaries/runtime-current/": "runtime/",
-      "../.github/THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md"
+      "binaries/runtime-current/": "runtime/"
     },
     "icon": [
       "icons/32x32.png",

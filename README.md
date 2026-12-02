@@ -59,7 +59,7 @@
 
 Biolaris brings everyday media and file utilities into one desktop app. Choose a tool, add files, adjust its options, and follow the job as it runs. Conversion and processing happen on your computer; files are not sent to a hosted conversion service.
 
-> **Project status:** Biolaris is under active development. Format support varies by tool and bundled codecs. No formal roadmap is published.
+> **Release status:** Check the [Releases page](https://github.com/bispitalieri/biolaris-media/releases) for the current version. Format support varies by tool and bundled codecs; known limits are listed in the [feature reference](.github/docs/FEATURES.md).
 
 ## Preview
 
@@ -145,11 +145,13 @@ Download from the [official GitHub Releases page](https://github.com/bispitalier
 
 | Platform | Release packages |
 | --- | --- |
-| Windows x64 | `.msi` or `.exe` installer |
+| Windows x64 | `.exe` installer |
 | macOS Apple silicon or Intel | `.dmg` |
 | Linux x64 | `.AppImage`, `.deb`, or `.rpm` |
 
 See [installation instructions](.github/docs/INSTALLATION.md) for package notes and troubleshooting.
+
+Open **Settings → Third-party components** to view the names, authors, and license identifiers for the runtime included with your build. The catalog is generated with each runtime asset by [biolaris-runtime](https://github.com/bispitalieri/biolaris-runtime).
 
 ## Build from source
 
@@ -172,7 +174,6 @@ Create a desktop build with `npm run tauri:build`; build only the frontend with 
 - [Contributing guide](.github/CONTRIBUTING.md)
 - [Security policy](.github/SECURITY.md)
 - [Code of Conduct](.github/CODE_OF_CONDUCT.md)
-- [Third-party runtime and model notices](.github/THIRD_PARTY_NOTICES.md)
 
 Documentation is maintained in this repository; Biolaris has no separate website or documentation portal.
 

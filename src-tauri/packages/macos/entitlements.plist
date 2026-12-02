@@ -6,7 +6,7 @@
     <false/>
     <key>com.apple.security.application-groups</key>
     <array>
-        <string>io.github.bspitalieri.biolaris-media</string>
+        <string>io.github.bispitalieri.biolaris-media</string>
     </array>
     <key>com.apple.security.inherit</key>
     <true/>
