@@ -5,12 +5,8 @@
     "windows",
     "linux"
   ],
-  "windows": [
-    "main",
-    "settings"
-  ],
+  "windows": ["main"],
   "permissions": [
-    "autostart:default",
     "updater:default",
     "process:allow-restart",
     "shell:allow-open"

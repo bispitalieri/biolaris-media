@@ -10,4 +10,6 @@ Usa **Report a vulnerability** nella scheda Security del repository per contatta
 
 Se la segnalazione privata di GitHub non è disponibile, usa i recapiti indicati nel [profilo GitHub del maintainer del progetto](https://github.com/bispitalieri) per contattare un maintainer in privato. Non condividere dettagli sensibili in pubblico.
 
-Biolaris Media è ancora in sviluppo. Le versioni precedenti potrebbero non ricevere correzioni di sicurezza.
+Biolaris Media segue un modello di rilascio continuo e incrementale. Le correzioni di sicurezza vengono distribuite nelle release successive e gli utenti possono aggiornare la versione installata fino all'ultima disponibile, anche passando da una versione principale all'altra (per esempio da 1.x.x a 2.x.x). Il progetto non mantiene rami separati con supporto per le diverse versioni principali: installa l'ultima release per ricevere le correzioni disponibili.
+
+Le versioni per macOS sono distribuite senza firma Apple Developer ID né notarizzazione. Scaricale solo dalla pagina ufficiale delle [release su GitHub](https://github.com/bispitalieri/biolaris-media/releases) e consulta le istruzioni d'installazione prima di aprirle.

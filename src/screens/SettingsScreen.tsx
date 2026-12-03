@@ -92,12 +92,6 @@ export function SettingsScreen() {
     }
   }, [updateSettings]);
 
-  useEffect(() => {
-    if (isTauri()) {
-      void getCurrentWindow().setDecorations(false);
-    }
-  }, []);
-
   const updateGeneral = (patch: Partial<AppSettings['general']>) => {
     updateSettings((current) => ({...current, general: {...current.general, ...patch}}));
   };

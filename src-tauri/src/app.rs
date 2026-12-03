@@ -184,7 +184,7 @@ fn open_settings_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
       .title("Biolaris Media — Settings")
       .inner_size(940.0, 780.0)
       .min_inner_size(800.0, 620.0)
-      .decorations(false)
+      .decorations(true)
       .center()
       .build()
   {

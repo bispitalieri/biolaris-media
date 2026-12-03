@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Biolaris Media",
-  "version": "0.1.9",
+  "version": "1.0.0",
   "identifier": "io.github.bispitalieri.biolaris-media",
   "bundle": {
     "active": true,
@@ -45,7 +45,6 @@
       "assetProtocol": {
         "enable": true,
         "scope": {
-          "allow": ["$APPDATA/**", "$DOWNLOAD/**", "$DESKTOP/**", "$DOCUMENTS/**", "$VIDEO/**", "$AUDIO/**", "$PICTURE/**"],
           "requireLiteralLeadingDot": true
         }
       },

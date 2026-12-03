@@ -6,33 +6,8 @@
   "permissions": [
     "core:default",
     "core:webview:allow-create-webview-window",
-    "dialog:default",
     "dialog:allow-open",
-    "fs:default",
-    "fs:read-dirs",
-    "fs:allow-read-file",
-    "fs:allow-read-dir",
-    "fs:allow-read",
-    "fs:allow-write-file",
-    "fs:allow-write",
-    "fs:allow-copy-file",
-    "fs:allow-mkdir",
-    "fs:allow-remove",
-    "fs:allow-rename",
-    "fs:allow-exists",
-    {
-      "identifier": "fs:scope",
-      "allow": [
-        { "path": "$APPDATA/**" },
-        { "path": "$DOWNLOAD/**" },
-        { "path": "$DESKTOP/**" },
-        { "path": "$DOCUMENTS/**" },
-        { "path": "$PICTURE/**" },
-        { "path": "$VIDEO/**" },
-        { "path": "$AUDIO/**" },
-        { "path": "$TEMP/**" }
-      ]
-    },
-    "notification:default"
+    "fs:deny-default",
+    "fs:allow-read-file"
   ]
 }
