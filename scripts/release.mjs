@@ -7,7 +7,7 @@
 // 3. Aggiorna il CHANGELOG
 // 4. Commit di tutte le modifiche
 // 5. Crea il tag di release
-// 6. Si ferma prima del push — l'utente deve eseguire manualmente git push && git push --tags
+// 6. Si ferma prima del push — l'utente deve eseguire manualmente git push --follow-tags
 
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -85,8 +85,18 @@ try {
 }
 console.log('\n✅ CHANGELOG.md aggiornato.');
 
-// --- Step 5: Commit ---
 const tag = `v${newVersion}`;
+const releaseNotes = readFileSync(join(rootDir, 'CHANGELOG.md'), 'utf8')
+  .split(/(?=^## \[)/m)
+  .find((section) => section.startsWith(`## [${newVersion}]`))
+  ?.trim();
+
+if (!releaseNotes) {
+  console.error(`❌ Errore: note di rilascio non trovate per ${tag} in CHANGELOG.md.`);
+  process.exit(1);
+}
+
+// --- Step 5: Commit ---
 const commitMessage = `chore: release ${tag}`;
 console.log(`\n📦 Commit delle modifiche...\n`);
 
@@ -96,7 +106,10 @@ console.log(`✅ Commit creato: ${commitMessage}\n`);
 
 // --- Step 6: Crea il tag ---
 console.log(`🏷️  Creazione del tag ${tag}...\n`);
-run(`git tag ${tag}`);
+execSync(`git tag -a ${tag} -F -`, {
+  cwd: rootDir,
+  input: `${releaseNotes}\n`,
+});
 console.log(`✅ Tag ${tag} creato.\n`);
 
 // --- Riepilogo ---
@@ -112,7 +125,7 @@ console.log(`    - Tag: ${tag}`);
 console.log();
 console.log('  Per pubblicare la release, esegui manualmente:');
 console.log();
-console.log(`    git push && git push --tags`);
+console.log(`    git push --follow-tags`);
 console.log();
 console.log('  Il workflow release.yml partirà automaticamente sul tag.');
 console.log();
