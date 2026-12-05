@@ -6,6 +6,7 @@ import {useTranslation} from 'react-i18next';
 import {openSettingsWindow} from '../lib/windows';
 import {useUpdater} from '../lib/updater';
 import packageJson from '../../package.json';
+import appIcon from '../../src-tauri/icons/icon.png';
 
 const Sidebar = () => {
   const {t} = useTranslation();
@@ -14,7 +15,7 @@ const Sidebar = () => {
   return (
     <aside className="sticky top-0 flex h-screen min-h-0 w-64 shrink-0 flex-col overflow-hidden border-r border-zinc-800 bg-zinc-950">
       <div className="flex shrink-0 items-center gap-3 px-6 py-6">
-        <div className="grid h-10 w-10 place-items-center rounded-xl bg-violet-600 font-bold">B</div>
+        <img src={appIcon} alt="" className="h-10 w-10 rounded-xl object-contain" />
         <div>
           <h1 className="text-lg font-bold tracking-tight">Biolaris Media</h1>
           <p className="text-xs text-zinc-500">{t('local')}</p>
