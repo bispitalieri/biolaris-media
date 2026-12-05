@@ -168,7 +168,7 @@ fn build_native_menu<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> tauri::Res
   }
 }
 
-fn open_settings_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
+fn show_settings_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
   if let Some(window) = app.get_webview_window("settings") {
     if let Err(error) = window.show() {
       tracing::error!("{}", crate::t!("app.error.show_settings", error = error.to_string()));
@@ -190,6 +190,11 @@ fn open_settings_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
   {
     tracing::error!("{}", crate::t!("app.error.open_settings", error = error.to_string()));
   }
+}
+
+#[tauri::command]
+fn open_settings_window(app: tauri::AppHandle) {
+  show_settings_window(&app);
 }
 
 pub fn run() {
@@ -218,7 +223,7 @@ pub fn run() {
     .on_menu_event(|app, event| {
       match event.id().0.as_str() {
         "open-settings" => {
-          open_settings_window(app);
+          show_settings_window(app);
         }
         "refresh" => {
           if let Some(window) = app.get_webview_window("main") {
@@ -229,16 +234,16 @@ pub fn run() {
           // Navigation: find the route associated with the menu ID
           #[allow(clippy::type_complexity)]
           let all_items: &[&[(&str, Option<&str>, &str, &str)]] = &[
-              FILE_MENU_MEDIA, FILE_MENU_AUDIO, FILE_MENU_PDF,
+            FILE_MENU_MEDIA, FILE_MENU_AUDIO, FILE_MENU_PDF,
           ];
           let route = all_items.iter().flat_map(|items| items.iter()).find_map(
-              |(_label, _shortcut, id, route)| {
-                  if event.id().0.as_str() == *id {
-                      Some(*route)
-                  } else {
-                      None
-                  }
+            |(_label, _shortcut, id, route)| {
+              if event.id().0.as_str() == *id {
+                Some(*route)
+              } else {
+                None
               }
+            }
           );
 
           if let Some(route) = route {
@@ -280,7 +285,8 @@ pub fn run() {
       commands::remove_background::save_background_removed_png,
       commands::download_video::enqueue_video_download,
       commands::runtime_licenses::get_runtime_licenses,
-      available_parallelism
+      available_parallelism,
+      open_settings_window
     ])
     .run(tauri::generate_context!())
     .unwrap_or_else(|error| {
