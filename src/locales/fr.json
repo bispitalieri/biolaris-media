@@ -299,6 +299,8 @@
     "runtimeLicensesLoadError": "Les informations de licence du runtime sont indisponibles.",
     "runtimeLicensesEmpty": "Aucune licence n'est disponible pour cette plateforme.",
     "runtimeLicensesClose": "Fermer les informations de licence",
+    "runtimeLicensesShowDependencies": "Afficher les dépendances",
+    "runtimeLicensesHideDependencies": "Masquer les dépendances",
     "licenseNoticeCopyright": "Copyright © 2026 Contributeurs de Biolaris.",
     "licenseNoticeTerms": "Ce programme est fourni sans garantie et est licencié sous la licence GNU AGPL v3. Vous pouvez le redistribuer et le modifier selon ces termes.",
     "licenseNoticeLink": "Voir la licence",

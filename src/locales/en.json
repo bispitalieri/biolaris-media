@@ -306,6 +306,8 @@
     "runtimeLicensesLoadError": "Runtime license information is not available.",
     "runtimeLicensesEmpty": "No license entries are available for this platform.",
     "runtimeLicensesClose": "Close license information",
+    "runtimeLicensesShowDependencies": "Show dependencies",
+    "runtimeLicensesHideDependencies": "Hide dependencies",
     "licenseNoticeCopyright": "Copyright © 2026 Biolaris contributors.",
     "licenseNoticeTerms": "This program is provided without warranty and is licensed under the GNU AGPL v3. You may redistribute and modify it under those terms.",
     "licenseNoticeLink": "View the license",

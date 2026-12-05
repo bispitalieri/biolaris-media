@@ -206,10 +206,9 @@ fn show_runtime_licenses_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) ->
 
   WebviewWindowBuilder::new(app, "licenses", WebviewUrl::App("/licenses?window=licenses".into()))
     .title("Biolaris Media — Runtime licenses")
-    .inner_size(900.0, 700.0)
-    .min_inner_size(640.0, 480.0)
-    .resizable(true)
-    .center()
+    .inner_size(900.0, 480.0)
+    .min_inner_size(640.0, 380.0)
+    .resizable(false)
     .build()
     .map(|_| ())
 }
