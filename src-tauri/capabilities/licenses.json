@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "licenses-capability",
+  "description": "Permessi essenziali per la finestra delle licenze runtime",
+  "windows": ["licenses"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-close"
+  ]
+}

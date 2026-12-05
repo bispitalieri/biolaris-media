@@ -297,6 +297,7 @@
     "settingsRuntimeLicenses": "Third-party components",
     "settingsRuntimeLicensesDescription": "View the names, authors, and license identifiers for runtime components included with this app.",
     "settingsShowRuntimeLicenses": "View licenses",
+    "settingsRuntimeLicensesOpenError": "Could not open the runtime licenses window.",
     "runtimeLicensesTitle": "Runtime licenses",
     "runtimeLicensesName": "Name",
     "runtimeLicensesAuthor": "Author",

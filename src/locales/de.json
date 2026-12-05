@@ -290,6 +290,7 @@
     "settingsRuntimeLicenses": "Komponenten von Drittanbietern",
     "settingsRuntimeLicensesDescription": "Namen, Autoren und Lizenzkennungen der mitgelieferten Laufzeitkomponenten anzeigen.",
     "settingsShowRuntimeLicenses": "Lizenzen anzeigen",
+    "settingsRuntimeLicensesOpenError": "Das Fenster mit den Laufzeitlizenzen konnte nicht geöffnet werden.",
     "runtimeLicensesTitle": "Laufzeitlizenzen",
     "runtimeLicensesName": "Name",
     "runtimeLicensesAuthor": "Autor",

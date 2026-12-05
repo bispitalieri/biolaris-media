@@ -197,6 +197,28 @@ fn open_settings_window(app: tauri::AppHandle) {
   show_settings_window(&app);
 }
 
+fn show_runtime_licenses_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> tauri::Result<()> {
+  if let Some(window) = app.get_webview_window("licenses") {
+    window.show()?;
+    window.set_focus()?;
+    return Ok(());
+  }
+
+  WebviewWindowBuilder::new(app, "licenses", WebviewUrl::App("/licenses?window=licenses".into()))
+    .title("Biolaris Media — Runtime licenses")
+    .inner_size(900.0, 700.0)
+    .min_inner_size(640.0, 480.0)
+    .resizable(true)
+    .center()
+    .build()
+    .map(|_| ())
+}
+
+#[tauri::command]
+fn open_runtime_licenses_window(app: tauri::AppHandle) -> Result<(), String> {
+  show_runtime_licenses_window(&app).map_err(|error| error.to_string())
+}
+
 pub fn run() {
   let subscriber = tracing_subscriber::registry()
     .with(tracing_subscriber::fmt::layer())
@@ -286,7 +308,8 @@ pub fn run() {
       commands::download_video::enqueue_video_download,
       commands::runtime_licenses::get_runtime_licenses,
       available_parallelism,
-      open_settings_window
+      open_settings_window,
+      open_runtime_licenses_window
     ])
     .run(tauri::generate_context!())
     .unwrap_or_else(|error| {

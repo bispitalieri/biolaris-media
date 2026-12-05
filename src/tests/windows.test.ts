@@ -1,6 +1,6 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {invoke, isTauri} from '@tauri-apps/api/core';
-import {openSettingsWindow} from '../lib/windows';
+import {openRuntimeLicensesWindow, openSettingsWindow} from '../lib/windows';
 
 vi.mock('@tauri-apps/api/core', () => ({
   invoke: vi.fn(),
@@ -31,6 +31,30 @@ describe('openSettingsWindow', () => {
     await openSettingsWindow();
 
     expect(open).toHaveBeenCalledWith('/?window=settings', 'biolaris-settings', 'popup,width=920,height=760');
+    expect(invoke).not.toHaveBeenCalled();
+  });
+});
+
+describe('openRuntimeLicensesWindow', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('invokes the Rust command in Tauri', async () => {
+    vi.mocked(isTauri).mockReturnValue(true);
+
+    await openRuntimeLicensesWindow();
+
+    expect(invoke).toHaveBeenCalledWith('open_runtime_licenses_window');
+  });
+
+  it('opens the licenses route in a browser popup outside Tauri', async () => {
+    vi.mocked(isTauri).mockReturnValue(false);
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+
+    await openRuntimeLicensesWindow();
+
+    expect(open).toHaveBeenCalledWith('/licenses?window=licenses', 'biolaris-runtime-licenses', 'popup,width=900,height=700');
     expect(invoke).not.toHaveBeenCalled();
   });
 });

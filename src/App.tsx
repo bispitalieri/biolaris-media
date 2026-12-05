@@ -16,6 +16,7 @@ import {VectorizeScreen} from './screens/VectorizeScreen';
 import {RemoveBackgroundScreen} from './screens/RemoveBackgroundScreen';
 import {DownloadVideoScreen} from './screens/DownloadVideoScreen';
 import {SettingsScreen} from './screens/SettingsScreen';
+import {RuntimeLicensesScreen} from './screens/RuntimeLicensesScreen';
 import Sidebar from "./components/Sidebar.tsx";
 import {OnboardingScreen, isOnboardingComplete} from './components/OnboardingScreen';
 import {useTranslation} from 'react-i18next';
@@ -43,6 +44,7 @@ export default function App() {
   const {t} = useTranslation();
   const location = useLocation();
   const isSettingsWindow = new URLSearchParams(location.search).get('window') === 'settings';
+  const isRuntimeLicensesWindow = new URLSearchParams(location.search).get('window') === 'licenses';
   const forceOnboarding = new URLSearchParams(location.search).get('onboarding') === '1';
   const [showOnboarding, setShowOnboarding] = useState(forceOnboarding || !isOnboardingComplete());
 
@@ -63,6 +65,10 @@ export default function App() {
     return <SettingsScreen />;
   }
 
+  if (isRuntimeLicensesWindow) {
+    return <RuntimeLicensesScreen />;
+  }
+
   return (
     <div className="flex h-screen overflow-hidden">
       <NavigationListener />
@@ -71,6 +77,7 @@ export default function App() {
         <div className="mx-auto max-w-5xl px-8 py-8">
           <Routes>
             <Route path="/" element={<Navigate to="/convert" replace/>}/>
+            <Route path="/licenses" element={<RuntimeLicensesScreen/>}/>
             <Route path="/convert" element={<ConvertScreen/>}/>
             <Route path="/compress" element={<CompressScreen/>}/>
             <Route path="/crop" element={<CropScreen/>}/>

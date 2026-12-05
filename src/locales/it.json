@@ -297,6 +297,7 @@
     "settingsRuntimeLicenses": "Componenti di terze parti",
     "settingsRuntimeLicensesDescription": "Consulta nomi, autori e identificatori delle licenze dei componenti runtime inclusi nell'app.",
     "settingsShowRuntimeLicenses": "Visualizza licenze",
+    "settingsRuntimeLicensesOpenError": "Impossibile aprire la finestra delle licenze runtime.",
     "runtimeLicensesTitle": "Licenze runtime",
     "runtimeLicensesName": "Nome",
     "runtimeLicensesAuthor": "Autore",

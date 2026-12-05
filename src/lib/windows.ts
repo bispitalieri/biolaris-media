@@ -13,6 +13,16 @@ const openSettingsWindow = async () => {
   }
 };
 
+const openRuntimeLicensesWindow = async () => {
+  if (!isTauri()) {
+    window.open('/licenses?window=licenses', 'biolaris-runtime-licenses', 'popup,width=900,height=700');
+    return;
+  }
+
+  await invoke('open_runtime_licenses_window');
+};
+
 export {
-  openSettingsWindow
+  openSettingsWindow,
+  openRuntimeLicensesWindow
 }

@@ -3,42 +3,14 @@ import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faCheck, faFilePdf, faGear, faImage, faKeyboard, faLanguage, faMoon, faMusic, faPlayCircle, faRocket, faVideo, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {disable, enable, isEnabled} from '@tauri-apps/plugin-autostart';
 import {getCurrentWindow} from '@tauri-apps/api/window';
-import {invoke, isTauri} from '@tauri-apps/api/core';
+import {isTauri} from '@tauri-apps/api/core';
 import {useTranslation} from 'react-i18next';
 import {languageNames} from '../lib/i18n';
 import {MEDIA_FORMATS, type AppSettings, type MediaCategory, type ThemePreference, useAppSettings} from '../lib/settings';
 import {useUpdater} from '../lib/updater';
+import {openRuntimeLicensesWindow} from '../lib/windows';
 
 type SettingsTab = 'general' | 'shortcuts' | MediaCategory;
-type RuntimeLicenseEntry = {name: string; author: string; license: string; dependencyOf?: string};
-
-type RuntimeLicenseRow = {entry: RuntimeLicenseEntry; depth: number};
-
-function buildRuntimeLicenseRows(entries: RuntimeLicenseEntry[]): RuntimeLicenseRow[] {
-  const entriesByParent = new Map<string, RuntimeLicenseEntry[]>();
-  const entriesByName = new Set(entries.map((entry) => entry.name));
-  for (const entry of entries) {
-    if (!entry.dependencyOf) continue;
-    const siblings = entriesByParent.get(entry.dependencyOf) ?? [];
-    siblings.push(entry);
-    entriesByParent.set(entry.dependencyOf, siblings);
-  }
-
-  const rows: RuntimeLicenseRow[] = [];
-  const visited = new Set<RuntimeLicenseEntry>();
-  const append = (entry: RuntimeLicenseEntry, depth: number) => {
-    if (visited.has(entry)) return;
-    visited.add(entry);
-    rows.push({entry, depth});
-    for (const child of entriesByParent.get(entry.name) ?? []) append(child, depth + 1);
-  };
-
-  for (const entry of entries) {
-    if (!entry.dependencyOf || !entriesByName.has(entry.dependencyOf)) append(entry, 0);
-  }
-  for (const entry of entries) append(entry, 0);
-  return rows;
-}
 
 const tabIcons = {
   general: faGear,
@@ -74,10 +46,7 @@ export function SettingsScreen() {
   const [autostartAvailable, setAutostartAvailable] = useState(false);
   const [autostartBusy, setAutostartBusy] = useState(false);
   const [autostartError, setAutostartError] = useState('');
-  const [runtimeLicensesOpen, setRuntimeLicensesOpen] = useState(false);
-  const [runtimeLicenses, setRuntimeLicenses] = useState<RuntimeLicenseEntry[] | null>(null);
-  const [runtimeLicensesLoading, setRuntimeLicensesLoading] = useState(false);
-  const [runtimeLicensesLoadError, setRuntimeLicensesLoadError] = useState(false);
+  const [runtimeLicensesOpenError, setRuntimeLicensesOpenError] = useState(false);
 
   useEffect(() => {
     const available = isTauri();
@@ -131,21 +100,13 @@ export function SettingsScreen() {
   };
 
   const showRuntimeLicenses = async () => {
-    setRuntimeLicensesOpen(true);
-    setRuntimeLicensesLoadError(false);
-    if (!isTauri() || runtimeLicenses !== null) return;
-
-    setRuntimeLicensesLoading(true);
+    setRuntimeLicensesOpenError(false);
     try {
-      setRuntimeLicenses(await invoke<RuntimeLicenseEntry[]>('get_runtime_licenses'));
+      await openRuntimeLicensesWindow();
     } catch {
-      setRuntimeLicensesLoadError(true);
-    } finally {
-      setRuntimeLicensesLoading(false);
+      setRuntimeLicensesOpenError(true);
     }
   };
-
-  const closeRuntimeLicenses = useCallback(() => setRuntimeLicensesOpen(false), []);
 
   const closeWindow = useCallback(() => {
     if (isTauri()) {
@@ -200,7 +161,8 @@ export function SettingsScreen() {
               autostartAvailable={autostartAvailable}
               autostartBusy={autostartBusy}
               autostartError={autostartError}
-              onShowRuntimeLicenses={() => void showRuntimeLicenses()}
+              runtimeLicensesOpenError={runtimeLicensesOpenError}
+              onShowRuntimeLicenses={showRuntimeLicenses}
               onLanguageChange={(language) => updateGeneral({language})}
               onThemeChange={(theme) => updateGeneral({theme})}
               onAutoRenameOutputsChange={(enabled) => updateGeneral({autoRenameOutputs: enabled})}
@@ -239,14 +201,6 @@ export function SettingsScreen() {
           </a>
         </footer>
       </div>
-      {runtimeLicensesOpen && (
-        <RuntimeLicensesDialog
-          entries={runtimeLicenses ?? []}
-          loading={runtimeLicensesLoading}
-          loadError={runtimeLicensesLoadError}
-          onClose={closeRuntimeLicenses}
-        />
-      )}
     </div>
   );
 }
@@ -256,7 +210,8 @@ type GeneralSettingsProps = {
   autostartAvailable: boolean;
   autostartBusy: boolean;
   autostartError: string;
-  onShowRuntimeLicenses: () => void;
+  runtimeLicensesOpenError: boolean;
+  onShowRuntimeLicenses: () => Promise<void>;
   onLanguageChange: (language: string) => void;
   onThemeChange: (theme: ThemePreference) => void;
   onAutoRenameOutputsChange: (enabled: boolean) => void;
@@ -264,7 +219,7 @@ type GeneralSettingsProps = {
   onUpdateSettings: (patch: Partial<AppSettings['general']>) => void;
 };
 
-function GeneralSettings({settings, autostartAvailable, autostartBusy, autostartError, onShowRuntimeLicenses, onLanguageChange, onThemeChange, onAutoRenameOutputsChange, onAutostartChange, onUpdateSettings}: Readonly<GeneralSettingsProps>) {
+function GeneralSettings({settings, autostartAvailable, autostartBusy, autostartError, runtimeLicensesOpenError, onShowRuntimeLicenses, onLanguageChange, onThemeChange, onAutoRenameOutputsChange, onAutostartChange, onUpdateSettings}: Readonly<GeneralSettingsProps>) {
   const {t} = useTranslation();
   const updater = useUpdater();
   const languageOptions = Object.entries(languageNames).sort(([codeA, nameA], [codeB, nameB]) => {
@@ -440,8 +395,7 @@ function GeneralSettings({settings, autostartAvailable, autostartBusy, autostart
             </div>
             <button
               type="button"
-              aria-haspopup="dialog"
-              onClick={onShowRuntimeLicenses}
+              onClick={() => void onShowRuntimeLicenses()}
               disabled={!isTauri()}
               className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
@@ -449,89 +403,9 @@ function GeneralSettings({settings, autostartAvailable, autostartBusy, autostart
             </button>
           </div>
           {!isTauri() && <p className="mt-3 text-xs text-amber-300">{t('settingsDesktopOnly')}</p>}
+          {runtimeLicensesOpenError && <p className="mt-3 text-xs text-red-300" role="alert">{t('settingsRuntimeLicensesOpenError')}</p>}
         </section>
       </div>
-    </div>
-  );
-}
-
-type RuntimeLicensesDialogProps = {
-  entries: RuntimeLicenseEntry[];
-  loading: boolean;
-  loadError: boolean;
-  onClose: () => void;
-};
-
-function RuntimeLicensesDialog({entries, loading, loadError, onClose}: Readonly<RuntimeLicensesDialogProps>) {
-  const {t} = useTranslation();
-  const rows = buildRuntimeLicenseRows(entries);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
-
-  return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <section
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="runtime-licenses-title"
-        className="flex max-h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-900 shadow-2xl"
-      >
-        <header className="flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-4">
-          <h2 id="runtime-licenses-title" className="text-lg font-semibold">{t('runtimeLicensesTitle')}</h2>
-          <button
-            type="button"
-            autoFocus
-            onClick={onClose}
-            aria-label={t('runtimeLicensesClose')}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-zinc-700 text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
-          >
-            <FontAwesomeIcon icon={faXmark} />
-          </button>
-        </header>
-
-        <div className="overflow-auto p-5">
-          {loading ? (
-            <p className="py-8 text-center text-sm text-zinc-400" role="status">{t('runtimeLicensesLoading')}</p>
-          ) : loadError ? (
-            <p className="py-8 text-center text-sm text-red-300" role="alert">{t('runtimeLicensesLoadError')}</p>
-          ) : entries.length === 0 ? (
-            <p className="py-8 text-center text-sm text-zinc-400">{t('runtimeLicensesEmpty')}</p>
-          ) : (
-            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-              <thead className="sticky top-0 bg-zinc-900 text-xs uppercase tracking-wide text-zinc-400">
-                <tr>
-                  <th scope="col" className="border-b border-zinc-700 px-3 py-3">{t('runtimeLicensesName')}</th>
-                  <th scope="col" className="border-b border-zinc-700 px-3 py-3">{t('runtimeLicensesAuthor')}</th>
-                  <th scope="col" className="border-b border-zinc-700 px-3 py-3">{t('runtimeLicensesLicense')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map(({entry, depth}) => (
-                  <tr key={`${entry.dependencyOf ?? 'runtime'}-${entry.name}-${entry.author}-${entry.license}`} className="odd:bg-zinc-800/40">
-                    <td className="border-b border-zinc-800 px-3 py-3 font-medium text-zinc-100" style={{paddingLeft: `${0.75 + depth * 1.5}rem`}}>
-                      {depth > 0 && <span aria-hidden="true" className="mr-2 text-zinc-500">↳</span>}
-                      {entry.name}
-                    </td>
-                    <td className="border-b border-zinc-800 px-3 py-3 text-zinc-300">{entry.author}</td>
-                    <td className="border-b border-zinc-800 px-3 py-3 font-mono text-xs text-violet-200">{entry.license}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </div>
-      </section>
     </div>
   );
 }

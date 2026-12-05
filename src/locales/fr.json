@@ -290,6 +290,7 @@
     "settingsRuntimeLicenses": "Composants tiers",
     "settingsRuntimeLicensesDescription": "Consultez les noms, auteurs et identifiants de licence des composants inclus.",
     "settingsShowRuntimeLicenses": "Afficher les licences",
+    "settingsRuntimeLicensesOpenError": "Impossible d’ouvrir la fenêtre des licences du runtime.",
     "runtimeLicensesTitle": "Licences du runtime",
     "runtimeLicensesName": "Nom",
     "runtimeLicensesAuthor": "Auteur",
