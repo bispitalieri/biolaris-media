@@ -1,32 +1,31 @@
-## [1.0.0] - 2026-12-03
-### Biolaris Media 1.0.0
+## [1.0.1] - 2026-12-06
 
-The first stable release of Biolaris Media brings common media conversion, image tools, and PDF utilities into one desktop app. Processing runs locally on your computer, with the exception of downloads needed for the background-removal model and video downloads.
+### 🚀 Features
 
-### Highlights
+- *(licenses)* Add dedicated runtime licenses window
+- *(runtime-licenses)* Add expandable dependency tree in licenses screen
+- *(sidebar)* Use the application icon in the sidebar header
 
-- Convert and compress supported image, audio, and video formats.
-- Crop images, remove backgrounds, trace raster artwork into SVG paths, and generate icon packages.
-- Create slideshows, combine videos, join audio tracks, split chapter-marked files, and download supported videos.
-- Combine, split, reorder, and remove PDF pages, and create PDFs from images.
-- Follow job progress and errors from the desktop interface.
+### 🚜 Refactor
 
-### Downloads
+- *(settings)* Manage settings window from the backend
 
-- **Windows x64:** NSIS `.exe` installer
-- **macOS 11 or newer:** `.dmg` for Apple silicon (`aarch64`) or Intel (`x86_64`)
-- **Linux x64:** `.AppImage`, `.deb`, or `.rpm`
+### ⚙️ Miscellaneous Tasks
 
-### Before you start
+- *(release)* Read release notes from annotated tags
+## [1.0.0] - 2026-12-04
 
-- Available formats depend on the input file and codecs in the bundled runtime. Encrypted PDFs must be unlocked before processing.
-- Background removal downloads the BiRefNet Lite 512 model on first use (about 183 MB); inference then runs locally on the CPU.
-- Video downloads require an internet connection and a source supported by the included `yt-dlp` version.
-- macOS builds are not signed with an Apple Developer ID and are not notarized. Gatekeeper may show a warning when opening the app.
-- Open **Settings → Third-party components** to view the runtime names, authors, and license identifiers. The installed target also carries its runtime manifest and license catalog; some upstream packages do not publish complete dependency records for every embedded component.
+### 🚀 Features
 
-Documentation: `README.md` and `README.it.md`.
+- *(settings)* Add runtime third-party license viewer
 
+### 📚 Documentation
+
+- Rewrite agent instructions for Biolaris Media
+
+### ⚙️ Miscellaneous Tasks
+
+- Release v1.0.0
 ## [0.1.9] - 2026-11-28
 
 ### 🐛 Bug Fixes
