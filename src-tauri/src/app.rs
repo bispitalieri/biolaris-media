@@ -184,7 +184,8 @@ fn show_settings_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
       .title("Biolaris Media — Settings")
       .inner_size(940.0, 780.0)
       .min_inner_size(800.0, 620.0)
-      .decorations(true)
+      .decorations(false)
+      .transparent(true)
       .center()
       .build()
   {
@@ -208,6 +209,8 @@ fn show_runtime_licenses_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) ->
     .title("Biolaris Media — Runtime licenses")
     .inner_size(900.0, 480.0)
     .min_inner_size(640.0, 380.0)
+    .decorations(false)
+    .transparent(true)
     .resizable(false)
     .build()
     .map(|_| ())

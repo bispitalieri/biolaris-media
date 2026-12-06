@@ -19,7 +19,27 @@ import {SettingsScreen} from './screens/SettingsScreen';
 import {RuntimeLicensesScreen} from './screens/RuntimeLicensesScreen';
 import Sidebar from "./components/Sidebar.tsx";
 import {OnboardingScreen, isOnboardingComplete} from './components/OnboardingScreen';
+import TitleBar from './components/TitleBar';
 import {useTranslation} from 'react-i18next';
+
+const pageTitleKeys = {
+  '/convert': 'convertTitle',
+  '/compress': 'compressTitle',
+  '/crop': 'cropTitle',
+  '/remove-background': 'removeBackgroundTitle',
+  '/vectorize': 'vectorizeTitle',
+  '/slideshow': 'slideshowTitle',
+  '/combine-videos': 'combineVideosTitle',
+  '/combine-pdfs': 'combinePdfsTitle',
+  '/images-to-pdf': 'imagesToPdfTitle',
+  '/split-pdfs': 'splitPdfsTitle',
+  '/organize-pages': 'organizePagesTitle',
+  '/merge-audio': 'mergeAudioTitle',
+  '/split-by-chapter': 'splitByChapterTitle',
+  '/download-video': 'downloadVideoTitle',
+  '/app-icon': 'appIconTitle',
+  '/licenses': 'runtimeLicensesTitle',
+} as const;
 
 function NavigationListener() {
   const navigate = useNavigate();
@@ -47,6 +67,14 @@ export default function App() {
   const isRuntimeLicensesWindow = new URLSearchParams(location.search).get('window') === 'licenses';
   const forceOnboarding = new URLSearchParams(location.search).get('onboarding') === '1';
   const [showOnboarding, setShowOnboarding] = useState(forceOnboarding || !isOnboardingComplete());
+  const titleKey = isSettingsWindow
+    ? 'settingsTitle'
+    : isRuntimeLicensesWindow
+      ? 'runtimeLicensesTitle'
+      : showOnboarding
+        ? 'onboarding.welcome.title'
+        : pageTitleKeys[location.pathname as keyof typeof pageTitleKeys] ?? 'convertTitle';
+  const title = t(titleKey);
 
   useEffect(() => {
     if (forceOnboarding && showOnboarding) {
@@ -57,48 +85,53 @@ export default function App() {
     }
   }, [forceOnboarding, showOnboarding]);
 
-  if (showOnboarding) {
-    return <OnboardingScreen onComplete={() => setShowOnboarding(false)} />;
-  }
-
-  if (isSettingsWindow) {
-    return <SettingsScreen />;
-  }
-
-  if (isRuntimeLicensesWindow) {
-    return <RuntimeLicensesScreen />;
-  }
-
   return (
-    <div className="flex h-screen overflow-hidden">
-      <NavigationListener />
-      <Sidebar />
-      <main className="app-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-5xl px-8 py-8">
-          <Routes>
-            <Route path="/" element={<Navigate to="/convert" replace/>}/>
-            <Route path="/licenses" element={<RuntimeLicensesScreen/>}/>
-            <Route path="/convert" element={<ConvertScreen/>}/>
-            <Route path="/compress" element={<CompressScreen/>}/>
-            <Route path="/crop" element={<CropScreen/>}/>
-            <Route path="/remove-background" element={<RemoveBackgroundScreen/>}/>
-            <Route path="/vectorize" element={<VectorizeScreen/>}/>
-            <Route path="/slideshow" element={<SlideshowScreen/>}/>
-            <Route path="/combine-videos" element={<CombineVideosScreen/>}/>
-            <Route path="/combine-pdfs" element={<CombinePdfsScreen/>}/>
-            <Route path="/images-to-pdf" element={<ImagesToPdfScreen/>}/>
-            <Route path="/split-pdfs" element={<SplitPdfsScreen/>}/>
-            <Route path="/organize-pages" element={<OrganizePagesScreen/>}/>
-            <Route path="/merge-audio" element={<MergeAudioScreen/>}/>
-            <Route path="/split-by-chapter" element={<SplitByChapterScreen/>}/>
-            <Route path="/download-video" element={<DownloadVideoScreen/>}/>
-            <Route path="/app-icon" element={<AppIconScreen/>}/>
-          </Routes>
-          <p className="mt-8 text-center text-xs text-zinc-600">
-            {t('privacyNote')}
-          </p>
+    <div className="flex h-screen flex-col overflow-hidden">
+      <TitleBar title={title} maximizable={!isRuntimeLicensesWindow} />
+      {showOnboarding ? (
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <OnboardingScreen onComplete={() => setShowOnboarding(false)} />
         </div>
-      </main>
+      ) : isSettingsWindow ? (
+        <div className="app-scrollbar min-h-0 flex-1 overflow-y-auto">
+          <SettingsScreen />
+        </div>
+      ) : isRuntimeLicensesWindow ? (
+        <div className="min-h-0 flex-1 overflow-hidden">
+          <RuntimeLicensesScreen />
+        </div>
+      ) : (
+        <div className="flex min-h-0 flex-1 overflow-hidden">
+          <NavigationListener />
+          <Sidebar />
+          <main className="app-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto">
+            <div className="mx-auto max-w-5xl px-8 py-8">
+              <Routes>
+                <Route path="/" element={<Navigate to="/convert" replace/>}/>
+                <Route path="/licenses" element={<RuntimeLicensesScreen/>}/>
+                <Route path="/convert" element={<ConvertScreen/>}/>
+                <Route path="/compress" element={<CompressScreen/>}/>
+                <Route path="/crop" element={<CropScreen/>}/>
+                <Route path="/remove-background" element={<RemoveBackgroundScreen/>}/>
+                <Route path="/vectorize" element={<VectorizeScreen/>}/>
+                <Route path="/slideshow" element={<SlideshowScreen/>}/>
+                <Route path="/combine-videos" element={<CombineVideosScreen/>}/>
+                <Route path="/combine-pdfs" element={<CombinePdfsScreen/>}/>
+                <Route path="/images-to-pdf" element={<ImagesToPdfScreen/>}/>
+                <Route path="/split-pdfs" element={<SplitPdfsScreen/>}/>
+                <Route path="/organize-pages" element={<OrganizePagesScreen/>}/>
+                <Route path="/merge-audio" element={<MergeAudioScreen/>}/>
+                <Route path="/split-by-chapter" element={<SplitByChapterScreen/>}/>
+                <Route path="/download-video" element={<DownloadVideoScreen/>}/>
+                <Route path="/app-icon" element={<AppIconScreen/>}/>
+              </Routes>
+              <p className="mt-8 text-center text-xs text-zinc-600">
+                {t('privacyNote')}
+              </p>
+            </div>
+          </main>
+        </div>
+      )}
     </div>
   );
 }

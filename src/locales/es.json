@@ -1,6 +1,9 @@
 {
   "languageName": "Español",
   "translation": {
+    "windowMinimize": "Minimizar ventana",
+    "windowMaximize": "Maximizar ventana",
+    "windowClose": "Cerrar ventana",
     "local": "Local",
     "media": "Medios",
     "convert": "Convertir",

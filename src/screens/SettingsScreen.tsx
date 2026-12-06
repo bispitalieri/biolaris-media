@@ -1,8 +1,7 @@
-import {useCallback, useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-import {faCheck, faFilePdf, faGear, faImage, faKeyboard, faLanguage, faMoon, faMusic, faPlayCircle, faRocket, faVideo, faXmark} from '@fortawesome/free-solid-svg-icons';
+import {faCheck, faFilePdf, faGear, faImage, faKeyboard, faLanguage, faMoon, faMusic, faPlayCircle, faRocket, faVideo} from '@fortawesome/free-solid-svg-icons';
 import {disable, enable, isEnabled} from '@tauri-apps/plugin-autostart';
-import {getCurrentWindow} from '@tauri-apps/api/window';
 import {isTauri} from '@tauri-apps/api/core';
 import {useTranslation} from 'react-i18next';
 import {languageNames} from '../lib/i18n';
@@ -108,22 +107,14 @@ export function SettingsScreen() {
     }
   };
 
-  const closeWindow = useCallback(() => {
-    if (isTauri()) {
-      void getCurrentWindow().close();
-    } else {
-      window.close();
-    }
-  }, []);
-
   const tabName = (tab: SettingsTab) => t(tabTranslationKeys[tab]);
   const mediaTitle = (category: MediaCategory) => t(category);
   const mediaDescription = (category: MediaCategory) => t(mediaDescriptionKeys[category]);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+    <div className="min-h-full bg-zinc-950 text-zinc-100">
       <div className="mx-auto max-w-5xl px-7 pb-10 pt-7">
-        <header className="mb-6 flex items-start justify-between gap-5">
+        <header className="mb-6 flex items-start gap-5">
           <div className="flex items-start gap-3">
             <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-violet-600/15 text-violet-300">
               <FontAwesomeIcon icon={faGear} />
@@ -134,9 +125,6 @@ export function SettingsScreen() {
               <p className="mt-1 text-sm text-zinc-400">{t('settingsDescription')}</p>
             </div>
           </div>
-          <button onClick={closeWindow} aria-label={t('close')} className="grid h-9 w-9 place-items-center rounded-xl border border-zinc-800 text-zinc-400 transition hover:bg-zinc-900 hover:text-zinc-100 cursor-pointer">
-            <FontAwesomeIcon icon={faXmark} />
-          </button>
         </header>
 
         <nav aria-label={t('settingsCategories')} className="mb-6 flex gap-1 overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900/60 p-1.5">

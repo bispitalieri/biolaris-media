@@ -1,8 +1,7 @@
 import {useEffect, useState} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-import {faChevronDown, faChevronRight, faXmark} from '@fortawesome/free-solid-svg-icons';
+import {faChevronDown, faChevronRight} from '@fortawesome/free-solid-svg-icons';
 import {invoke, isTauri} from '@tauri-apps/api/core';
-import {getCurrentWindow} from '@tauri-apps/api/window';
 import {useTranslation} from 'react-i18next';
 
 type RuntimeLicenseEntry = {name: string; author: string; license: string; dependencyOf?: string};
@@ -67,25 +66,12 @@ export function RuntimeLicensesScreen() {
     };
   }, []);
 
-  const closeWindow = () => {
-    if (isTauri()) void getCurrentWindow().close();
-    else window.close();
-  };
   const rows = buildRuntimeLicenseRows(entries, expandedDependencies);
 
   return (
-    <div className="flex h-screen flex-col bg-zinc-950 text-zinc-100">
+    <div className="flex h-full flex-col bg-zinc-950 text-zinc-100">
       <header className="flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-4">
         <h1 className="text-lg font-semibold">{t('runtimeLicensesTitle')}</h1>
-        <button
-          type="button"
-          autoFocus
-          onClick={closeWindow}
-          aria-label={t('runtimeLicensesClose')}
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-zinc-700 text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
-        >
-          <FontAwesomeIcon icon={faXmark} />
-        </button>
       </header>
 
       <main className="min-h-0 flex-1 overflow-auto">

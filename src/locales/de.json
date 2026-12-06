@@ -1,6 +1,9 @@
 {
   "languageName": "Deutsch",
   "translation": {
+    "windowMinimize": "Fenster minimieren",
+    "windowMaximize": "Fenster maximieren",
+    "windowClose": "Fenster schließen",
     "local": "Lokal",
     "media": "Medien",
     "convert": "Konvertieren",

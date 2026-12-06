@@ -113,7 +113,7 @@ export function OnboardingScreen({onComplete}: {onComplete: () => void}) {
   const isLastStep = currentStep === steps.length - 1;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 px-6">
+    <div className="flex min-h-full items-center justify-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 px-6">
       <div className="w-full max-w-2xl">
         {/* Progress bar */}
         <div className="mb-8">
