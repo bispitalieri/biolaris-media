@@ -43,14 +43,6 @@ export default function TitleBar({title, maximizable = true}: Readonly<{title: s
     else window.close();
   };
 
-  const startDragging = () => {
-    if (isTauri()) void getCurrentWindow().startDragging();
-  };
-
-  const handleDragMouseDown = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (event.button === 0 && event.detail === 1) startDragging();
-  };
-
   const handleDragDoubleClick = () => {
     if (macOS) minimize();
     else toggleMaximize();
@@ -117,9 +109,9 @@ export default function TitleBar({title, maximizable = true}: Readonly<{title: s
             {maximizeButton}
           </div>
           <div
-            className="relative flex h-full min-w-0 flex-1 cursor-default select-none items-center justify-center"
-            onMouseDown={handleDragMouseDown}
+            data-tauri-drag-region={true}
             onDoubleClick={maximizable ? handleDragDoubleClick : undefined}
+            className="relative flex h-full min-w-0 flex-1 cursor-default select-none items-center justify-center"
           >
             <span className="pointer-events-none truncate">Biolaris Media — {title}</span>
           </div>
@@ -129,8 +121,8 @@ export default function TitleBar({title, maximizable = true}: Readonly<{title: s
         <>
           <div
             className="flex h-full min-w-0 flex-1 cursor-default select-none items-center px-4"
-            onMouseDown={handleDragMouseDown}
             onDoubleClick={maximizable ? handleDragDoubleClick : undefined}
+            data-tauri-drag-region={true}
           >
             <span className="truncate">Biolaris Media — {title}</span>
           </div>
