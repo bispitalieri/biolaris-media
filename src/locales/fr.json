@@ -290,6 +290,7 @@
     "settingsOnboarding": "Guide de bienvenue",
     "settingsOnboardingDescription": "Revoyez la visite d'introduction.",
     "settingsRestartOnboarding": "Relancer le guide",
+    "settingsRestartOnboardingError": "Impossible d’ouvrir le guide.",
     "settingsRuntimeLicenses": "Composants tiers",
     "settingsRuntimeLicensesDescription": "Consultez les noms, auteurs et identifiants de licence des composants inclus.",
     "settingsShowRuntimeLicenses": "Afficher les licences",

@@ -7,7 +7,7 @@ import {useTranslation} from 'react-i18next';
 import {languageNames} from '../lib/i18n';
 import {MEDIA_FORMATS, type AppSettings, type MediaCategory, type ThemePreference, useAppSettings} from '../lib/settings';
 import {useUpdater} from '../lib/updater';
-import {openRuntimeLicensesWindow} from '../lib/windows';
+import {openRuntimeLicensesWindow, startOnboardingFromSettings} from '../lib/windows';
 
 type SettingsTab = 'general' | 'shortcuts' | MediaCategory;
 
@@ -46,6 +46,7 @@ export function SettingsScreen() {
   const [autostartBusy, setAutostartBusy] = useState(false);
   const [autostartError, setAutostartError] = useState('');
   const [runtimeLicensesOpenError, setRuntimeLicensesOpenError] = useState(false);
+  const [onboardingLaunchError, setOnboardingLaunchError] = useState(false);
 
   useEffect(() => {
     const available = isTauri();
@@ -107,6 +108,15 @@ export function SettingsScreen() {
     }
   };
 
+  const restartOnboarding = async () => {
+    setOnboardingLaunchError(false);
+    try {
+      await startOnboardingFromSettings();
+    } catch {
+      setOnboardingLaunchError(true);
+    }
+  };
+
   const tabName = (tab: SettingsTab) => t(tabTranslationKeys[tab]);
   const mediaTitle = (category: MediaCategory) => t(category);
   const mediaDescription = (category: MediaCategory) => t(mediaDescriptionKeys[category]);
@@ -150,7 +160,9 @@ export function SettingsScreen() {
               autostartBusy={autostartBusy}
               autostartError={autostartError}
               runtimeLicensesOpenError={runtimeLicensesOpenError}
+              onboardingLaunchError={onboardingLaunchError}
               onShowRuntimeLicenses={showRuntimeLicenses}
+              onRestartOnboarding={restartOnboarding}
               onLanguageChange={(language) => updateGeneral({language})}
               onThemeChange={(theme) => updateGeneral({theme})}
               onAutoRenameOutputsChange={(enabled) => updateGeneral({autoRenameOutputs: enabled})}
@@ -199,7 +211,9 @@ type GeneralSettingsProps = {
   autostartBusy: boolean;
   autostartError: string;
   runtimeLicensesOpenError: boolean;
+  onboardingLaunchError: boolean;
   onShowRuntimeLicenses: () => Promise<void>;
+  onRestartOnboarding: () => Promise<void>;
   onLanguageChange: (language: string) => void;
   onThemeChange: (theme: ThemePreference) => void;
   onAutoRenameOutputsChange: (enabled: boolean) => void;
@@ -207,7 +221,7 @@ type GeneralSettingsProps = {
   onUpdateSettings: (patch: Partial<AppSettings['general']>) => void;
 };
 
-function GeneralSettings({settings, autostartAvailable, autostartBusy, autostartError, runtimeLicensesOpenError, onShowRuntimeLicenses, onLanguageChange, onThemeChange, onAutoRenameOutputsChange, onAutostartChange, onUpdateSettings}: Readonly<GeneralSettingsProps>) {
+function GeneralSettings({settings, autostartAvailable, autostartBusy, autostartError, runtimeLicensesOpenError, onboardingLaunchError, onShowRuntimeLicenses, onRestartOnboarding, onLanguageChange, onThemeChange, onAutoRenameOutputsChange, onAutostartChange, onUpdateSettings}: Readonly<GeneralSettingsProps>) {
   const {t} = useTranslation();
   const updater = useUpdater();
   const languageOptions = Object.entries(languageNames).sort(([codeA, nameA], [codeB, nameB]) => {
@@ -294,14 +308,12 @@ function GeneralSettings({settings, autostartAvailable, autostartBusy, autostart
           </div>
           <button
             type="button"
-            onClick={() => {
-              try { window.localStorage.removeItem('biolaris-onboarding-complete'); } catch { /* ignore */ }
-              window.location.href = '/?onboarding=1';
-            }}
+            onClick={() => void onRestartOnboarding()}
             className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800"
           >
             {t('settingsRestartOnboarding')}
           </button>
+          {onboardingLaunchError && <p className="mt-3 text-xs text-red-400" role="alert">{t('settingsRestartOnboardingError')}</p>}
         </section>
 
         <section className={`${cardClass} md:col-span-2`}>

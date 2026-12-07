@@ -297,6 +297,7 @@
     "settingsOnboarding": "Guida introduttiva",
     "settingsOnboardingDescription": "Rivedi il tour introduttivo dell'app.",
     "settingsRestartOnboarding": "Riavvia guida",
+    "settingsRestartOnboardingError": "Impossibile avviare la guida.",
     "settingsRuntimeLicenses": "Componenti di terze parti",
     "settingsRuntimeLicensesDescription": "Consulta nomi, autori e identificatori delle licenze dei componenti runtime inclusi nell'app.",
     "settingsShowRuntimeLicenses": "Visualizza licenze",

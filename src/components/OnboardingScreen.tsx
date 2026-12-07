@@ -30,6 +30,14 @@ export function markOnboardingComplete() {
   }
 }
 
+export function resetOnboarding() {
+  try {
+    window.localStorage.removeItem(ONBOARDING_COMPLETE_KEY);
+  } catch {
+    // Onboarding state not persisted
+  }
+}
+
 type Step = {
   icon: typeof faRocket;
   titleKey: string;
@@ -120,7 +128,10 @@ export function OnboardingScreen({onComplete}: {onComplete: () => void}) {
           <div className="mb-2 flex items-center justify-between text-xs text-zinc-500">
             <span>{t('onboarding.step', {current: currentStep + 1, total: steps.length})}</span>
             <button
-              onClick={onComplete}
+              onClick={() => {
+                markOnboardingComplete();
+                onComplete();
+              }}
               className="text-violet-400 transition hover:text-violet-300"
               title={t('onboarding.skip')}
             >

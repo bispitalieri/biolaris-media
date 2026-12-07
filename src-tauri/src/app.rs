@@ -198,6 +198,29 @@ fn open_settings_window(app: tauri::AppHandle) {
   show_settings_window(&app);
 }
 
+#[tauri::command]
+fn start_onboarding(app: tauri::AppHandle) -> Result<(), String> {
+  let main = app
+    .get_webview_window("main")
+    .ok_or_else(|| "Main window is unavailable".to_string())?;
+  main.unminimize().map_err(|error| error.to_string())?;
+  main.show().map_err(|error| error.to_string())?;
+  main.set_focus().map_err(|error| error.to_string())?;
+  main
+    .eval("window.dispatchEvent(new Event('biolaris-start-onboarding'));")
+    .map_err(|error| error.to_string())?;
+
+  if let Some(settings) = app.get_webview_window("settings") {
+    settings.close().map_err(|error| error.to_string())?;
+  }
+
+  if let Some(licenses) = app.get_webview_window("licenses") {
+    licenses.close().map_err(|error| error.to_string())?;
+  }
+
+  Ok(())
+}
+
 fn show_runtime_licenses_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> tauri::Result<()> {
   if let Some(window) = app.get_webview_window("licenses") {
     window.show()?;
@@ -312,6 +335,7 @@ pub fn run() {
       commands::runtime_licenses::get_runtime_licenses,
       available_parallelism,
       open_settings_window,
+      start_onboarding,
       open_runtime_licenses_window
     ])
     .run(tauri::generate_context!())

@@ -18,7 +18,7 @@ import {DownloadVideoScreen} from './screens/DownloadVideoScreen';
 import {SettingsScreen} from './screens/SettingsScreen';
 import {RuntimeLicensesScreen} from './screens/RuntimeLicensesScreen';
 import Sidebar from "./components/Sidebar.tsx";
-import {OnboardingScreen, isOnboardingComplete} from './components/OnboardingScreen';
+import {OnboardingScreen, isOnboardingComplete, resetOnboarding} from './components/OnboardingScreen';
 import TitleBar from './components/TitleBar';
 import {useTranslation} from 'react-i18next';
 
@@ -41,6 +41,8 @@ const pageTitleKeys = {
   '/licenses': 'runtimeLicensesTitle',
 } as const;
 
+const ONBOARDING_START_EVENT = 'biolaris-start-onboarding';
+
 function NavigationListener() {
   const navigate = useNavigate();
   const ref = useRef(navigate);
@@ -50,7 +52,7 @@ function NavigationListener() {
     const handler = (event: Event) => {
       const detail = (event as CustomEvent).detail as {path: string};
       if (detail?.path) {
-        ref.current(detail.path, {replace: true});
+        void ref.current(detail.path, {replace: true});
       }
     };
     window.addEventListener('tauri-navigate', handler);
@@ -84,6 +86,25 @@ export default function App() {
       window.history.replaceState({}, '', url.toString());
     }
   }, [forceOnboarding, showOnboarding]);
+
+  useEffect(() => {
+    const handleOnboardingStart = () => {
+      resetOnboarding();
+      setShowOnboarding(true);
+    };
+    const handleWindowMessage = (event: MessageEvent) => {
+      if (event.origin === window.location.origin && event.data === ONBOARDING_START_EVENT) {
+        handleOnboardingStart();
+      }
+    };
+
+    window.addEventListener(ONBOARDING_START_EVENT, handleOnboardingStart);
+    window.addEventListener('message', handleWindowMessage);
+    return () => {
+      window.removeEventListener(ONBOARDING_START_EVENT, handleOnboardingStart);
+      window.removeEventListener('message', handleWindowMessage);
+    };
+  }, []);
 
   return (
     <div className="flex h-screen flex-col overflow-hidden">

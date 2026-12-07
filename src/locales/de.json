@@ -290,6 +290,7 @@
     "settingsOnboarding": "Willkommensführung",
     "settingsOnboardingDescription": "Die Einführungsanleitung erneut ansehen.",
     "settingsRestartOnboarding": "Führung neu starten",
+    "settingsRestartOnboardingError": "Die Einführung konnte nicht geöffnet werden.",
     "settingsRuntimeLicenses": "Komponenten von Drittanbietern",
     "settingsRuntimeLicensesDescription": "Namen, Autoren und Lizenzkennungen der mitgelieferten Laufzeitkomponenten anzeigen.",
     "settingsShowRuntimeLicenses": "Lizenzen anzeigen",

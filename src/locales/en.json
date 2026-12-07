@@ -297,6 +297,7 @@
     "settingsOnboarding": "Welcome guide",
     "settingsOnboardingDescription": "Replay the introduction tour.",
     "settingsRestartOnboarding": "Restart guide",
+    "settingsRestartOnboardingError": "The guide could not be opened.",
     "settingsRuntimeLicenses": "Third-party components",
     "settingsRuntimeLicensesDescription": "View the names, authors, and license identifiers for runtime components included with this app.",
     "settingsShowRuntimeLicenses": "View licenses",

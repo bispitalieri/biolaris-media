@@ -22,7 +22,22 @@ const openRuntimeLicensesWindow = async () => {
   await invoke('open_runtime_licenses_window');
 };
 
+const startOnboardingFromSettings = async () => {
+  if (!isTauri()) {
+    if (window.opener) {
+      window.opener.postMessage('biolaris-start-onboarding', window.location.origin);
+      window.close();
+    } else {
+      window.location.href = '/?onboarding=1';
+    }
+    return;
+  }
+
+  await invoke('start_onboarding');
+};
+
 export {
   openSettingsWindow,
-  openRuntimeLicensesWindow
+  openRuntimeLicensesWindow,
+  startOnboardingFromSettings,
 }
