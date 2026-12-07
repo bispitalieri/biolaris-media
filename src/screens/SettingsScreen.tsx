@@ -40,7 +40,7 @@ const mediaDescriptionKeys: Record<MediaCategory, 'settingsImagesDescription' | 
   pdf: 'settingsPdfDescription',
 };
 const selectClass = 'w-full appearance-none rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 outline-none transition accent-focus';
-const cardClass = 'rounded-xl border border-[color:var(--settings-card-border)] bg-zinc-900/70 p-5';
+const cardClass = 'settings-card rounded-xl border border-[color:var(--settings-card-border)] bg-zinc-900/70 p-5';
 const settingsTabs: SettingsTab[] = ['general', 'shortcuts', ...mediaCategories, 'about'];
 const accentPresets = ['#0a84ff', '#bf5af2', '#ff375f', '#ff9f0a', '#30d158', '#5e5ce6'];
 const tabIconColors: Record<SettingsTab, string> = {
@@ -236,9 +236,9 @@ export function SettingsScreen() {
               role="tab"
               aria-selected={selectedTab === tab}
               onClick={() => setActiveTab(tab)}
-              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13px] font-medium transition ${selectedTab === tab ? 'text-zinc-100! accent-fill' : 'text-zinc-300 hover:bg-zinc-800/80 hover:text-zinc-100'}`}
+              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13px] font-medium transition ${selectedTab === tab ? 'accent-fill' : 'text-zinc-300 hover:bg-zinc-800/80 hover:text-zinc-100'}`}
             >
-              <FontAwesomeIcon icon={tabIcons[tab]} className={`w-4 text-center ${selectedTab === tab ? 'text-white' : tabIconColors[tab]}`} />
+              <FontAwesomeIcon icon={tabIcons[tab]} className={`w-4 text-center ${selectedTab === tab ? '' : tabIconColors[tab]}`} />
               {tabName(tab)}
             </button>
           ))}
@@ -390,11 +390,11 @@ function GeneralSettings({settings, searchQuery, autostartAvailable, autostartBu
                   aria-label={t('settingsAccentColorPreset', {color})}
                   aria-pressed={settings.general.accentColor === color}
                   onClick={() => onAccentColorChange(color)}
-                  className={`h-6 w-6 rounded-full border border-white/20 transition hover:scale-110 ${settings.general.accentColor === color ? 'ring-2 ring-white ring-offset-2 ring-offset-zinc-900' : ''}`}
+                  className={`h-6 w-6 rounded-full border border-white/20 transition hover:scale-110 ${settings.general.accentColor === color ? 'accent-color-selected ring-2 ring-white ring-offset-2 ring-offset-zinc-900' : ''}`}
                   style={{backgroundColor: color}}
                 />
               ))}
-              <label className={`accent-picker-swatch relative grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-white/30 transition hover:scale-110 ${!accentPresets.includes(settings.general.accentColor) ? 'ring-2 ring-white ring-offset-2 ring-offset-zinc-900' : ''}`}>
+              <label className={`accent-picker-swatch relative grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-white/30 transition hover:scale-110 ${!accentPresets.includes(settings.general.accentColor) ? 'accent-color-selected ring-2 ring-white ring-offset-2 ring-offset-zinc-900' : ''}`}>
                 <FontAwesomeIcon icon={faPalette} className="pointer-events-none text-[10px] text-white drop-shadow" aria-hidden="true" />
                 <input
                   type="color"

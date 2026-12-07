@@ -84,27 +84,66 @@ body {
 :root[data-theme='light'] {
   color-scheme: light;
   background: transparent;
-  color: #18181b;
-  --color-zinc-950: #ffffff;
-  --color-zinc-900: #fafafa;
-  --color-zinc-800: #f4f4f5;
-  --app-sidebar-surface: rgba(255, 255, 255, 0.88);
-  --app-sidebar-border: rgba(24, 24, 27, 0.08);
-  --settings-card-border: rgba(24, 24, 27, 0.08);
-  --settings-divider: rgba(24, 24, 27, 0.10);
-  --color-zinc-700: #e4e4e7;
-  --color-zinc-600: #52525b;
-  --color-zinc-500: #71717a;
-  --color-zinc-400: #52525b;
-  --color-zinc-300: #3f3f46;
-  --color-zinc-200: #27272a;
-  --color-zinc-100: #18181b;
-  --color-violet-300: var(--accent-color);
-  --color-violet-400: var(--accent-hover);
+  color: #17191f;
+  --color-zinc-950: #f4f5f8;
+  --color-zinc-900: #ffffff;
+  --color-zinc-800: #eceef3;
+  --app-sidebar-surface: rgba(255, 255, 255, 0.58);
+  --app-sidebar-border: rgba(0, 0, 0, 0.07);
+  --settings-card-border: rgba(0, 0, 0, 0.07);
+  --settings-divider: rgba(0, 0, 0, 0.07);
+  --settings-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --color-zinc-700: #e0e3e9;
+  --color-zinc-600: #626875;
+  --color-zinc-500: #747a86;
+  --color-zinc-400: #626875;
+  --color-zinc-300: #4a505b;
+  --color-zinc-200: #343943;
+  --color-zinc-100: #17191f;
+  --color-blue-400: var(--accent-link);
+  --color-violet-200: var(--accent-link);
+  --color-violet-300: var(--accent-link);
+  --color-violet-400: var(--accent-link);
+  --color-violet-100: var(--accent-link);
   --color-violet-950: rgba(var(--accent-rgb), 0.12);
+  --color-emerald-950: #dcfce7;
+  --color-emerald-300: #166534;
   --color-emerald-400: #047857;
-  --color-amber-300: #a16207;
+  --color-amber-950: #fef3c7;
+  --color-amber-300: #92400e;
+  --color-red-950: #fee2e2;
+  --color-red-300: #b91c1c;
   --color-red-400: #b91c1c;
+}
+
+:root[data-theme='light'] #root {
+  background-image:
+    radial-gradient(ellipse 75% 65% at 8% 0%, rgba(var(--accent-rgb), 0.16), transparent 100%),
+    radial-gradient(ellipse 75% 60% at 55% 100%, rgba(var(--accent-rgb), 0.10), transparent 100%);
+}
+
+:root[data-theme='light'] .app-sidebar {
+  background-image:
+    radial-gradient(ellipse 100% 70% at 0% 0%, rgba(var(--accent-rgb), 0.12), transparent 100%),
+    radial-gradient(ellipse 100% 70% at 100% 100%, rgba(var(--accent-rgb), 0.08), transparent 100%);
+}
+
+:root[data-theme='light'] .settings-card {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.settings-card {
+  box-shadow: var(--settings-card-shadow, none);
+}
+
+.accent-fill,
+.accent-fill * {
+  color: var(--accent-text);
+}
+
+:root[data-theme='light'] .accent-color-selected {
+  outline: 2px solid var(--accent-link);
+  outline-offset: 3px;
 }
 
 .about-resource-row {
@@ -173,41 +212,37 @@ body {
 
 :root[data-theme='light'] .about-icon--gold {
   --about-icon-foreground: #92400e;
-  --about-icon-background: rgba(146, 64, 14, 0.10);
+  --about-icon-background: rgba(146, 64, 14, 0.12);
 }
 
 :root[data-theme='light'] .about-icon--blue {
   --about-icon-foreground: #1d4ed8;
-  --about-icon-background: rgba(29, 78, 216, 0.10);
+  --about-icon-background: rgba(29, 78, 216, 0.12);
 }
 
 :root[data-theme='light'] .about-icon--green {
   --about-icon-foreground: #15803d;
-  --about-icon-background: rgba(21, 128, 61, 0.10);
+  --about-icon-background: rgba(21, 128, 61, 0.12);
 }
 
 :root[data-theme='light'] .about-icon--purple {
   --about-icon-foreground: #7e22ce;
-  --about-icon-background: rgba(126, 34, 206, 0.10);
+  --about-icon-background: rgba(126, 34, 206, 0.12);
 }
 
 :root[data-theme='light'] .about-icon--orange {
   --about-icon-foreground: #c2410c;
-  --about-icon-background: rgba(194, 65, 12, 0.10);
+  --about-icon-background: rgba(194, 65, 12, 0.12);
 }
 
 :root[data-theme='light'] .about-icon--cyan {
   --about-icon-foreground: #0e7490;
-  --about-icon-background: rgba(14, 116, 144, 0.10);
+  --about-icon-background: rgba(14, 116, 144, 0.12);
 }
 
 :root[data-theme='light'] body {
   background: transparent;
-  color: #18181b;
-}
-
-:root[data-theme='light'] #root {
-  background-image: none;
+  color: #17191f;
 }
 
 .accent-fill {

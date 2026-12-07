@@ -1,6 +1,6 @@
 import {fireEvent, render, screen} from '@testing-library/react';
 import {beforeEach, describe, expect, it} from 'vitest';
-import {DEFAULT_ACCENT_COLOR, SettingsProvider, STORAGE_KEY, useAppSettings} from '../lib/settings';
+import {applyAppSettings, DEFAULT_ACCENT_COLOR, loadAppSettings, SettingsProvider, STORAGE_KEY, useAppSettings} from '../lib/settings';
 
 function AccentColorProbe() {
   const {settings, updateSettings} = useAppSettings();
@@ -38,6 +38,29 @@ describe('accent color settings', () => {
     expect(JSON.parse(savedSettings).general.accentColor).toBe('#ffff00');
     expect(document.documentElement.style.getPropertyValue('--accent-color')).toBe('#ffff00');
     expect(document.documentElement.style.getPropertyValue('--accent-rgb')).toBe('255, 255, 0');
+    expect(document.documentElement.style.getPropertyValue('--accent-text')).toBe('#111113');
+  });
+
+  it('updates the theme immediately and provides a contrast-safe accent for light surfaces', () => {
+    const settings = loadAppSettings();
+    settings.general.theme = 'light';
+    settings.general.accentColor = '#ffff00';
+
+    applyAppSettings(settings);
+
+    expect(document.documentElement.dataset.theme).toBe('light');
+    const [red = 'ff', green = 'ff', blue = 'ff'] = document.documentElement.style
+      .getPropertyValue('--accent-link').slice(1).match(/.{2}/g) ?? [];
+    const linearChannel = (hex: string) => {
+      const channel = Number.parseInt(hex, 16) / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    };
+    const linkLuminance = 0.2126 * linearChannel(red) + 0.7152 * linearChannel(green) + 0.0722 * linearChannel(blue);
+    expect(1.05 / (linkLuminance + 0.05)).toBeGreaterThanOrEqual(4.5);
+
+    settings.general.theme = 'dark';
+    applyAppSettings(settings);
+    expect(document.documentElement.dataset.theme).toBe('dark');
     expect(document.documentElement.style.getPropertyValue('--accent-text')).toBe('#111113');
   });
 });
