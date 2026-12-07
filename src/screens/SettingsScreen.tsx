@@ -1,13 +1,13 @@
 import {useEffect, useState, type SelectHTMLAttributes} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-import {faArrowUpRightFromSquare, faBookOpen, faBug, faCheck, faChevronUp, faChevronDown, faCircleInfo, faCode, faDownload, faFilePdf, faFolderOpen, faGear, faGlobe, faImage, faKeyboard, faLanguage, faLock, faMagnifyingGlass, faMicrochip, faMoon, faMusic, faPlayCircle, faRocket, faScaleBalanced, faShieldHalved, faStar, faTriangleExclamation, faUser, faVideo, faWifi, faXmark} from '@fortawesome/free-solid-svg-icons';
+import {faArrowUpRightFromSquare, faBookOpen, faBug, faCheck, faChevronUp, faChevronDown, faCircleInfo, faCode, faDownload, faFilePdf, faFolderOpen, faGear, faGlobe, faImage, faKeyboard, faLanguage, faLock, faMagnifyingGlass, faMicrochip, faMoon, faMusic, faPalette, faPlayCircle, faRocket, faScaleBalanced, faShieldHalved, faStar, faTriangleExclamation, faUser, faVideo, faWifi, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {disable, enable, isEnabled} from '@tauri-apps/plugin-autostart';
 import {isTauri} from '@tauri-apps/api/core';
 import {getVersion} from '@tauri-apps/api/app';
 import {open} from '@tauri-apps/plugin-shell';
 import {useTranslation} from 'react-i18next';
 import {languageNames} from '../lib/i18n';
-import {MEDIA_FORMATS, type AppSettings, type MediaCategory, type ThemePreference, useAppSettings} from '../lib/settings';
+import {DEFAULT_ACCENT_COLOR, MEDIA_FORMATS, type AppSettings, type MediaCategory, type ThemePreference, useAppSettings} from '../lib/settings';
 import {useUpdater} from '../lib/updater';
 import {openRuntimeLicensesWindow, startOnboardingFromSettings} from '../lib/windows';
 
@@ -39,9 +39,10 @@ const mediaDescriptionKeys: Record<MediaCategory, 'settingsImagesDescription' | 
   videos: 'settingsVideosDescription',
   pdf: 'settingsPdfDescription',
 };
-const selectClass = 'w-full appearance-none rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20';
+const selectClass = 'w-full appearance-none rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 outline-none transition accent-focus';
 const cardClass = 'rounded-xl border border-[color:var(--settings-card-border)] bg-zinc-900/70 p-5';
 const settingsTabs: SettingsTab[] = ['general', 'shortcuts', ...mediaCategories, 'about'];
+const accentPresets = ['#0a84ff', '#bf5af2', '#ff375f', '#ff9f0a', '#30d158', '#5e5ce6'];
 const tabIconColors: Record<SettingsTab, string> = {
   general: 'text-blue-400',
   shortcuts: 'text-amber-400',
@@ -184,6 +185,7 @@ export function SettingsScreen() {
       return [
         t('settingsGeneralDescription'), t('language'), t('settingsLanguageDescription'),
         t('settingsTheme'), t('settingsThemeDescription'), t('themeSystem'), t('themeLight'), t('themeDark'),
+        t('settingsAccentColor'), t('settingsAccentColorDescription'), t('settingsAccentColorReset'),
         t('settingsAutoRenameOutputs'), t('settingsAutoRenameOutputsDescription'),
         t('settingsLaunchAtStartup'), t('settingsLaunchAtStartupDescription'),
         t('settingsOnboarding'), t('settingsOnboardingDescription'),
@@ -219,7 +221,7 @@ export function SettingsScreen() {
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder={t('settingsSearchPlaceholder')}
             aria-label={t('settingsSearchPlaceholder')}
-            className="w-full rounded-lg border border-zinc-700/70 bg-zinc-800/70 py-2 pl-9 pr-8 text-xs text-zinc-100 outline-none placeholder:text-zinc-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+            className="w-full rounded-lg border border-zinc-700/70 bg-zinc-800/70 py-2 pl-9 pr-8 text-xs text-zinc-100 outline-none placeholder:text-zinc-500 accent-focus"
           />
           {searchQuery && (
             <button type="button" onClick={() => setSearchQuery('')} aria-label={t('close')} className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-zinc-400 hover:text-zinc-100">
@@ -234,7 +236,7 @@ export function SettingsScreen() {
               role="tab"
               aria-selected={selectedTab === tab}
               onClick={() => setActiveTab(tab)}
-              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13px] font-medium transition ${selectedTab === tab ? 'bg-[#0a84ff] text-white' : 'text-zinc-300 hover:bg-zinc-800/80 hover:text-zinc-100'}`}
+              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13px] font-medium transition ${selectedTab === tab ? 'text-zinc-100! accent-fill' : 'text-zinc-300 hover:bg-zinc-800/80 hover:text-zinc-100'}`}
             >
               <FontAwesomeIcon icon={tabIcons[tab]} className={`w-4 text-center ${selectedTab === tab ? 'text-white' : tabIconColors[tab]}`} />
               {tabName(tab)}
@@ -266,6 +268,7 @@ export function SettingsScreen() {
               onRestartOnboarding={restartOnboarding}
               onLanguageChange={(language) => updateGeneral({language})}
               onThemeChange={(theme) => updateGeneral({theme})}
+              onAccentColorChange={(accentColor) => updateGeneral({accentColor})}
               onAutoRenameOutputsChange={(enabled) => updateGeneral({autoRenameOutputs: enabled})}
               onAutostartChange={(enabled) => void setLaunchAtStartup(enabled)}
               onUpdateSettings={(patch) => updateGeneral(patch)}
@@ -330,12 +333,13 @@ type GeneralSettingsProps = {
   onRestartOnboarding: () => Promise<void>;
   onLanguageChange: (language: string) => void;
   onThemeChange: (theme: ThemePreference) => void;
+  onAccentColorChange: (color: string) => void;
   onAutoRenameOutputsChange: (enabled: boolean) => void;
   onAutostartChange: (enabled: boolean) => void;
   onUpdateSettings: (patch: Partial<AppSettings['general']>) => void;
 };
 
-function GeneralSettings({settings, searchQuery, autostartAvailable, autostartBusy, autostartError, onboardingLaunchError, onRestartOnboarding, onLanguageChange, onThemeChange, onAutoRenameOutputsChange, onAutostartChange, onUpdateSettings}: Readonly<GeneralSettingsProps>) {
+function GeneralSettings({settings, searchQuery, autostartAvailable, autostartBusy, autostartError, onboardingLaunchError, onRestartOnboarding, onLanguageChange, onThemeChange, onAccentColorChange, onAutoRenameOutputsChange, onAutostartChange, onUpdateSettings}: Readonly<GeneralSettingsProps>) {
   const {t} = useTranslation();
   const updater = useUpdater();
   const languageOptions = Object.entries(languageNames).sort(([codeA, nameA], [codeB, nameB]) => {
@@ -366,13 +370,52 @@ function GeneralSettings({settings, searchQuery, autostartAvailable, autostartBu
               ['light', t('themeLight')],
               ['dark', t('themeDark')],
             ] as const).map(([theme, label]) => (
-              <button key={theme} type="button" aria-pressed={settings.general.theme === theme} onClick={() => onThemeChange(theme)} className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${settings.general.theme === theme ? 'bg-[#0a84ff] text-white shadow-sm' : 'text-zinc-400 hover:text-zinc-100'}`}>
+              <button key={theme} type="button" aria-pressed={settings.general.theme === theme} onClick={() => onThemeChange(theme)} className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${settings.general.theme === theme ? 'accent-fill shadow-sm' : 'text-zinc-400 hover:text-zinc-100'}`}>
                 {label}
               </button>
             ))}
           </div>
           </div>
         </section>}
+
+      {matchesSearch(searchQuery, t('settingsAccentColor'), t('settingsAccentColorDescription'), t('settingsAccentColorReset')) && <section className={cardClass}>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <CardHeading icon={faPalette} title={t('settingsAccentColor')} description={t('settingsAccentColorDescription')} color="text-blue-400" compact />
+          <div className="flex items-center gap-4">
+            <div role="group" aria-label={t('settingsAccentColor')} className="flex items-center gap-3">
+              {accentPresets.map((color) => (
+                <button
+                  key={color}
+                  type="button"
+                  aria-label={t('settingsAccentColorPreset', {color})}
+                  aria-pressed={settings.general.accentColor === color}
+                  onClick={() => onAccentColorChange(color)}
+                  className={`h-6 w-6 rounded-full border border-white/20 transition hover:scale-110 ${settings.general.accentColor === color ? 'ring-2 ring-white ring-offset-2 ring-offset-zinc-900' : ''}`}
+                  style={{backgroundColor: color}}
+                />
+              ))}
+              <label className={`accent-picker-swatch relative grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-white/30 transition hover:scale-110 ${!accentPresets.includes(settings.general.accentColor) ? 'ring-2 ring-white ring-offset-2 ring-offset-zinc-900' : ''}`}>
+                <FontAwesomeIcon icon={faPalette} className="pointer-events-none text-[10px] text-white drop-shadow" aria-hidden="true" />
+                <input
+                  type="color"
+                  value={settings.general.accentColor}
+                  aria-label={t('settingsAccentColorCustom')}
+                  onChange={(event) => onAccentColorChange(event.target.value)}
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                />
+              </label>
+            </div>
+            <button
+              type="button"
+              onClick={() => onAccentColorChange(DEFAULT_ACCENT_COLOR)}
+              disabled={settings.general.accentColor === DEFAULT_ACCENT_COLOR}
+              className="text-xs text-zinc-400 underline-offset-2 transition hover:text-zinc-200 hover:underline disabled:cursor-default disabled:no-underline disabled:opacity-40"
+            >
+              {t('settingsAccentColorReset')}
+            </button>
+          </div>
+        </div>
+      </section>}
 
       {matchesSearch(searchQuery, t('settingsAutoRenameOutputs'), t('settingsAutoRenameOutputsDescription')) && <section className={cardClass}>
           <div className="flex flex-wrap items-center justify-between gap-4">

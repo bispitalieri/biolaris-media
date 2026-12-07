@@ -5,10 +5,13 @@ import type {FileType, MergeAudioFormat, OutputFormat} from './media';
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type UpdateCheckInterval = '5m' | 'daily' | 'weekly';
 export type MediaCategory = 'images' | 'audio' | 'videos' | 'pdf';
+export const DEFAULT_ACCENT_COLOR = '#0a84ff';
+
 export type AppSettings = {
   general: {
     language: string;
     theme: ThemePreference;
+    accentColor: string;
     launchAtStartup: boolean;
     autoRenameOutputs: boolean;
     automaticUpdates: boolean;
@@ -37,6 +40,7 @@ const initialSettings: AppSettings = {
   general: {
     language: 'en',
     theme: 'system',
+    accentColor: DEFAULT_ACCENT_COLOR,
     launchAtStartup: false,
     autoRenameOutputs: true,
     automaticUpdates: true,
@@ -68,6 +72,31 @@ const initialSettings: AppSettings = {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isHexColor(value: unknown): value is string {
+  return typeof value === 'string' && /^#[\da-f]{6}$/i.test(value);
+}
+
+function getAccentColors(hexColor: string) {
+  const channels = hexColor.slice(1).match(/.{2}/g)?.map((channel) => Number.parseInt(channel, 16)) ?? [10, 132, 255];
+  const [red, green, blue] = channels;
+  const toLinear = (channel: number) => {
+    const normalized = channel / 255;
+    return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+  };
+  const luminance = 0.2126 * toLinear(red) + 0.7152 * toLinear(green) + 0.0722 * toLinear(blue);
+  const whiteContrast = 1.05 / (luminance + 0.05);
+  const darkContrast = (luminance + 0.05) / 0.05;
+  const hover = channels.map((channel) => Math.round(
+    luminance < 0.18 ? channel + (255 - channel) * 0.12 : channel * 0.88,
+  ));
+
+  return {
+    rgb: `${red}, ${green}, ${blue}`,
+    hover: `#${hover.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`,
+    text: whiteContrast >= darkContrast ? '#ffffff' : '#111113',
+  };
 }
 
 function validQualityMap(value: unknown, defaults: Partial<Record<OutputFormat, number>>) {
@@ -105,6 +134,7 @@ export function loadAppSettings(): AppSettings {
     general: {
       language: typeof general.language === 'string' ? general.language : legacyLanguage,
       theme: general.theme === 'light' || general.theme === 'dark' || general.theme === 'system' ? general.theme : 'system',
+      accentColor: isHexColor(general.accentColor) ? general.accentColor.toLowerCase() : DEFAULT_ACCENT_COLOR,
       launchAtStartup: typeof general.launchAtStartup === 'boolean' ? general.launchAtStartup : false,
       autoRenameOutputs: typeof general.autoRenameOutputs === 'boolean' ? general.autoRenameOutputs : true,
       automaticUpdates: typeof general.automaticUpdates === 'boolean' ? general.automaticUpdates : true,
@@ -146,6 +176,14 @@ function resolveTheme(theme: ThemePreference): 'light' | 'dark' {
 
 export function applyAppSettings(settings: AppSettings) {
   document.documentElement.dataset.theme = resolveTheme(settings.general.theme);
+  const root = document.documentElement;
+  const accentColor = isHexColor(settings.general.accentColor) ? settings.general.accentColor.toLowerCase() : DEFAULT_ACCENT_COLOR;
+  const accent = getAccentColors(accentColor);
+  root.style.setProperty('--accent-color', accentColor);
+  root.style.setProperty('--accent-hover', accent.hover);
+  root.style.setProperty('--accent-text', accent.text);
+  root.style.setProperty('--accent-rgb', accent.rgb);
+  root.style.setProperty('--accent-soft', `rgba(${accent.rgb}, 0.14)`);
   if (i18n.resolvedLanguage !== settings.general.language) {
     void i18n.changeLanguage(settings.general.language);
   }

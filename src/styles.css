@@ -13,6 +13,18 @@
   --app-sidebar-border: rgba(255, 255, 255, 0.10);
   --settings-card-border: rgba(255, 255, 255, 0.08);
   --settings-divider: rgba(255, 255, 255, 0.06);
+  --accent-color: #0a84ff;
+  --accent-hover: #0975e0;
+  --accent-text: #ffffff;
+  --accent-rgb: 10, 132, 255;
+  --accent-soft: rgba(var(--accent-rgb), 0.14);
+  --color-blue-400: var(--accent-hover);
+  --color-blue-500: var(--accent-color);
+  --color-violet-300: var(--accent-color);
+  --color-violet-400: var(--accent-hover);
+  --color-violet-500: var(--accent-hover);
+  --color-violet-600: var(--accent-color);
+  --color-violet-950: rgba(var(--accent-rgb), 0.18);
 }
 
 body {
@@ -28,8 +40,8 @@ body {
   border-radius: 12px;
   background-color: var(--color-zinc-950);
   background-image:
-    radial-gradient(ellipse 75% 65% at 8% 0%, rgba(56, 139, 253, 0.10), transparent 100%),
-    radial-gradient(ellipse 75% 60% at 55% 100%, rgba(99, 102, 241, 0.07), transparent 100%);
+    radial-gradient(ellipse 75% 65% at 8% 0%, rgba(var(--accent-rgb), 0.12), transparent 100%),
+    radial-gradient(ellipse 75% 60% at 55% 100%, rgba(var(--accent-rgb), 0.08), transparent 100%);
 }
 
 .app-sidebar {
@@ -87,9 +99,9 @@ body {
   --color-zinc-300: #3f3f46;
   --color-zinc-200: #27272a;
   --color-zinc-100: #18181b;
-  --color-violet-300: #6d28d9;
-  --color-violet-400: #6d28d9;
-  --color-violet-950: #ddd6fe;
+  --color-violet-300: var(--accent-color);
+  --color-violet-400: var(--accent-hover);
+  --color-violet-950: rgba(var(--accent-rgb), 0.12);
   --color-emerald-400: #047857;
   --color-amber-300: #a16207;
   --color-red-400: #b91c1c;
@@ -107,7 +119,7 @@ body {
 
 .about-resource-row:focus-visible {
   border-radius: 8px;
-  outline: 2px solid #0a84ff;
+  outline: 2px solid var(--accent-color);
   outline-offset: 3px;
 }
 
@@ -196,4 +208,36 @@ body {
 
 :root[data-theme='light'] #root {
   background-image: none;
+}
+
+.accent-fill {
+  background-color: var(--accent-color);
+  color: var(--accent-text);
+}
+
+.accent-fill:hover {
+  background-color: var(--accent-hover);
+}
+
+.accent-focus:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.bg-violet-600,
+.bg-blue-500 {
+  color: var(--accent-text);
+}
+
+.accent-violet-500 {
+  accent-color: var(--accent-color);
+}
+
+.accent-picker-swatch {
+  background: conic-gradient(#ff375f, #ff9f0a, #30d158, #0a84ff, #bf5af2, #ff375f);
+}
+
+.accent-picker-swatch:focus-within {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
 }

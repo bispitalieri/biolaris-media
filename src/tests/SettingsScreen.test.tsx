@@ -1,7 +1,10 @@
 import {fireEvent, render, screen} from '@testing-library/react';
 import {describe, expect, it, vi} from 'vitest';
 import {open} from '@tauri-apps/plugin-shell';
+import {loadAppSettings} from '../lib/settings';
 import {SettingsScreen} from '../screens/SettingsScreen';
+
+const updateSettingsMock = vi.hoisted(() => vi.fn());
 
 vi.mock('@tauri-apps/api/core', () => ({isTauri: () => false}));
 vi.mock('@tauri-apps/plugin-shell', () => ({open: vi.fn()}));
@@ -33,7 +36,7 @@ vi.mock('../lib/settings', async () => {
     ...actual,
     useAppSettings: () => ({
       settings: actual.loadAppSettings(),
-      updateSettings: vi.fn(),
+      updateSettings: updateSettingsMock,
     }),
   };
 });
@@ -74,6 +77,11 @@ const translations: Record<string, string> = {
   themeSystem: 'Segui il sistema',
   themeLight: 'Chiaro',
   themeDark: 'Scuro',
+  settingsAccentColor: 'Colore di accento',
+  settingsAccentColorDescription: 'Scegli il colore di evidenziazione usato nell’interfaccia.',
+  settingsAccentColorPreset: 'Colore di accento {{color}}',
+  settingsAccentColorCustom: 'Scegli un colore di accento personalizzato',
+  settingsAccentColorReset: 'Ripristina',
   language: 'Lingua',
   settingsLanguageDescription: 'Lingua usata nell’interfaccia.',
   settingsDefaultOutputFormat: 'Formato di output predefinito',
@@ -98,6 +106,19 @@ vi.mock('react-i18next', async () => {
 });
 
 describe('SettingsScreen', () => {
+  it('updates the accent color from presets and the custom picker', () => {
+    updateSettingsMock.mockClear();
+    render(<SettingsScreen />);
+
+    fireEvent.click(screen.getByRole('button', {name: 'Colore di accento #bf5af2'}));
+    const presetUpdate = updateSettingsMock.mock.calls[updateSettingsMock.mock.calls.length - 1]?.[0];
+    expect(presetUpdate?.(loadAppSettings()).general.accentColor).toBe('#bf5af2');
+
+    fireEvent.change(screen.getByLabelText('Scegli un colore di accento personalizzato'), {target: {value: '#eeddcc'}});
+    const customUpdate = updateSettingsMock.mock.calls[updateSettingsMock.mock.calls.length - 1]?.[0];
+    expect(customUpdate?.(loadAppSettings()).general.accentColor).toBe('#eeddcc');
+  });
+
   it('filters categories and nested format controls as the search changes', () => {
     render(<SettingsScreen />);
 
