@@ -5,6 +5,14 @@
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: transparent;
   color: #fafafa;
+  --color-zinc-950: #191b20;
+  --color-zinc-900: #22252c;
+  --color-zinc-800: rgba(255, 255, 255, 0.10);
+  --radius-2xl: 14px;
+  --app-sidebar-surface: rgba(29, 31, 37, 0.6);
+  --app-sidebar-border: rgba(255, 255, 255, 0.10);
+  --settings-card-border: rgba(255, 255, 255, 0.08);
+  --settings-divider: rgba(255, 255, 255, 0.06);
 }
 
 body {
@@ -18,7 +26,21 @@ body {
   height: 100vh;
   overflow: hidden;
   border-radius: 12px;
-  background: var(--color-zinc-950);
+  background-color: var(--color-zinc-950);
+  background-image:
+    radial-gradient(ellipse 75% 65% at 8% 0%, rgba(56, 139, 253, 0.10), transparent 100%),
+    radial-gradient(ellipse 75% 60% at 55% 100%, rgba(99, 102, 241, 0.07), transparent 100%);
+}
+
+.app-sidebar {
+  border-right: 1px solid var(--app-sidebar-border);
+  background-color: var(--app-sidebar-surface);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .app-sidebar {
+    backdrop-filter: blur(12px);
+  }
 }
 
 .app-scrollbar {
@@ -54,6 +76,10 @@ body {
   --color-zinc-950: #ffffff;
   --color-zinc-900: #fafafa;
   --color-zinc-800: #f4f4f5;
+  --app-sidebar-surface: rgba(255, 255, 255, 0.88);
+  --app-sidebar-border: rgba(24, 24, 27, 0.08);
+  --settings-card-border: rgba(24, 24, 27, 0.08);
+  --settings-divider: rgba(24, 24, 27, 0.10);
   --color-zinc-700: #e4e4e7;
   --color-zinc-600: #52525b;
   --color-zinc-500: #71717a;
@@ -69,7 +95,105 @@ body {
   --color-red-400: #b91c1c;
 }
 
+.about-resource-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+.about-resource-row:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid #0a84ff;
+  outline-offset: 3px;
+}
+
+.about-icon {
+  --about-icon-foreground: #d4d4d8;
+  --about-icon-background: rgba(212, 212, 216, 0.12);
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--about-icon-foreground);
+  background: var(--about-icon-background);
+  font-size: 13px;
+}
+
+.about-detail-icon {
+  color: var(--about-icon-foreground);
+}
+
+.about-icon--gold {
+  --about-icon-foreground: #fbbf24;
+  --about-icon-background: rgba(251, 191, 36, 0.14);
+}
+
+.about-icon--blue {
+  --about-icon-foreground: #60a5fa;
+  --about-icon-background: rgba(96, 165, 250, 0.14);
+}
+
+.about-icon--green {
+  --about-icon-foreground: #4ade80;
+  --about-icon-background: rgba(74, 222, 128, 0.14);
+}
+
+.about-icon--purple {
+  --about-icon-foreground: #c084fc;
+  --about-icon-background: rgba(192, 132, 252, 0.14);
+}
+
+.about-icon--orange {
+  --about-icon-foreground: #fb923c;
+  --about-icon-background: rgba(251, 146, 60, 0.14);
+}
+
+.about-icon--cyan {
+  --about-icon-foreground: #22d3ee;
+  --about-icon-background: rgba(34, 211, 238, 0.14);
+}
+
+:root[data-theme='light'] .about-icon--gold {
+  --about-icon-foreground: #92400e;
+  --about-icon-background: rgba(146, 64, 14, 0.10);
+}
+
+:root[data-theme='light'] .about-icon--blue {
+  --about-icon-foreground: #1d4ed8;
+  --about-icon-background: rgba(29, 78, 216, 0.10);
+}
+
+:root[data-theme='light'] .about-icon--green {
+  --about-icon-foreground: #15803d;
+  --about-icon-background: rgba(21, 128, 61, 0.10);
+}
+
+:root[data-theme='light'] .about-icon--purple {
+  --about-icon-foreground: #7e22ce;
+  --about-icon-background: rgba(126, 34, 206, 0.10);
+}
+
+:root[data-theme='light'] .about-icon--orange {
+  --about-icon-foreground: #c2410c;
+  --about-icon-background: rgba(194, 65, 12, 0.10);
+}
+
+:root[data-theme='light'] .about-icon--cyan {
+  --about-icon-foreground: #0e7490;
+  --about-icon-background: rgba(14, 116, 144, 0.10);
+}
+
 :root[data-theme='light'] body {
   background: transparent;
   color: #18181b;
+}
+
+:root[data-theme='light'] #root {
+  background-image: none;
 }

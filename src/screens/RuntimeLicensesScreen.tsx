@@ -69,7 +69,7 @@ export function RuntimeLicensesScreen() {
   const rows = buildRuntimeLicenseRows(entries, expandedDependencies);
 
   return (
-    <div className="flex h-full flex-col bg-zinc-950 text-zinc-100">
+    <div className="flex h-full flex-col bg-transparent text-zinc-100">
       <header className="flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-4">
         <h1 className="text-lg font-semibold">{t('runtimeLicensesTitle')}</h1>
       </header>

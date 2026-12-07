@@ -114,7 +114,7 @@ export default function App() {
           <OnboardingScreen onComplete={() => setShowOnboarding(false)} />
         </div>
       ) : isSettingsWindow ? (
-        <div className="app-scrollbar min-h-0 flex-1 overflow-y-auto">
+        <div className="min-h-0 flex-1 overflow-hidden">
           <SettingsScreen />
         </div>
       ) : isRuntimeLicensesWindow ? (

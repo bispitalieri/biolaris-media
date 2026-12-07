@@ -2,16 +2,18 @@ import {beforeEach, describe, expect, it, vi} from 'vitest';
 import {fireEvent, render, screen} from '@testing-library/react';
 import {isTauri} from '@tauri-apps/api/core';
 import TitleBar from '../components/TitleBar';
+import {platform} from "@tauri-apps/plugin-os";
 
 const windowApi = vi.hoisted(() => ({
   close: vi.fn(),
   minimize: vi.fn(),
   setTitle: vi.fn(),
-  startDragging: vi.fn(),
   toggleMaximize: vi.fn(),
 }));
+const osApi = vi.hoisted(() => ({platform: vi.fn()}));
 
 vi.mock('@tauri-apps/api/core', () => ({isTauri: vi.fn()}));
+vi.mock('@tauri-apps/plugin-os', () => osApi);
 vi.mock('@tauri-apps/api/window', () => ({getCurrentWindow: () => windowApi}));
 vi.mock('react-i18next', () => ({useTranslation: () => ({t: (key: string) => key})}));
 
@@ -19,19 +21,18 @@ describe('TitleBar', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(isTauri).mockReturnValue(true);
-    Object.defineProperty(navigator, 'platform', {configurable: true, value: 'Win32'});
+    vi.mocked(platform).mockReturnValue('windows');
   });
 
   it('places controls on the right and drives the current window', () => {
     render(<TitleBar title="Convert"/>);
 
     expect(screen.getByRole('banner')).toHaveAttribute('data-controls-position', 'right');
-    fireEvent.mouseDown(screen.getByText('Convert'), {button: 0, detail: 1});
+    expect(screen.getByText(/Convert/)).toHaveAttribute('data-tauri-drag-region', 'true');
     fireEvent.click(screen.getByRole('button', {name: 'windowMinimize'}));
     fireEvent.click(screen.getByRole('button', {name: 'windowMaximize'}));
     fireEvent.click(screen.getByRole('button', {name: 'windowClose'}));
 
-    expect(windowApi.startDragging).toHaveBeenCalledOnce();
     expect(windowApi.minimize).toHaveBeenCalledOnce();
     expect(windowApi.toggleMaximize).toHaveBeenCalledOnce();
     expect(windowApi.close).toHaveBeenCalledOnce();
@@ -40,19 +41,19 @@ describe('TitleBar', () => {
   it('updates the document and native window title', () => {
     const {rerender} = render(<TitleBar title="Convert"/>);
 
-    expect(screen.getByText('Convert')).toBeInTheDocument();
+    expect(screen.getByText(/Convert/)).toBeInTheDocument();
     expect(document.title).toBe('Convert');
     expect(windowApi.setTitle).toHaveBeenCalledWith('Convert');
 
     rerender(<TitleBar title="Compress"/>);
 
-    expect(screen.getByText('Compress')).toBeInTheDocument();
+    expect(screen.getByText(/Compress/)).toBeInTheDocument();
     expect(document.title).toBe('Compress');
     expect(windowApi.setTitle).toHaveBeenLastCalledWith('Compress');
   });
 
   it('places macOS traffic-light controls on the left', () => {
-    Object.defineProperty(navigator, 'platform', {configurable: true, value: 'MacIntel'});
+    vi.mocked(platform).mockReturnValue('macos');
 
     render(<TitleBar title="Convert"/>);
 
@@ -60,24 +61,24 @@ describe('TitleBar', () => {
   });
 
   it('minimizes on macOS titlebar double-click without starting a second drag', () => {
-    Object.defineProperty(navigator, 'platform', {configurable: true, value: 'MacIntel'});
+    vi.mocked(platform).mockReturnValue('macos');
 
     render(<TitleBar title="Convert"/>);
 
-    const title = screen.getByText('Convert');
+    const title = screen.getByText(/Convert/);
     fireEvent.mouseDown(title, {button: 0, detail: 1});
     fireEvent.mouseUp(title, {button: 0, detail: 1});
     fireEvent.mouseDown(title, {button: 0, detail: 2});
     fireEvent.mouseUp(title, {button: 0, detail: 2});
     fireEvent.doubleClick(title);
 
-    expect(windowApi.startDragging).toHaveBeenCalledOnce();
+    expect(title).toHaveAttribute('data-tauri-drag-region', 'true');
     expect(windowApi.minimize).toHaveBeenCalledOnce();
     expect(windowApi.toggleMaximize).not.toHaveBeenCalled();
   });
 
   it('renders centered, compact macOS controls with the zoom glyph', () => {
-    Object.defineProperty(navigator, 'platform', {configurable: true, value: 'MacIntel'});
+    vi.mocked(platform).mockReturnValue('macos');
 
     render(<TitleBar title="Convert"/>);
 
@@ -97,7 +98,7 @@ describe('TitleBar', () => {
   });
 
   it('shows all macOS control icons when hovering any traffic-light button', () => {
-    Object.defineProperty(navigator, 'platform', {configurable: true, value: 'MacIntel'});
+    vi.mocked(platform).mockReturnValue('macos');
 
     render(<TitleBar title="Convert"/>);
 
@@ -118,7 +119,7 @@ describe('TitleBar', () => {
     render(<TitleBar title="Convert" maximizable={false}/>);
 
     expect(screen.queryByRole('button', {name: 'windowMaximize'})).not.toBeInTheDocument();
-    fireEvent.doubleClick(screen.getByText('Convert'));
+    fireEvent.doubleClick(screen.getByText(/Convert/));
     expect(windowApi.toggleMaximize).not.toHaveBeenCalled();
   });
 });

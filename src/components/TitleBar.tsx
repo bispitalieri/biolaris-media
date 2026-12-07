@@ -105,7 +105,7 @@ export default function TitleBar({title, maximizable = true}: Readonly<{title: s
   );
 
   return (
-    <header className="relative flex h-10 shrink-0 items-center border-b border-zinc-800 bg-zinc-950 text-xs text-zinc-300" data-controls-position={macOS ? 'left' : 'right'}>
+    <header className="relative flex h-10 shrink-0 items-center border-b border-zinc-800 bg-transparent text-xs text-zinc-300" data-controls-position={macOS ? 'left' : 'right'}>
       {macOS ? (
         <>
           <div className="group/traffic-lights z-10 flex shrink-0 items-center gap-2 px-3">
