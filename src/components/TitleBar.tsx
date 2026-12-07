@@ -2,6 +2,7 @@ import React from "react";
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faMinus, faWindowMaximize, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {isTauri} from '@tauri-apps/api/core';
+import { platform } from '@tauri-apps/plugin-os';
 import {getCurrentWindow} from '@tauri-apps/api/window';
 import {useTranslation} from 'react-i18next';
 
@@ -18,7 +19,10 @@ function MacControlIcon({name, className}: Readonly<{ name: MacControlIconName; 
 }
 
 function isMacOS() {
-  return /macintosh|mac os x|macintel/i.test(`${navigator.platform} ${navigator.userAgent}`);
+  if (isTauri()) {
+    return platform() === 'macos';
+  }
+  return /macintosh|mac os x|macintel/i.test(navigator.userAgent);
 }
 
 export default function TitleBar({title, maximizable = true}: Readonly<{title: string; maximizable?: boolean}>) {
