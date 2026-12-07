@@ -118,7 +118,7 @@ export default function TitleBar({title, maximizable = true}: Readonly<{title: s
             onDoubleClick={maximizable ? handleDragDoubleClick : undefined}
             className="relative flex h-full min-w-0 flex-1 cursor-default select-none items-center justify-center"
           >
-            <TooltipText className="truncate">Biolaris Media — {title}</TooltipText>
+            <TooltipText data-tauri-drag-region={true} className="truncate">Biolaris Media — {title}</TooltipText>
           </div>
           <div aria-hidden="true" className={maximizable ? 'w-[82px] shrink-0' : 'w-[60px] shrink-0'} />
         </>
@@ -129,7 +129,7 @@ export default function TitleBar({title, maximizable = true}: Readonly<{title: s
             onDoubleClick={maximizable ? handleDragDoubleClick : undefined}
             data-tauri-drag-region={true}
           >
-            <TooltipText className="truncate">Biolaris Media — {title}</TooltipText>
+            <TooltipText data-tauri-drag-region={true} className="truncate">Biolaris Media — {title}</TooltipText>
           </div>
           <div className="z-10 flex h-full shrink-0 items-center">
             {minimizeButton}
