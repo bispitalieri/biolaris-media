@@ -81,15 +81,19 @@ pub(crate) async fn enqueue_vectorize(
       };
 
       let config = config_for_style(&style);
-      let svg = vtracer::convert(color_img, config)
+      let session = config
+        .build()
+        .map_err(|e| format!("Configurazione non valida: {e}"))?;
+      let svg = session
+        .to_svg(&color_img)
         .map_err(|e| format!("Errore durante la vettorizzazione: {e}"))?;
 
-      std::fs::write(&output_path, svg.to_string())
+      std::fs::write(&output_path, svg)
         .map_err(|e| format!("Impossibile scrivere il file SVG: {e}"))?;
 
       Ok(())
     })
-    .await
+      .await
     .map_err(|e| format!("Task di vettorizzazione fallito: {e}"))
     .and_then(|res| res);
 
@@ -128,7 +132,7 @@ mod tests {
     assert!(matches!(photo_cfg.hierarchical, vtracer::Hierarchical::Stacked));
 
     let bw_cfg = config_for_style("bw");
-    assert!(matches!(bw_cfg.color_mode, vtracer::ColorMode::Binary));
+    assert!(matches!(bw_cfg.clustering, vtracer::Clustering::Binary));
   }
 
   #[test]
@@ -153,11 +157,14 @@ mod tests {
     };
 
     let config = config_for_style("logo");
-    let svg = vtracer::convert(color_img, config).expect("vectorization failed");
-    let svg_str = svg.to_string();
+    let svg = config
+      .build()
+      .expect("invalid vectorization config")
+      .to_svg(&color_img)
+      .expect("vectorization failed");
 
-    assert!(svg_str.contains("<svg"));
-    assert!(svg_str.contains("path"));
-    assert!(svg_str.contains("</svg>"));
+    assert!(svg.contains("<svg"));
+    assert!(svg.contains("path"));
+    assert!(svg.contains("</svg>"));
   }
 }

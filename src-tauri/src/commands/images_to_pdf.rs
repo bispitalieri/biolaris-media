@@ -233,8 +233,8 @@ fn build_pdf(inputs: &[PathBuf], size: PageSize, quality: u8) -> Result<Document
             vec![
                 Object::Integer(0),
                 Object::Integer(0),
-                Object::Real(page_width as f32),
-                Object::Real(page_height as f32),
+                Object::Real((page_width as f32).into()),
+                Object::Real((page_height as f32).into()),
             ],
         );
         page.set("Resources", Object::Dictionary(resources));

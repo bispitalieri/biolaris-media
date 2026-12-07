@@ -29,13 +29,14 @@ num_cpus = "1"
 uuid = { version = "1", features = ["v4"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
-vtracer = "0.6.5"
-lopdf = { version = "0.46", default-features = false }
+vtracer = "1"
+lopdf = { version = "0", default-features = false }
 tauri-plugin-updater = "2"
 tauri-plugin-process = "2"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-rust-i18n = "3"
+rust-i18n = "4"
+tauri-plugin-os = "2"
 
 [package.metadata.i18n]
 available-locales = ["it", "en"]
