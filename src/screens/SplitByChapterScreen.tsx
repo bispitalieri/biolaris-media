@@ -3,8 +3,10 @@ import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {convertFileSrc} from '@tauri-apps/api/core';
 import {faBookOpen, faFolderOpen, faPause, faPlay} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
+import {TooltipText} from '../components/TooltipText';
 import {useAppSettings} from '../lib/settings';
 import {DropZone} from '../components/DropZone';
+import {ActionBar} from '../components/ActionBar';
 import {
   enqueueSplitByChapter,
   openOutputDirectory,
@@ -254,8 +256,8 @@ export function SplitByChapterScreen() {
           <FontAwesomeIcon icon={faBookOpen}/>
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium">{selection.name}</p>
-          <p className="truncate text-xs text-zinc-500">{selection.path}</p>
+          <TooltipText as="p" className="truncate text-sm font-medium">{selection.name}</TooltipText>
+          <TooltipText as="p" className="truncate text-xs text-zinc-500">{selection.path}</TooltipText>
         </div>
         {!running && <button type="button" onClick={() => selectFiles([])} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800">{t('clear')}</button>}
       </div>
@@ -294,16 +296,16 @@ export function SplitByChapterScreen() {
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
 
     {info && <section className="mt-6">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div><h2 className="text-lg font-semibold">{t('splitByChapterList')}</h2><p className="text-sm text-zinc-400">{t('splitByChapterCount', {count: info.chapters.length})}</p></div>
         <button type="button" disabled={running || loading || info.chapters.length === 0} onClick={() => void split()} className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
           {running ? t('splitByChapterRunning') : t('splitByChapterAction')}
         </button>
-      </div>
+      </ActionBar>
       <div className="space-y-2">
         {info.chapters.map((chapter, index) => <article key={`${chapter.start}-${index}`} className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-zinc-800 text-sm text-zinc-400">{index + 1}</span>
-          <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{chapter.title}</p><p className="text-xs text-zinc-500">{timestamp(chapter.start)} – {timestamp(chapter.end)}</p></div>
+          <div className="min-w-0 flex-1"><TooltipText as="p" className="truncate text-sm font-medium">{chapter.title}</TooltipText><p className="text-xs text-zinc-500">{timestamp(chapter.start)} – {timestamp(chapter.end)}</p></div>
           <button type="button"
                   aria-label={t(playingChapter === index ? 'splitByChapterPause' : 'splitByChapterPlay', {name: chapter.title})}
                   title={t(playingChapter === index ? 'splitByChapterPause' : 'splitByChapterPlay', {name: chapter.title})}

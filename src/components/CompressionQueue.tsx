@@ -1,5 +1,7 @@
 import type {CompressionQuality} from '../lib/media';
+import {ActionBar} from './ActionBar';
 import {useTranslation} from 'react-i18next';
+import {TooltipText} from './TooltipText';
 
 export type CompressionQueueItem = {
   path: string;
@@ -35,19 +37,19 @@ export function CompressionQueue({items, onChange, onCompress, onOpenOutput, onO
   };
   const hasCompleted = items.some((item) => item.status === 'completed');
   return <section className="mt-8">
-    <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+    <ActionBar className="mb-3 flex flex-wrap items-end justify-between gap-2">
       <div><h2 className="text-lg font-semibold">{t('compressionQueue')}</h2><p className="text-sm text-zinc-400">{t('concurrentProcesses', {count: parallelism})}</p></div>
       <div className="flex flex-wrap items-center gap-2">
         {hasCompleted && <button onClick={onRemoveCompleted} className="rounded-lg border border-zinc-700 px-3 py-1 text-xs hover:bg-zinc-800">{t('removeCompleted')}</button>}
         {items.length > 0 && <button onClick={onClear} className="rounded-lg border border-zinc-700 px-3 py-1 text-xs hover:bg-zinc-800">{t('clearQueue')}</button>}
         <span className="rounded-full bg-zinc-800 px-3 py-1 text-xs text-zinc-300">{t('fileCount', {count: items.length})}</span></div>
-    </div>
+    </ActionBar>
     {items.length === 0 ?
       <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('emptyQueue')}</div> :
       <div className="space-y-3">{items.map((item) => <article key={item.path} className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="min-w-0 flex-1"><p className="truncate font-medium">{item.name}</p><p
-            className="truncate text-xs text-zinc-500">{item.path}</p></div>
+          <div className="min-w-0 flex-1"><TooltipText as="p" className="truncate font-medium">{item.name}</TooltipText><TooltipText as="p"
+            className="truncate text-xs text-zinc-500">{item.path}</TooltipText></div>
           <label className="flex items-center gap-2 text-xs text-zinc-400">{t('quality')}
             <select aria-label={t('compressionQualityFor', {name: item.name})} value={item.quality} onChange={(e) => onChange(item.path, {quality: Number(e.target.value) as CompressionQuality})} className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm">
               {qualityOptions.map((q) => <option key={q} value={q}>{q}%</option>)}

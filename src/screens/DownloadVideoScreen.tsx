@@ -1,6 +1,8 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {open} from '@tauri-apps/plugin-dialog';
 import {useTranslation} from 'react-i18next';
+import {ActionBar} from '../components/ActionBar';
+import {TooltipText} from '../components/TooltipText';
 import {enqueueVideoDownload, openOutputDirectory, subscribeToProgress, type JobUpdate} from '../lib/media';
 
 export function DownloadVideoScreen() {
@@ -55,11 +57,11 @@ export function DownloadVideoScreen() {
       <label className="flex flex-col gap-2 text-sm font-medium" htmlFor="video-links">{t('downloadVideoLinks')}</label>
       <textarea id="video-links" value={links} disabled={running} onChange={(event) => { setLinks(event.target.value); setStatus('ready'); setError(null); }} placeholder={t('downloadVideoPlaceholder')} rows={7} spellCheck={false} className="mt-2 w-full resize-y rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 font-mono text-sm text-zinc-100 placeholder:font-sans placeholder:text-zinc-500 disabled:opacity-50" />
       <p className="mt-2 text-xs text-zinc-500">{t('downloadVideoLinkCount', {count: urls.length})}</p>
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button type="button" disabled={running} onClick={() => void chooseDirectory()} className="max-w-full truncate rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 disabled:opacity-50">{outputDirectory || t('downloadVideoDefaultFolder')}</button>
+      <ActionBar className="mt-5 flex flex-wrap items-center gap-3">
+        <TooltipText as="button" type="button" disabled={running} onClick={() => void chooseDirectory()} className="max-w-full truncate rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 disabled:opacity-50">{outputDirectory || t('downloadVideoDefaultFolder')}</TooltipText>
         {outputDirectory && <button type="button" disabled={running} onClick={() => setOutputDirectory(null)} className="rounded-lg px-2 py-2 text-sm text-zinc-400 hover:text-white disabled:opacity-50">{t('downloadVideoUseDefault')}</button>}
         <button type="button" disabled={!urls.length || running} onClick={() => void start()} className="ml-auto rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">{running ? t('downloadVideoRunning') : t('downloadVideoAction', {count: urls.length})}</button>
-      </div>
+      </ActionBar>
     </section>
     {(running || status === 'completed') && <section className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4" aria-live="polite">
       <div className="flex justify-between text-sm"><span>{running ? t('statusRunning') : t('statusCompleted')}</span><span className="text-zinc-400">{progress}%</span></div>

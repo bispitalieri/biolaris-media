@@ -151,7 +151,7 @@ export function ConvertScreen() {
         <h1 className="text-xl font-bold tracking-tight">{t('convertTitle')}</h1>
         <p className="text-sm text-zinc-500">{t('convertDescription')}</p>
       </header>
-      <DropZone onFiles={addFilesConvert}/>
+      <DropZone onFiles={addFilesConvert} multiple/>
       {openError && <p role="alert" className="mt-3 text-sm text-red-400">{t('openOutputError', {error: openError})}</p>}
       <ConversionQueue
         items={items}

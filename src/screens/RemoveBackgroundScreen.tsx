@@ -3,6 +3,7 @@ import {readFile} from '@tauri-apps/plugin-fs';
 import {useTranslation} from 'react-i18next';
 import {useAppSettings} from '../lib/settings';
 import {DropZone} from '../components/DropZone';
+import {ActionBar} from '../components/ActionBar';
 import {detectFileType, openOutputDirectory, openOutputFile, saveBackgroundRemovedPng} from '../lib/media';
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import wasmFactoryUrl from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
@@ -247,13 +248,13 @@ export function RemoveBackgroundScreen() {
           onLoad={event => { const element = event.currentTarget; setImage(current => current?.path === image.path ? {...current,width:element.naturalWidth,height:element.naturalHeight} : current); }}
           onError={() => setError(t('cropImageDecodeError'))} className="block max-h-[55vh] max-w-full rounded-lg object-contain" />
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+      <ActionBar className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-zinc-400">{resultUrl ? t('removeBackgroundPreview') : t('removeBackgroundHint')}</p>
         {status !== 'completed' && <button type="button" onClick={() => void removeBackground()} disabled={busy || loading || image.width === 0}
           className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
           {busy ? t(status === 'loading-model' ? 'removeBackgroundLoadingModel' : status === 'processing' ? 'removeBackgroundProcessing' : 'removeBackgroundSaving') : t('removeBackgroundAction')}
         </button>}
-      </div>
+      </ActionBar>
       </> : <div className="flex min-h-56 items-center justify-center rounded-xl border border-dashed border-zinc-800 text-sm text-zinc-500">
         {t('removeBackgroundEmptyPreview')}
       </div>}

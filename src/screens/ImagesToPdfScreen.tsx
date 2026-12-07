@@ -5,6 +5,8 @@ import {faArrowDown, faArrowUp, faGripVertical, faLock, faTrash} from '@fortawes
 import {useTranslation} from 'react-i18next';
 import {useAppSettings} from '../lib/settings';
 import {DropZone} from '../components/DropZone';
+import {ActionBar} from '../components/ActionBar';
+import {TooltipText} from '../components/TooltipText';
 import {
   enqueueImagesToPdf,
   previewImageForPdf,
@@ -308,7 +310,7 @@ export function ImagesToPdfScreen() {
     />
 
     <section className="mt-6">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">{t('imagesToPdfList')}</h2>
           <p className="text-sm text-zinc-400">{t('imagesToPdfCount', {count: images.length})}</p>
@@ -385,7 +387,7 @@ export function ImagesToPdfScreen() {
             {running ? t('imagesToPdfRunning') : t('imagesToPdfAction')}
           </button>
         </div>
-      </div>
+      </ActionBar>
 
       {images.length === 0 ? <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('imagesToPdfEmpty')}</div>
         : <div className="space-y-2" onContextMenu={(event) => event.preventDefault()}>
@@ -423,8 +425,8 @@ export function ImagesToPdfScreen() {
                 </div>
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">{image.name}</p>
-                <p className="truncate text-xs text-zinc-500">{image.path}</p>
+                <TooltipText as="p" className="truncate text-sm font-medium">{image.name}</TooltipText>
+                <TooltipText as="p" className="truncate text-xs text-zinc-500">{image.path}</TooltipText>
                 {!image.preview && !image.error && <p className="mt-1 text-xs text-zinc-400">{t('imagesToPdfPreviewLoading')}</p>}
                 {image.error && <p className="mt-1 break-words text-xs text-red-300">{t('imagesToPdfPreviewError', {error: image.error})}</p>}
                 {image.preview && <p className="mt-1 text-xs text-zinc-500">{image.preview.width} × {image.preview.height} px</p>}

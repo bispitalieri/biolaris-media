@@ -2,7 +2,9 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faFilePdf, faFolderOpen, faLock, faTrash, faTriangleExclamation} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
+import {TooltipText} from '../components/TooltipText';
 import {DropZone} from '../components/DropZone';
+import {ActionBar} from '../components/ActionBar';
 import {
   enqueueSplitPdfs,
   openOutputDirectory,
@@ -169,7 +171,7 @@ export function SplitPdfsScreen() {
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
 
     <section className="mt-6">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">{t('splitPdfsList')}</h2>
           <p className="text-sm text-zinc-400">{t('splitPdfsCount', {count: files.length})}</p>
@@ -184,7 +186,7 @@ export function SplitPdfsScreen() {
             {running ? t('splitPdfsRunning') : t('splitPdfsAction')}
           </button>
         </div>
-      </div>
+      </ActionBar>
       {lockedFiles.length > 0 && <p role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-orange-700/50 bg-orange-950/30 px-4 py-3 text-sm text-orange-300">
         <FontAwesomeIcon icon={faLock} className="mt-0.5 shrink-0"/>
         {t('splitPdfsLockedFiles', {count: lockedFiles.length})}
@@ -200,8 +202,8 @@ export function SplitPdfsScreen() {
               <FontAwesomeIcon icon={file.status === 'locked' ? faLock : faFilePdf}/>
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{file.name}</p>
-              <p className="truncate text-xs text-zinc-500">{file.path}</p>
+              <TooltipText as="p" className="truncate text-sm font-medium">{file.name}</TooltipText>
+              <TooltipText as="p" className="truncate text-xs text-zinc-500">{file.path}</TooltipText>
               {file.status === 'checking' && <p className="mt-1 text-xs text-zinc-400">{t('splitPdfsChecking')}</p>}
               {file.info?.pageCount != null && <p className="mt-1 text-xs text-zinc-400">{t('splitPdfsPageCount', {count: file.info.pageCount})}</p>}
               {file.status === 'locked' && <p className="mt-1 text-xs text-orange-300">{t('splitPdfsUnlock')}</p>}

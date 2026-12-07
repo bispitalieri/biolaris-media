@@ -2,8 +2,10 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faArrowDown, faArrowUp, faImage, faTrash} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
+import {TooltipText} from '../components/TooltipText';
 import {useAppSettings} from '../lib/settings';
 import {DropZone} from '../components/DropZone';
+import {ActionBar} from '../components/ActionBar';
 import {
   enqueueSlideshow,
   subscribeToProgress,
@@ -225,7 +227,7 @@ export function SlideshowScreen() {
       </section>
 
       <section className="mt-6">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold">{t('slideshowImages')}</h2>
             <p className="text-sm text-zinc-400">{t('slideshowSelectedCount', {selected: selectedImages.length, total: images.length})}</p>
@@ -236,7 +238,7 @@ export function SlideshowScreen() {
               {isRunning ? t('slideshowCreating') : t('createSlideshow')}
             </button>
           </div>
-        </div>
+        </ActionBar>
 
         {images.length === 0 ? (
           <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('slideshowEmpty')}</div>
@@ -247,8 +249,8 @@ export function SlideshowScreen() {
                 <input type="checkbox" aria-label={t('slideshowSelectImage', {name: image.name})} checked={image.selected} disabled={isRunning} onChange={(event) => updateSelection(image.path, event.target.checked)} className="h-4 w-4 accent-violet-500 disabled:opacity-50"/>
                 <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-zinc-800 text-zinc-400"><FontAwesomeIcon icon={faImage}/></div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{image.name}</p>
-                  <p className="truncate text-xs text-zinc-500">{image.path}</p>
+                  <TooltipText as="p" className="truncate text-sm font-medium">{image.name}</TooltipText>
+                  <TooltipText as="p" className="truncate text-xs text-zinc-500">{image.path}</TooltipText>
                 </div>
                 <span className="hidden text-xs text-zinc-500 sm:inline">{index + 1}</span>
                 <div className="flex shrink-0 items-center gap-1">

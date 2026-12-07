@@ -3,6 +3,8 @@ import {useState} from 'react';
 import type {OutputFormat, FileType} from '../lib/media';
 import {useTranslation} from 'react-i18next';
 import {getConfiguredQuality} from '../lib/settings';
+import {ActionBar} from './ActionBar';
+import {TooltipText} from './TooltipText';
 
 export type QueueItem = {
   path: string;
@@ -65,13 +67,13 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
   const selectedQuality = selected[0]?.quality ?? 23;
   
   return <section className="mt-8">
-    <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+    <ActionBar className="mb-3 flex flex-wrap items-end justify-between gap-2">
       <div><h2 className="text-lg font-semibold">{t('conversionQueue')}</h2><p className="text-sm text-zinc-400">{t('concurrentProcesses', {count: parallelism})}</p></div>
       <div className="flex flex-wrap items-center gap-2">
         {hasCompleted && <button onClick={onRemoveCompleted} className="rounded-lg border border-zinc-700 px-3 py-1 text-xs hover:bg-zinc-800">{t('removeCompleted')}</button>}
         {items.length > 0 && <button onClick={onClear} className="rounded-lg border border-zinc-700 px-3 py-1 text-xs hover:bg-zinc-800">{t('clearQueue')}</button>}
         <span className="rounded-full bg-zinc-800 px-3 py-1 text-xs text-zinc-300">{t('fileCount', {count: items.length})}</span></div>
-    </div>
+    </ActionBar>
     {items.length === 0 ? (
       <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('emptyQueue')}</div>
     ) : (
@@ -107,8 +109,8 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
           <article key={item.path} className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
             <div className="flex flex-wrap items-center gap-3">
               <input type="checkbox" aria-label={t('selectFile', {name: item.name})} checked={selectedPaths.includes(item.path)} onChange={() => setSelectedPaths((current) => current.includes(item.path) ? current.filter((path) => path !== item.path) : [...current, item.path])} />
-              <div className="min-w-0 flex-1"><p className="truncate font-medium">{item.name}</p><p
-                className="truncate text-xs text-zinc-500">{item.path}</p></div>
+              <div className="min-w-0 flex-1"><TooltipText as="p" className="truncate font-medium">{item.name}</TooltipText><TooltipText as="p"
+                className="truncate text-xs text-zinc-500">{item.path}</TooltipText></div>
               {selected.length === 0 && item.status !== 'completed' && <select aria-label={t('outputFormatFor', {name: item.name})} value={item.format} disabled={item.status === 'running'} onChange={(e) => {
                 const format = e.target.value as OutputFormat;
                 onChange(item.path, {format, quality: getConfiguredQuality(detectFileType(item.path), format)});

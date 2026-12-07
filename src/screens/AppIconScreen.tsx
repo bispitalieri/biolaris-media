@@ -3,6 +3,7 @@ import {readFile} from '@tauri-apps/plugin-fs';
 import {open} from '@tauri-apps/plugin-dialog';
 import {useTranslation} from 'react-i18next';
 import {DropZone} from '../components/DropZone';
+import {ActionBar} from '../components/ActionBar';
 import {createAppIcons, type AppIconInput, type AppIconPlatform, type AppIconPlatforms} from '../lib/appIcon';
 
 const defaults: AppIconPlatforms = {windows:true, macos:true, ios:true, android:true, web:true};
@@ -94,10 +95,10 @@ export function AppIconScreen() {
         <span><span className="block font-medium">{system.label}</span><span className="text-xs text-zinc-400">{system.detail}</span></span>
       </label>)}
     </div></div>
-    <div className="flex flex-wrap items-center gap-3">
+    <ActionBar className="flex flex-wrap items-center gap-3">
       <button type="button" onClick={() => void chooseOutput()} className="rounded-lg border border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-900">{outputDirectory || t('appIconChooseOutput')}</button>
       <button type="button" disabled={!image || !outputDirectory || busy || !Object.values(platforms).some(Boolean)} onClick={() => void generate()} className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50">{busy ? t('appIconProcessing') : t('appIconCreate')}</button>
-    </div>
+    </ActionBar>
     {outputs.length > 0 && <div role="status" className="rounded-xl border border-emerald-900 bg-emerald-950/30 p-4"><p className="mb-2 font-medium text-emerald-200">{t('appIconComplete')}</p>{outputs.map(path => <p key={path} className="break-all text-xs text-zinc-300">{path}</p>)}</div>}
   </section>;
 }

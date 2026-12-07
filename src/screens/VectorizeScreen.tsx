@@ -1,6 +1,8 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
+import {TooltipText} from '../components/TooltipText';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
+import {ActionBar} from '../components/ActionBar';
 import {
   faBezierCurve,
   faFolderOpen,
@@ -443,10 +445,10 @@ export function VectorizeScreen() {
                       </span>
 
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium text-zinc-100">{item.name}</p>
-                        <p className="truncate text-xs text-zinc-500">
+                        <TooltipText as="p" className="truncate font-medium text-zinc-100">{item.name}</TooltipText>
+                        <TooltipText as="p" className="truncate text-xs text-zinc-500">
                           {getDirectory(item.path)}
-                        </p>
+                        </TooltipText>
                       </div>
 
                       {/* Dropdown for per-image style */}
@@ -551,9 +553,9 @@ export function VectorizeScreen() {
 
                     {/* Output path display when completed */}
                     {item.status === 'completed' && item.outputPath && (
-                      <p className="mt-2 truncate text-xs text-emerald-400/90">
+                      <TooltipText as="p" className="mt-2 truncate text-xs text-emerald-400/90">
                         ✓ {getBasename(item.outputPath)} · {item.outputPath}
-                      </p>
+                      </TooltipText>
                     )}
 
                     {/* Error message when failed */}
@@ -570,7 +572,7 @@ export function VectorizeScreen() {
 
       {/* Bottom Bar: Global style picker & batch actions */}
       {items.length > 0 && (
-        <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-zinc-700 bg-zinc-950/95 p-4 shadow-2xl backdrop-blur-md">
+        <ActionBar position="bottom" className="flex flex-wrap items-center justify-between gap-4">
           {/* Style Picker in bottom bar */}
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
@@ -663,7 +665,7 @@ export function VectorizeScreen() {
               </span>
             </button>
           </div>
-        </div>
+        </ActionBar>
       )}
     </section>
   );

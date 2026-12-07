@@ -4,6 +4,8 @@ import {faArrowDown, faArrowUp, faFilm, faTrash} from '@fortawesome/free-solid-s
 import {useTranslation} from 'react-i18next';
 import {useAppSettings} from '../lib/settings';
 import {DropZone} from '../components/DropZone';
+import {ActionBar} from '../components/ActionBar';
+import {TooltipText} from '../components/TooltipText';
 import {enqueueCombineVideos, openOutputDirectory, openOutputFile, type JobUpdate, subscribeToProgress} from '../lib/media';
 
 type Video = { path: string; name: string };
@@ -149,7 +151,7 @@ export function CombineVideosScreen() {
     {openError && <p role="alert" className="mt-3 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{openError}</p>}
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
     <section className="mt-6">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div><h2 className="text-lg font-semibold">{t('combineVideosList')}</h2><p
           className="text-sm text-zinc-400">{t('combineVideosCount', {count: videos.length})}</p></div>
         <div className="flex gap-2">
@@ -160,13 +162,13 @@ export function CombineVideosScreen() {
           }} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 disabled:opacity-40">{t('clear')}</button>
           <button type="button" disabled={videos.length < 2 || running} onClick={() => void combine()} className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">{running ? t('combineVideosRunning') : t('combineVideosAction')}</button>
         </div>
-      </div>
+      </ActionBar>
       {videos.length === 0 ? <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('combineVideosEmpty')}</div> :
         <div className="space-y-2">{videos.map((video, index) => <article key={video.path} className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-3">
           <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-zinc-800 text-zinc-400">
             <FontAwesomeIcon icon={faFilm}/></div>
-          <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{video.name}</p><p
-            className="truncate text-xs text-zinc-500">{video.path}</p></div>
+          <div className="min-w-0 flex-1"><TooltipText as="p" className="truncate text-sm font-medium">{video.name}</TooltipText><TooltipText as="p"
+            className="truncate text-xs text-zinc-500">{video.path}</TooltipText></div>
           <span className="hidden text-xs text-zinc-500 sm:inline">{index + 1}</span>
           <div className="flex shrink-0 items-center gap-1">
             <button type="button" aria-label={t('combineVideosMoveUp', {name: video.name})}

@@ -3,8 +3,10 @@ import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {convertFileSrc} from '@tauri-apps/api/core';
 import {faGripVertical, faMusic, faPause, faPlay, faTrash, faTriangleExclamation} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
+import {TooltipText} from '../components/TooltipText';
 import {useAppSettings} from '../lib/settings';
 import {DropZone} from '../components/DropZone';
+import {ActionBar} from '../components/ActionBar';
 import {
   enqueueMergeAudio,
   openOutputDirectory,
@@ -357,7 +359,7 @@ export function MergeAudioScreen() {
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
 
     <section className="mt-6">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">{t('mergeAudioList')}</h2>
           <p className="text-sm text-zinc-400">{t('mergeAudioCount', {count: tracks.length})}</p>
@@ -376,7 +378,7 @@ export function MergeAudioScreen() {
             {running ? t('mergeAudioRunning') : t('mergeAudioAction')}
           </button>
         </div>
-      </div>
+      </ActionBar>
       {invalidTracks.length > 0 && <p role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-orange-700/50 bg-orange-950/30 px-4 py-3 text-sm text-orange-300">
         <FontAwesomeIcon icon={faTriangleExclamation} className="mt-0.5 shrink-0"/>
         {t('mergeAudioInvalidFiles', {count: invalidTracks.length})}
@@ -401,8 +403,8 @@ export function MergeAudioScreen() {
             <FontAwesomeIcon icon={faGripVertical} className="cursor-grab text-zinc-600"/>
             <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-zinc-800 text-zinc-400"><FontAwesomeIcon icon={faMusic}/></div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{track.name}</p>
-              <p className="truncate text-xs text-zinc-500">{track.path}</p>
+              <TooltipText as="p" className="truncate text-sm font-medium">{track.name}</TooltipText>
+              <TooltipText as="p" className="truncate text-xs text-zinc-500">{track.path}</TooltipText>
               {track.status === 'checking' && <p className="mt-1 text-xs text-zinc-400">{t('mergeAudioChecking')}</p>}
               {track.status === 'invalid' && <p className="mt-1 text-xs text-orange-300">{t('mergeAudioUnreadable', {error: track.error})}</p>}
             </div>
@@ -422,7 +424,7 @@ export function MergeAudioScreen() {
           </article>)}
         </div>}
       {previewTrack && <div className="mt-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3">
-        <p className="mb-2 truncate text-sm font-medium">{t('mergeAudioPreview', {name: previewTrack.name})}</p>
+        <TooltipText as="p" className="mb-2 truncate text-sm font-medium">{t('mergeAudioPreview', {name: previewTrack.name})}</TooltipText>
         <audio ref={audioRef} controls preload="metadata" className="w-full"
                onPlay={() => setPlayingPath(previewTrack.trackPath)}
                onPause={() => setPlayingPath(null)}

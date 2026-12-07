@@ -3,6 +3,8 @@ import {readFile} from '@tauri-apps/plugin-fs';
 import {useTranslation} from 'react-i18next';
 import {useAppSettings} from '../lib/settings';
 import {DropZone} from '../components/DropZone';
+import {TooltipText} from '../components/TooltipText';
+import {ActionBar} from '../components/ActionBar';
 import {detectFileType, enqueueCrop, subscribeToProgress, type JobUpdate} from '../lib/media';
 
 type CropRect = {x: number; y: number; width: number; height: number};
@@ -222,7 +224,7 @@ export function CropScreen() {
       {image && <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="truncate font-medium">{image.name}</h2>
+            <TooltipText as="h2" className="truncate font-medium">{image.name}</TooltipText>
             <p className="mt-1 text-xs text-zinc-500">{image.width > 0 ? `${image.width} × ${image.height} px` : image.path}</p>
           </div>
           <label className="flex items-center gap-2 text-xs text-zinc-400">
@@ -274,7 +276,7 @@ export function CropScreen() {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <ActionBar className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="text-sm text-zinc-400">
             {hasSelection ? <>{t('cropSelection')}: <span className="font-medium text-zinc-200">{selection!.width} × {selection!.height} px</span></> : t('cropDragHint')}
           </div>
@@ -282,7 +284,7 @@ export function CropScreen() {
             <button type="button" onClick={() => setSelection(null)} disabled={!hasSelection || status === 'running'} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">{t('cropReset')}</button>
             <button type="button" onClick={() => void crop()} disabled={!hasSelection || status === 'running' || image.width === 0} className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">{status === 'running' ? `${t('statusRunning')} · ${progress}%` : t('cropSave')}</button>
           </div>
-        </div>
+        </ActionBar>
 
         {status === 'running' && <div className="mt-3 flex items-center gap-3" role="status" aria-live="polite">
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-800">

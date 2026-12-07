@@ -2,7 +2,9 @@ import {useCallback, useEffect, useRef, useState, type MouseEvent, type PointerE
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faGripVertical, faTrash, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
+import {TooltipText} from '../components/TooltipText';
 import {DropZone} from '../components/DropZone';
+import {ActionBar} from '../components/ActionBar';
 import {
   openOutputDirectory,
   openOutputFile,
@@ -257,10 +259,10 @@ export function OrganizePagesScreen() {
     />
 
     {pdfPath && <section className="mt-6">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-lg font-semibold">{t('organizePagesList')}</h2>
-          <p className="truncate text-sm text-zinc-400">{basename(pdfPath)}</p>
+          <TooltipText as="p" className="truncate text-sm text-zinc-400">{basename(pdfPath)}</TooltipText>
           {!loading && pages.length > 0 && <p className="text-xs text-zinc-500">
             {t('organizePagesCount', {count: pages.length})}
           </p>}
@@ -276,7 +278,7 @@ export function OrganizePagesScreen() {
             {saving ? t('organizePagesSaving') : t('organizePagesSave')}
           </button>
         </div>
-      </div>
+      </ActionBar>
       {loading && <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-400">{t('organizePagesLoading')}</div>}
       {!loading && pages.length > 0 && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {pages.map((page, index) => <article key={page.originalPage}
@@ -313,9 +315,9 @@ export function OrganizePagesScreen() {
               title={t('organizePagesDragPage', {page: page.originalPage})}>
               <FontAwesomeIcon icon={faGripVertical}/>
             </button>
-            <span className="min-w-0 flex-1 truncate text-sm text-zinc-300">
+            <TooltipText as="span" className="min-w-0 flex-1 truncate text-sm text-zinc-300">
               {t('organizePagesPageNumber', {page: index + 1, original: page.originalPage})}
-            </span>
+            </TooltipText>
             <button type="button" aria-label={t('organizePagesRemovePage', {page: page.originalPage})}
               disabled={busy || pages.length === 1}
               onClick={() => removePages([page.originalPage])}
