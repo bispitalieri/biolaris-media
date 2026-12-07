@@ -301,18 +301,20 @@ function GeneralSettings({settings, autostartAvailable, autostartBusy, autostart
           {autostartError && <p className="mt-3 text-xs text-red-400">{t('settingsAutostartError', {error: autostartError})}</p>}
         </section>
 
-        <section className={cardClass}>
-          <div className="mb-3 flex items-center gap-3">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-zinc-800 text-violet-300"><FontAwesomeIcon icon={faPlayCircle} /></span>
-            <div><h3 className="text-sm font-semibold">{t('settingsOnboarding')}</h3><p className="text-xs text-zinc-500">{t('settingsOnboardingDescription')}</p></div>
+        <section className={`${cardClass} md:col-span-2`}>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-zinc-800 text-violet-300"><FontAwesomeIcon icon={faPlayCircle} /></span>
+              <div><h3 className="text-sm font-semibold">{t('settingsOnboarding')}</h3><p className="text-xs text-zinc-500">{t('settingsOnboardingDescription')}</p></div>
+            </div>
+            <button
+              type="button"
+              onClick={() => void onRestartOnboarding()}
+              className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800"
+            >
+              {t('settingsRestartOnboarding')}
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => void onRestartOnboarding()}
-            className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800"
-          >
-            {t('settingsRestartOnboarding')}
-          </button>
           {onboardingLaunchError && <p className="mt-3 text-xs text-red-400" role="alert">{t('settingsRestartOnboardingError')}</p>}
         </section>
 
