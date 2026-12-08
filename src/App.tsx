@@ -15,7 +15,7 @@ import {AppIconScreen} from './screens/AppIconScreen';
 import {VectorizeScreen} from './screens/VectorizeScreen';
 import {RemoveBackgroundScreen} from './screens/RemoveBackgroundScreen';
 import {DownloadVideoScreen} from './screens/DownloadVideoScreen';
-import {SettingsScreen} from './screens/SettingsScreen';
+import {SettingsScreen} from './screens/settings';
 import {RuntimeLicensesScreen} from './screens/RuntimeLicensesScreen';
 import Sidebar from "./components/Sidebar.tsx";
 import {OnboardingScreen, isOnboardingComplete, resetOnboarding} from './components/OnboardingScreen';

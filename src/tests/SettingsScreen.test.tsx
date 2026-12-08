@@ -2,7 +2,7 @@ import {fireEvent, render, screen} from '@testing-library/react';
 import {describe, expect, it, vi} from 'vitest';
 import {open} from '@tauri-apps/plugin-shell';
 import {loadAppSettings} from '../lib/settings';
-import {SettingsScreen} from '../screens/SettingsScreen';
+import {SettingsScreen} from '../screens/settings';
 
 const updateSettingsMock = vi.hoisted(() => vi.fn());
 
