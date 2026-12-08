@@ -17,17 +17,33 @@ The release workflow lists the Linux packages used for CI builds in [`.github/wo
 git clone https://github.com/bispitalieri/biolaris-media.git
 cd biolaris-media
 npm ci
-npm run dev:tauri
+make dev-tauri
 ```
 
 `dev:tauri` downloads the matching runtime, stages it for Tauri, and starts the desktop development app. To run the runtime setup separately, use:
 
 ```sh
-npm run binaries:download
-npm run binaries:stage
+make binaries-download
+make binaries-stage
 ```
 
-Build only the frontend with `npm run build`. Create a desktop bundle for the current host with `npm run tauri:build`.
+After installing frontend dependencies with `npm ci`, build the frontend with `make build` and create a desktop bundle for the current host with `make tauri-build`.
+
+## Make commands
+
+A root `Makefile` invokes local executables from `node_modules/.bin` directly, the necessary Node scripts, and Rust checks. Install frontend dependencies with `npm ci` first, then run `make help` for the full list. Common targets include:
+
+```sh
+make dev
+make dev-tauri
+make build
+make test
+make test-all
+make check
+make tauri-build
+```
+
+The `rust-check`, `rust-test`, `rust-clippy`, `rust-fmt-check`, `rust-build`, `rust-doc`, and `rust-clean` targets run Cargo operations against `src-tauri/Cargo.toml`. Pass arguments to the Tauri CLI with, for example, `make tauri ARGS="info"`. Release targets are consequential: `make release BUMP=patch` (or `minor`/`major`) updates versions, creates a commit, and creates a tag; `make version-update VERSION=1.2.3` and `make changelog-update VERSION=1.2.3` require an explicit version.
 
 ## Runtime tools
 

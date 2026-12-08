@@ -17,17 +17,33 @@ Il workflow di release elenca i pacchetti Linux usati nelle build CI in [`.githu
 git clone https://github.com/bispitalieri/biolaris-media.git
 cd biolaris-media
 npm ci
-npm run dev:tauri
+make dev-tauri
 ```
 
 `dev:tauri` scarica il runtime corrispondente, lo prepara per Tauri e avvia l’app desktop in sviluppo. Per eseguire separatamente la preparazione del runtime:
 
 ```sh
-npm run binaries:download
-npm run binaries:stage
+make binaries-download
+make binaries-stage
 ```
 
-Per compilare soltanto il frontend, esegui `npm run build`. Per creare il bundle desktop per l’host corrente, esegui `npm run tauri:build`.
+Dopo aver installato le dipendenze frontend con `npm ci`, puoi compilare il frontend con `make build` e creare il bundle desktop per l’host corrente con `make tauri-build`.
+
+## Comandi Make
+
+È disponibile un `Makefile` alla radice che richiama direttamente gli eseguibili locali in `node_modules/.bin`, gli script Node necessari e i controlli Rust. Installa prima le dipendenze frontend con `npm ci`; poi esegui `make help` per l’elenco completo. I target più usati sono:
+
+```sh
+make dev
+make dev-tauri
+make build
+make test
+make test-all
+make check
+make tauri-build
+```
+
+I target `rust-check`, `rust-test`, `rust-clippy`, `rust-fmt-check`, `rust-build`, `rust-doc` e `rust-clean` corrispondono alle operazioni Cargo su `src-tauri/Cargo.toml`. Per passare argomenti alla CLI Tauri usa, ad esempio, `make tauri ARGS="info"`. I target di release richiedono attenzione: `make release BUMP=patch` (o `minor`/`major`) aggiorna versioni, crea un commit e un tag; `make version-update VERSION=1.2.3` e `make changelog-update VERSION=1.2.3` richiedono la versione esplicita.
 
 ## Strumenti runtime
 

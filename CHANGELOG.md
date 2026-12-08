@@ -1,3 +1,33 @@
+## [1.1.0] - 2026-12-08
+
+### 🚀 Features
+
+- *(ui)* Add custom title bar with platform-specific window controls
+- *(onboarding)* Add ability to restart welcome guide from settings
+- *(ui)* Add action bar, tooltip text, and multi-file selection
+- *(ui)* Redesign settings screen and sidebar navigation
+- *(settings)* Add accent color customization
+- *(ui)* Add contrast-safe accent link color and light theme enhancements
+- *(settings)* Add window title and notification permissions; refine settings UI and sidebar styling
+
+### 🐛 Bug Fixes
+
+- *(titlebar)* Detect macos reliably in desktop title bar
+- *(titlebar)* Extend window drag region to title text
+
+### 🚜 Refactor
+
+- *(titlebar)* Use Tauri's native drag region attribute
+- *(settings)* Restructure onboarding settings card layout
+- *(settings)* Split settings screen into modular components
+
+### ⚙️ Miscellaneous Tasks
+
+- *(release)* Extract release notes from CHANGELOG instead of annotated tag
+
+### 💼 Other
+
+- *(deps)* Upgrade Tauri ecosystem packages and Rust dependencies
 ## [1.0.1] - 2026-12-06
 
 ### 🚀 Features
@@ -13,6 +43,7 @@
 ### ⚙️ Miscellaneous Tasks
 
 - *(release)* Read release notes from annotated tags
+- Release v1.0.1
 ## [1.0.0] - 2026-12-04
 
 ### 🚀 Features
