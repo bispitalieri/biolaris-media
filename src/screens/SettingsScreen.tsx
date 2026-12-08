@@ -58,7 +58,7 @@ function matchesSearch(query: string, ...values: string[]) {
   return normalizedQuery.length === 0 || values.join(' ').toLocaleLowerCase().includes(normalizedQuery);
 }
 
-function SelectControl({children, ...props}: SelectHTMLAttributes<HTMLSelectElement>) {
+function SelectControl({children, ...props}: Readonly<SelectHTMLAttributes<HTMLSelectElement>>) {
   return (
     <div className="relative">
       <select {...props} className={`${selectClass} pr-9 ${props.className ?? ''}`}>
@@ -236,7 +236,7 @@ export function SettingsScreen() {
               role="tab"
               aria-selected={selectedTab === tab}
               onClick={() => setActiveTab(tab)}
-              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13px] font-medium transition ${selectedTab === tab ? 'accent-fill' : 'text-zinc-300 hover:bg-zinc-800/80 hover:text-zinc-100'}`}
+              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13px] font-medium transition ${selectedTab === tab ? 'accent-fill font-bold!' : 'text-zinc-300 hover:bg-zinc-800/80 hover:text-zinc-100'}`}
             >
               <FontAwesomeIcon icon={tabIcons[tab]} className={`w-4 text-center ${selectedTab === tab ? '' : tabIconColors[tab]}`} />
               {tabName(tab)}
@@ -256,63 +256,64 @@ export function SettingsScreen() {
               <p className="mt-1 text-sm text-zinc-400">{selectedTab === 'general' ? t('settingsGeneralDescription') : selectedTab === 'shortcuts' ? t('settingsShortcutsDescription') : selectedTab === 'about' ? t('settingsAboutDescription') : mediaDescription(selectedTab)}</p>
               {selectedTab === 'about' && (appVersion || appVersionLoadError) && <p className="mt-1 text-xs text-zinc-500">{appVersion ? `${t('aboutVersionLabel')}: ${appVersion}` : t('aboutVersionUnavailable')}</p>}
             </header>
-          <section role="tabpanel" aria-label={tabName(selectedTab)}>
-          {selectedTab === 'general' ? (
-            <GeneralSettings
-              settings={settings}
-              searchQuery={tabOnlySearch ? '' : searchQuery}
-              autostartAvailable={autostartAvailable}
-              autostartBusy={autostartBusy}
-              autostartError={autostartError}
-              onboardingLaunchError={onboardingLaunchError}
-              onRestartOnboarding={restartOnboarding}
-              onLanguageChange={(language) => updateGeneral({language})}
-              onThemeChange={(theme) => updateGeneral({theme})}
-              onAccentColorChange={(accentColor) => updateGeneral({accentColor})}
-              onAutoRenameOutputsChange={(enabled) => updateGeneral({autoRenameOutputs: enabled})}
-              onAutostartChange={(enabled) => void setLaunchAtStartup(enabled)}
-              onUpdateSettings={(patch) => updateGeneral(patch)}
-            />
-          ) : selectedTab === 'shortcuts' ? (
-            <ShortcutsSettings searchQuery={tabOnlySearch ? '' : searchQuery} />
-          ) : selectedTab === 'about' ? (
-            <AboutSettings
-              searchQuery={tabOnlySearch ? '' : searchQuery}
-              runtimeLicensesOpenError={runtimeLicensesOpenError}
-              externalLinkOpenError={externalLinkOpenError}
-              onShowRuntimeLicenses={showRuntimeLicenses}
-              onOpenExternalLink={openExternalLink}
-            />
-          ) : (
-            <MediaSettings
-              category={selectedTab}
-              settings={settings}
-              title={mediaTitle(selectedTab)}
-              description={mediaDescription(selectedTab)}
-              searchQuery={tabOnlySearch ? '' : searchQuery}
-              onDefaultFormatChange={(defaultFormat) => updateMedia(selectedTab, {defaultFormat: defaultFormat as AppSettings['media'][MediaCategory]['defaultFormat']})}
-              onQualityChange={(format, quality) => setFormatQuality(selectedTab, format, quality)}
-            />
-          )}
-        </section>
+            <section role="tabpanel" aria-label={tabName(selectedTab)}>
+              {selectedTab === 'general' ? (
+                <GeneralSettings
+                  settings={settings}
+                  searchQuery={tabOnlySearch ? '' : searchQuery}
+                  autostartAvailable={autostartAvailable}
+                  autostartBusy={autostartBusy}
+                  autostartError={autostartError}
+                  onboardingLaunchError={onboardingLaunchError}
+                  onRestartOnboarding={restartOnboarding}
+                  onLanguageChange={(language) => updateGeneral({language})}
+                  onThemeChange={(theme) => updateGeneral({theme})}
+                  onAccentColorChange={(accentColor) => updateGeneral({accentColor})}
+                  onAutoRenameOutputsChange={(enabled) => updateGeneral({autoRenameOutputs: enabled})}
+                  onAutostartChange={(enabled) => void setLaunchAtStartup(enabled)}
+                  onUpdateSettings={(patch) => updateGeneral(patch)}
+                />
+              ) : selectedTab === 'shortcuts' ? (
+                <ShortcutsSettings searchQuery={tabOnlySearch ? '' : searchQuery} />
+              ) : selectedTab === 'about' ? (
+                <AboutSettings
+                  searchQuery={tabOnlySearch ? '' : searchQuery}
+                  runtimeLicensesOpenError={runtimeLicensesOpenError}
+                  externalLinkOpenError={externalLinkOpenError}
+                  onShowRuntimeLicenses={showRuntimeLicenses}
+                  onOpenExternalLink={openExternalLink}
+                />
+              ) : (
+                <MediaSettings
+                  category={selectedTab}
+                  settings={settings}
+                  title={mediaTitle(selectedTab)}
+                  description={mediaDescription(selectedTab)}
+                  searchQuery={tabOnlySearch ? '' : searchQuery}
+                  onDefaultFormatChange={(defaultFormat) => updateMedia(selectedTab, {defaultFormat: defaultFormat as AppSettings['media'][MediaCategory]['defaultFormat']})}
+                  onQualityChange={(format, quality) => setFormatQuality(selectedTab, format, quality)}
+                />
+              )}
+            </section>
+            {selectedTab !== 'about' && (
+              <div className="mt-6 flex items-center gap-2 text-xs text-zinc-500" role="status" aria-live="polite">
+                <FontAwesomeIcon icon={faCheck} className="text-emerald-400" />
+                {t('settingsSavedAutomatically')}
+              </div>
+            )}
 
-        <div className="mt-6 flex items-center gap-2 text-xs text-zinc-500" role="status" aria-live="polite">
-          <FontAwesomeIcon icon={faCheck} className="text-emerald-400" />
-          {t('settingsSavedAutomatically')}
-        </div>
-
-        <footer className="mt-8 border-t border-zinc-800 pt-4 text-xs leading-relaxed text-zinc-500">
-          <p>{t('licenseNoticeCopyright')}</p>
-          <p className="mt-1">{t('licenseNoticeTerms')}</p>
-          <a
-            href="https://www.gnu.org/licenses/agpl-3.0.html"
-            target="_blank"
-            rel="noreferrer"
-            className="mt-1 inline-block text-violet-300 underline underline-offset-2 hover:text-violet-200"
-          >
-            {t('licenseNoticeLink')}
-          </a>
-        </footer>
+            <footer className="mt-8 border-t border-zinc-800 pt-4 text-xs leading-relaxed text-zinc-500">
+              <p>{t('licenseNoticeCopyright')}</p>
+              <p className="mt-1">{t('licenseNoticeTerms')}</p>
+              <a
+                href="https://www.gnu.org/licenses/agpl-3.0.html"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-1 inline-block text-violet-300 underline underline-offset-2 hover:text-violet-200"
+              >
+                {t('licenseNoticeLink')}
+              </a>
+            </footer>
           </>
           ) : (
             <p className="mt-8 text-sm text-zinc-400">{t('settingsNoSearchResults')}</p>
@@ -598,13 +599,13 @@ function getAboutSearchDetails(t: (key: AboutTextKey) => string) {
   ];
 }
 
-function AboutSettings({searchQuery, runtimeLicensesOpenError, externalLinkOpenError, onShowRuntimeLicenses, onOpenExternalLink}: {
+function AboutSettings({searchQuery, runtimeLicensesOpenError, externalLinkOpenError, onShowRuntimeLicenses, onOpenExternalLink}: Readonly<{
   searchQuery: string;
   runtimeLicensesOpenError: boolean;
   externalLinkOpenError: boolean;
   onShowRuntimeLicenses: () => Promise<void>;
   onOpenExternalLink: (url: string) => Promise<void>;
-}) {
+}>) {
   const {t} = useTranslation();
   const sectionMatches = (title: AboutTextKey, description: AboutTextKey) => matchesSearch(searchQuery, t(title), t(description));
   const visibleResources = sectionMatches('aboutResourcesTitle', 'aboutResourcesDescription')
@@ -654,7 +655,7 @@ function AboutSettings({searchQuery, runtimeLicensesOpenError, externalLinkOpenE
   );
 }
 
-function AboutCardHeading({title, description}: {title: string; description: string}) {
+function AboutCardHeading({title, description}: Readonly<{ title: string; description: string }>) {
   return (
     <header className="mb-3">
       <h2 className="text-sm font-semibold text-zinc-100">{title}</h2>
@@ -663,7 +664,11 @@ function AboutCardHeading({title, description}: {title: string; description: str
   );
 }
 
-function AboutInfoCard({title, description, rows}: {title: string; description: string; rows: readonly {title: AboutTextKey; description: AboutTextKey; icon: typeof faGear; tone: string}[]}) {
+function AboutInfoCard({title, description, rows}: Readonly<{
+  title: string;
+  description: string;
+  rows: readonly { title: AboutTextKey; description: AboutTextKey; icon: typeof faGear; tone: string }[]
+}>) {
   const {t} = useTranslation();
   return (
     <section className={cardClass}>
@@ -683,7 +688,13 @@ function AboutInfoCard({title, description, rows}: {title: string; description: 
   );
 }
 
-function CardHeading({icon, title, description, color, compact = false}: {icon: typeof faGear; title: string; description: string; color: string; compact?: boolean}) {
+function CardHeading({icon, title, description, color, compact = false}: Readonly<{
+  icon: typeof faGear;
+  title: string;
+  description: string;
+  color: string;
+  compact?: boolean
+}>) {
   return (
     <div className={`${compact ? 'mb-0 items-center' : 'mb-4 items-start'} flex gap-3`}>
       <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-zinc-800 ${color}`}>

@@ -104,7 +104,7 @@ function SidebarLinkItem({link, iconOnly}: Readonly<{link: SidebarLink; iconOnly
       to={link.path}
       aria-label={label}
       title={label}
-      className={({isActive}) => `mb-1 flex w-full min-w-0 items-center rounded-lg py-2 text-sm transition ${iconOnly ? 'justify-center px-0' : 'gap-2 px-3 text-left'} ${isActive ? 'accent-fill' : 'text-zinc-300 hover:bg-zinc-900'}`}
+      className={({isActive}) => `mb-1 flex w-full min-w-0 items-center rounded-lg py-2 text-sm transition ${iconOnly ? 'justify-center px-0' : 'gap-2 px-3 text-left'} ${isActive ? 'accent-fill font-bold' : 'text-zinc-300 hover:bg-zinc-900'}`}
     >
       {({isActive}) => <>
         <FontAwesomeIcon

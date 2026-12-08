@@ -47,6 +47,9 @@ body {
 .app-sidebar {
   border-right: 1px solid var(--app-sidebar-border);
   background-color: var(--app-sidebar-surface);
+  background-image:
+    radial-gradient(ellipse 100% 35% at 0% 0%, rgba(var(--accent-rgb), 0.10), transparent 100%),
+    radial-gradient(ellipse 100% 35% at 100% 100%, rgba(var(--accent-rgb), 0.05), transparent 100%);
 }
 
 @supports (backdrop-filter: blur(1px)) {
@@ -124,8 +127,8 @@ body {
 
 :root[data-theme='light'] .app-sidebar {
   background-image:
-    radial-gradient(ellipse 100% 70% at 0% 0%, rgba(var(--accent-rgb), 0.12), transparent 100%),
-    radial-gradient(ellipse 100% 70% at 100% 100%, rgba(var(--accent-rgb), 0.08), transparent 100%);
+    radial-gradient(ellipse 100% 70% at 0% 0%, rgba(var(--accent-rgb), 0.09), transparent 100%),
+    radial-gradient(ellipse 100% 70% at 100% 100%, rgba(var(--accent-rgb), 0.06), transparent 100%);
 }
 
 :root[data-theme='light'] .settings-card {
@@ -139,6 +142,11 @@ body {
 .accent-fill,
 .accent-fill * {
   color: var(--accent-text);
+}
+
+:root[data-theme='dark'] .accent-fill,
+:root[data-theme='dark'] .accent-fill * {
+  color: #ffffff !important;
 }
 
 :root[data-theme='light'] .accent-color-selected {
