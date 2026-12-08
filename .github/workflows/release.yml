@@ -206,31 +206,32 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Extract release notes from annotated tag
+      - name: Extract release notes from CHANGELOG
         env:
           RELEASE_VERSION: ${{ github.ref_name }}
         run: |
-          TAG_OBJECT_TYPE="$(git cat-file -t "refs/tags/${RELEASE_VERSION}")"
-
-          if [ "$TAG_OBJECT_TYPE" != "tag" ]; then
-            echo "::error::Release ref $RELEASE_VERSION is not an annotated tag."
-            exit 1
-          fi
-
-          git for-each-ref --format='%(contents)' "refs/tags/${RELEASE_VERSION}" > release-notes.md
+          VERSION="${RELEASE_VERSION#v}"
+          awk -v version="$VERSION" '
+            BEGIN { heading = "## [" version "]"; in_section = 0 }
+            /^## / {
+              if (in_section) exit
+              if (index($0, heading " - ") == 1) in_section = 1
+            }
+            in_section { print }
+          ' CHANGELOG.md > release-notes.md
 
           if [ ! -s release-notes.md ]; then
-            echo "::error::Annotated tag $RELEASE_VERSION has no release notes."
+            echo "::error::No release notes found for version $VERSION in CHANGELOG.md."
             exit 1
           fi
 
           PREVIOUS_TAG="$(git describe --tags --abbrev=0 "${GITHUB_SHA}^" --match 'v*')"
           printf '\nFull Changelog [%s...%s](https://github.com/%s/compare/%s...%s)\n' "$PREVIOUS_TAG" "$RELEASE_VERSION" "$GITHUB_REPOSITORY" "$PREVIOUS_TAG" "$RELEASE_VERSION" >> release-notes.md
 
-          echo "Extracted annotated-tag release notes for $RELEASE_VERSION:"
+          echo "Extracted CHANGELOG release notes for $RELEASE_VERSION:"
           cat release-notes.md
 
-      - name: Update release with annotated-tag notes
+      - name: Update release with CHANGELOG notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_VERSION: ${{ github.ref_name }}
