@@ -1,6 +1,6 @@
 use crate::{
   constants::CONVERSION_PROGRESS_EVENT,
-  formats::{get_file_ext, is_ffmpeg_image_ext, is_image_ext},
+  formats::{get_file_ext, is_ffmpeg_image_ext, is_image_ext, is_video_ext},
   images::run_convert_image_magick,
   models::{self, JobUpdate, QueueState, SlideshowRequest},
   paths::{canonical_existing_file, validate_output},
@@ -21,16 +21,49 @@ pub(crate) fn slideshow_dimensions(resolution: &str) -> Result<Option<(u32, u32)
   }
 }
 
+fn validate_slideshow_input(path: &Path) -> Result<(), String> {
+  let extension = get_file_ext(path);
+  if is_image_ext(&extension) || is_video_ext(&extension) {
+    return Ok(());
+  }
+  let filename = path.file_name().and_then(|name| name.to_str()).unwrap_or("file");
+  Err(format!(
+    "Il file selezionato non è un'immagine o un video supportato: {filename}"
+  ))
+}
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct SlideshowFileInfo {
+  path: String,
+  size_bytes: u64,
+}
+
+#[tauri::command]
+pub(crate) fn get_slideshow_file_info(paths: Vec<String>) -> Result<Vec<SlideshowFileInfo>, String> {
+  paths
+    .into_iter()
+    .map(|path| {
+      let input = canonical_existing_file(&path)?;
+      validate_slideshow_input(&input)?;
+      let size_bytes = std::fs::metadata(&input)
+        .map_err(|_| "Impossibile leggere la dimensione del file".to_owned())?
+        .len();
+      Ok(SlideshowFileInfo {path, size_bytes})
+    })
+    .collect()
+}
+
 pub(crate) fn slideshow_output_path(
-  first_image: &Path,
+  first_file: &Path,
   requested_name: &str,
 ) -> Result<PathBuf, String> {
-  let parent = first_image.parent().ok_or("Cartella immagine non valida")?;
+  let parent = first_file.parent().ok_or("Cartella file non valida")?;
   let requested_name = requested_name.trim();
   let generated_name = if requested_name.is_empty() {
     format!(
       "{}-slideshow",
-      first_image
+      first_file
         .file_stem()
         .and_then(|stem| stem.to_str())
         .unwrap_or("slideshow")
@@ -120,8 +153,8 @@ pub(crate) async fn enqueue_slideshow(
   state: State<'_, QueueState>,
   request: SlideshowRequest,
 ) -> Result<String, String> {
-  if request.image_paths.is_empty() {
-    return Err("Seleziona almeno un'immagine per creare lo slideshow".into());
+  if request.file_paths.is_empty() {
+    return Err("Seleziona almeno un file multimediale per creare lo slideshow".into());
   }
   if !request.seconds_per_slide.is_finite()
     || !(1.0..=30.0).contains(&request.seconds_per_slide)
@@ -133,24 +166,16 @@ pub(crate) async fn enqueue_slideshow(
   }
   let dimensions = slideshow_dimensions(&request.resolution)?;
   let inputs = request
-    .image_paths
+    .file_paths
     .iter()
     .map(|path| canonical_existing_file(path))
     .collect::<Result<Vec<_>, _>>()?;
   for input in &inputs {
-    if !is_image_ext(&get_file_ext(input)) {
-      let filename = input
-        .file_name()
-        .and_then(|name| name.to_str())
-        .unwrap_or("immagine");
-      return Err(format!(
-        "Il file selezionato non è un'immagine supportata: {filename}"
-      ));
-    }
+    validate_slideshow_input(input)?;
   }
   let first_input = inputs
     .first()
-    .ok_or("Seleziona almeno un'immagine per creare lo slideshow")?;
+    .ok_or("Seleziona almeno un file multimediale per creare lo slideshow")?;
   let requested_output = slideshow_output_path(first_input, &request.output_name)?;
   let output = validate_output(
     &requested_output.to_string_lossy(),
@@ -209,7 +234,7 @@ pub(crate) async fn enqueue_slideshow(
   Ok(id)
 }
 
-pub(crate) async fn probe_image_dimensions(
+pub(crate) async fn probe_media_dimensions(
   app: &tauri::AppHandle,
   input: &Path,
 ) -> Result<(u32, u32), String> {
@@ -231,9 +256,9 @@ pub(crate) async fn probe_image_dimensions(
   if !output.status.success() {
     let details = String::from_utf8_lossy(&output.stderr).trim().to_owned();
     return Err(if details.is_empty() {
-      "Impossibile leggere le dimensioni della prima immagine".into()
+      "Impossibile leggere le dimensioni della prima slide".into()
     } else {
-      format!("Impossibile leggere le dimensioni della prima immagine: {details}")
+      format!("Impossibile leggere le dimensioni della prima slide: {details}")
     });
   }
 
@@ -241,21 +266,78 @@ pub(crate) async fn probe_image_dimensions(
   let (width, height) = dimensions
     .trim()
     .split_once('x')
-    .ok_or("Dimensioni della prima immagine non valide")?;
+    .ok_or("Dimensioni della prima slide non valide")?;
   let width = width
     .parse::<u32>()
-    .map_err(|_| "Larghezza immagine non valida")?;
+    .map_err(|_| "Larghezza non valida")?;
   let height = height
     .parse::<u32>()
-    .map_err(|_| "Altezza immagine non valida")?;
+    .map_err(|_| "Altezza non valida")?;
   if width < 2 || height < 2 || width > 16_384 || height > 16_384 {
-    return Err("Le dimensioni della prima immagine non sono supportate".into());
+    return Err("Le dimensioni della prima slide non sono supportate".into());
   }
   // H.264 with yuv420p requires even dimensions.
   Ok((
     width.saturating_add(width % 2),
     height.saturating_add(height % 2),
   ))
+}
+
+fn parse_video_duration(probe_output: &str) -> Result<f64, String> {
+  let probe: serde_json::Value = serde_json::from_str(probe_output)
+    .map_err(|_| "Informazioni sulla durata del video non valide".to_owned())?;
+  let duration = probe
+    .pointer("/streams/0/duration")
+    .and_then(|value| {
+      value
+        .as_str()
+        .and_then(|text| text.parse::<f64>().ok())
+        .or_else(|| value.as_f64())
+    })
+    .or_else(|| {
+      probe.pointer("/format/duration").and_then(|value| {
+        value
+          .as_str()
+          .and_then(|text| text.parse::<f64>().ok())
+          .or_else(|| value.as_f64())
+      })
+    })
+    .filter(|duration| duration.is_finite() && *duration > 0.0)
+    .ok_or("Impossibile leggere la durata del video")?;
+  Ok(duration)
+}
+
+async fn probe_video_duration(app: &tauri::AppHandle, input: &Path) -> Result<f64, String> {
+  let output = tool_command(app, "ffprobe")
+    .args([
+      "-v",
+      "error",
+      "-select_streams",
+      "v:0",
+      "-show_entries",
+      "stream=duration:format=duration",
+      "-of",
+      "json",
+    ])
+    .arg(input.as_os_str())
+    .output()
+    .await
+    .map_err(|error| format!("Avvio ffprobe non riuscito: {error}"))?;
+  if !output.status.success() {
+    let details = String::from_utf8_lossy(&output.stderr).trim().to_owned();
+    return Err(if details.is_empty() {
+      "Impossibile leggere la durata del video".into()
+    } else {
+      format!("Impossibile leggere la durata del video: {details}")
+    });
+  }
+  parse_video_duration(&String::from_utf8_lossy(&output.stdout))
+}
+
+struct SlideshowInput {
+  path: PathBuf,
+  is_video: bool,
+  duration: f64,
 }
 
 pub(crate) async fn run_slideshow(
@@ -270,62 +352,87 @@ pub(crate) async fn run_slideshow(
   let mut slideshow_inputs = Vec::with_capacity(inputs.len());
   for (index, input) in inputs.iter().enumerate() {
     let extension = get_file_ext(input);
-    if is_ffmpeg_image_ext(&extension) && extension != "gif" {
-      slideshow_inputs.push(input.clone());
-      continue;
-    }
-
-    if temporary_directory.is_none() {
-      let path = std::env::temp_dir().join(format!("biolaris-slideshow-{}", Uuid::new_v4()));
-      std::fs::create_dir(&path)
-        .map_err(|error| format!("Creazione cartella temporanea non riuscita: {error}"))?;
-      temporary_directory = Some(TemporaryDirectory(path));
-    }
-    let temp_dir = temporary_directory
-      .as_ref()
-      .ok_or("Cartella temporanea non disponibile")?;
-    let converted = temp_dir.0.join(format!("slide-{index}.png"));
-    run_convert_image_magick(app, input, &converted, "png", 100, true).await?;
-    slideshow_inputs.push(converted);
+    let is_video = is_video_ext(&extension);
+    let duration = if is_video {
+      probe_video_duration(app, input).await?
+    } else {
+      seconds_per_slide
+    };
+    let path = if is_video || (is_ffmpeg_image_ext(&extension) && extension != "gif") {
+      input.clone()
+    } else {
+      if temporary_directory.is_none() {
+        let path = std::env::temp_dir().join(format!("biolaris-slideshow-{}", Uuid::new_v4()));
+        std::fs::create_dir(&path)
+          .map_err(|error| format!("Creazione cartella temporanea non riuscita: {error}"))?;
+        temporary_directory = Some(TemporaryDirectory(path));
+      }
+      let temp_dir = temporary_directory
+        .as_ref()
+        .ok_or("Cartella temporanea non disponibile")?;
+      let converted = temp_dir.0.join(format!("slide-{index}.png"));
+      run_convert_image_magick(app, input, &converted, "png", 100, true).await?;
+      converted
+    };
+    slideshow_inputs.push(SlideshowInput {
+      path,
+      is_video,
+      duration,
+    });
   }
 
   let (width, height) = match requested_dimensions {
     Some(dimensions) => dimensions,
     None => {
-      probe_image_dimensions(
+      probe_media_dimensions(
         app,
         slideshow_inputs
           .first()
-          .ok_or("Seleziona almeno un'immagine")?,
+          .ok_or("Seleziona almeno un file multimediale")?
+          .path
+          .as_path(),
       )
         .await?
     }
   };
   let mut args = vec!["-hide_banner".to_owned(), "-n".to_owned()];
-  let slide_duration = format!("{seconds_per_slide:.1}");
   for input in &slideshow_inputs {
-    args.extend([
-      "-f".into(),
-      "image2".into(),
-      "-loop".into(),
-      "1".into(),
-      "-pattern_type".into(),
-      "none".into(),
-      "-framerate".into(),
-      "30".into(),
-      "-t".into(),
-      slide_duration.clone(),
-      "-i".into(),
-      input.to_string_lossy().into_owned(),
-    ]);
+    if input.is_video {
+      args.extend(["-i".into(), input.path.to_string_lossy().into_owned()]);
+    } else {
+      args.extend([
+        "-f".into(),
+        "image2".into(),
+        "-loop".into(),
+        "1".into(),
+        "-pattern_type".into(),
+        "none".into(),
+        "-framerate".into(),
+        "30".into(),
+        "-t".into(),
+        format!("{:.1}", input.duration),
+        "-i".into(),
+        input.path.to_string_lossy().into_owned(),
+      ]);
+    }
   }
 
   let mut filters = Vec::with_capacity(slideshow_inputs.len() + 1);
   let mut concat_inputs = String::new();
-  for index in 0..slideshow_inputs.len() {
+  for (index, input) in slideshow_inputs.iter().enumerate() {
     let label = format!("slide{index}");
+    let stream = if input.is_video {
+      format!("[{index}:v:0]")
+    } else {
+      format!("[{index}:v]")
+    };
+    let trim = if input.is_video {
+      format!("trim=duration={:.6},setpts=PTS-STARTPTS,", input.duration)
+    } else {
+      "setpts=PTS-STARTPTS,".to_owned()
+    };
     filters.push(format!(
-      "[{index}:v]scale={width}:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1,fps=30,format=yuv420p,setpts=PTS-STARTPTS[{label}]"
+      "{stream}{trim}scale={width}:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1,fps=30,format=yuv420p,setpts=PTS-STARTPTS[{label}]"
     ));
     concat_inputs.push_str(&format!("[{label}]"));
   }
@@ -334,7 +441,7 @@ pub(crate) async fn run_slideshow(
     slideshow_inputs.len()
   ));
   let filter_graph = filters.join(";");
-  let total_duration = seconds_per_slide * slideshow_inputs.len() as f64;
+  let total_duration = slideshow_inputs.iter().map(|input| input.duration).sum::<f64>();
   let temporary_output =
     TemporaryFile(output.with_file_name(format!(".biolaris-slideshow-{}.mp4", Uuid::new_v4())));
   args.extend([
@@ -345,7 +452,7 @@ pub(crate) async fn run_slideshow(
     "-r".into(),
     "30".into(),
     "-t".into(),
-    format!("{total_duration:.1}"),
+    format!("{total_duration:.6}"),
     "-c:v".into(),
     "libx264".into(),
     "-preset".into(),
@@ -411,5 +518,50 @@ pub(crate) async fn run_slideshow(
     publish_slideshow_file(&temporary_output.0, output)
   } else {
     Err(ffmpeg_failure_message(exit_code, &stderr_tail))
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use super::{get_slideshow_file_info, parse_video_duration};
+
+  #[test]
+  fn reads_video_stream_duration() {
+    let output = r#"{"streams":[{"duration":"12.5"}],"format":{"duration":"13.0"}}"#;
+
+    assert_eq!(parse_video_duration(output), Ok(12.5));
+  }
+
+  #[test]
+  fn falls_back_to_container_duration_when_stream_duration_is_unavailable() {
+    let output = r#"{"streams":[{"duration":"N/A"}],"format":{"duration":"8.25"}}"#;
+
+    assert_eq!(parse_video_duration(output), Ok(8.25));
+  }
+
+  #[test]
+  fn rejects_missing_or_invalid_video_durations() {
+    assert!(parse_video_duration(r#"{"format":{"duration":"N/A"}}"#).is_err());
+    assert!(parse_video_duration("not json").is_err());
+  }
+
+  #[test]
+  fn returns_file_sizes_for_supported_media() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("clip.mp4");
+    std::fs::write(&path, [0; 17]).unwrap();
+
+    let info = get_slideshow_file_info(vec![path.to_string_lossy().into_owned()]).unwrap();
+
+    assert_eq!(info[0].size_bytes, 17);
+  }
+
+  #[test]
+  fn rejects_unsupported_file_types_when_reading_metadata() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("notes.txt");
+    std::fs::write(&path, "not media").unwrap();
+
+    assert!(get_slideshow_file_info(vec![path.to_string_lossy().into_owned()]).is_err());
   }
 }

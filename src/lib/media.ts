@@ -94,12 +94,20 @@ export type SaveBackgroundPngRequest = {
 export type SlideshowResolution = '720p' | '1080p' | '4k' | 'match-image';
 
 export type SlideshowRequest = {
-  imagePaths: string[];
+  filePaths: string[];
   outputName: string;
   resolution: SlideshowResolution;
   secondsPerSlide: number;
   autoRenameOutputs: boolean;
 };
+
+export type SlideshowFileInfo = {
+  path: string;
+  sizeBytes: number;
+};
+
+export const getSlideshowFileInfo = (paths: string[]) =>
+  invoke<SlideshowFileInfo[]>('get_slideshow_file_info', {paths});
 
 export type CombineVideosRequest = {
   videoPaths: string[];

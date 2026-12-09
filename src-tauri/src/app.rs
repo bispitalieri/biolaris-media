@@ -310,6 +310,7 @@ pub fn run() {
       commands::conversion::enqueue_conversion,
       commands::compression::enqueue_compression,
       commands::crop::enqueue_crop,
+      commands::slideshow::get_slideshow_file_info,
       commands::slideshow::enqueue_slideshow,
       commands::combine_videos::enqueue_combine_videos,
       commands::combine_pdfs::probe_pdf_file,

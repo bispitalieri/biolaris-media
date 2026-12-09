@@ -67,7 +67,7 @@ pub struct SaveBackgroundPngRequest {
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SlideshowRequest {
-  pub image_paths: Vec<String>,
+  pub file_paths: Vec<String>,
   pub output_name: String,
   pub resolution: String,
   pub seconds_per_slide: f64,

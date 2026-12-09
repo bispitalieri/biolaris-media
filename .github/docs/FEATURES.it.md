@@ -41,7 +41,7 @@ Il controllo qualità offre cinque valori da 30 a 70. La compressione può ricod
 
 ## Strumenti audio e video
 
-- **Slideshow:** crea MP4 da immagini; offre 720p, 1080p, 4K o le dimensioni della prima immagine, con durata per immagine da 1 a 30 secondi a incrementi di mezzo secondo.
+- **Slideshow:** combina immagini e video riconosciuti in un MP4 nell’ordine selezionato. Le immagini hanno una durata configurabile da 1 a 30 secondi a incrementi di mezzo secondo; i video mantengono la durata originale. Offre 720p, 1080p, 4K o le dimensioni del primo file.
 - **Combina video:** unisce almeno due video riconosciuti e offre output MP4, WebM, MKV, AVI o MOV.
 - **Unisci audio:** combina almeno due file audio riconosciuti e offre MP3, M4A, M4B, AAC, WAV, AIFF, FLAC, OGG, Opus o AC3. Per M4B si possono aggiungere marcatori di capitolo.
 - **Dividi per capitolo:** legge file audio o video con capitoli ed esporta ciascun capitolo separatamente. Gli output audio sono MP3, M4A, WAV, FLAC, OGG, AAC e Opus; gli output video sono MP4, MKV, MOV, WebM e AVI. È possibile mantenere il contenitore originale.

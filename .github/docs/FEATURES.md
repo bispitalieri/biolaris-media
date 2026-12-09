@@ -41,7 +41,7 @@ The quality control uses five values from 30 to 70. Compression may re-encode me
 
 ## Audio and video tools
 
-- **Slideshow:** creates MP4 from image inputs; offers 720p, 1080p, 4K, or first-image dimensions and slide durations from 1 to 30 seconds in half-second steps.
+- **Slideshow:** combines recognized image and video inputs into an MP4 in the selected order. Images use a configurable duration from 1 to 30 seconds in half-second steps; video clips retain their source duration. Offers 720p, 1080p, 4K, or the first input's dimensions.
 - **Combine videos:** combines at least two recognized video inputs and offers MP4, WebM, MKV, AVI, or MOV output.
 - **Merge audio:** combines at least two recognized audio inputs and offers MP3, M4A, M4B, AAC, WAV, AIFF, FLAC, OGG, Opus, or AC3. Chapter markers can be added for M4B.
 - **Split by chapter:** reads chapter-marked audio or video and exports each chapter separately. Audio outputs are MP3, M4A, WAV, FLAC, OGG, AAC, and Opus; video outputs are MP4, MKV, MOV, WebM, and AVI. The original container can also be retained.
