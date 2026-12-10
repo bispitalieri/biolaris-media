@@ -221,7 +221,7 @@ export function CropScreen() {
       {loading && <p className="mt-4 text-sm text-zinc-400">{t('cropLoading')}</p>}
       {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
 
-      {image && <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-5">
+      {image ? <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
             <TooltipText as="h2" className="truncate font-medium">{image.name}</TooltipText>
@@ -294,6 +294,10 @@ export function CropScreen() {
         </div>}
 
         {status === 'completed' && outputPath && <p className="mt-3 break-all rounded-lg border border-emerald-900/50 bg-emerald-950/30 px-3 py-2 text-xs text-emerald-300">{t('cropSaved')}: {outputPath}</p>}
+      </section> : <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-5">
+        <div className="flex min-h-56 items-center justify-center rounded-xl border border-dashed border-zinc-800 text-sm text-zinc-500">
+          {t('removeBackgroundEmptyPreview')}
+        </div>
       </section>}
     </>
   );

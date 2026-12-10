@@ -25,8 +25,8 @@ import {
 import {useTranslation} from 'react-i18next';
 import {openSettingsWindow} from '../lib/windows';
 import {useUpdater} from '../lib/updater';
-import packageJson from '../../package.json';
-import appIcon from '../../src-tauri/icons/icon.png';
+import packageJson from '@root/package.json';
+import appIcon from '@root/src-tauri/icons/icon.png';
 
 const SIDEBAR_MIN_WIDTH = 64;
 const SIDEBAR_MAX_WIDTH = 256;

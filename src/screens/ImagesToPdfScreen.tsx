@@ -312,7 +312,6 @@ export function ImagesToPdfScreen() {
     <section className="mt-6">
       <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">{t('imagesToPdfList')}</h2>
           <p className="text-sm text-zinc-400">{t('imagesToPdfCount', {count: images.length})}</p>
           <p className="text-xs text-zinc-500">{t('imagesToPdfListHint')}</p>
         </div>

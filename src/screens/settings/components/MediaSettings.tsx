@@ -1,6 +1,6 @@
 import {useTranslation} from 'react-i18next';
 import {faFilePdf, faGear, faImage, faMusic, faVideo} from '@fortawesome/free-solid-svg-icons';
-import {MEDIA_FORMATS, type AppSettings, type MediaCategory} from '../../../lib/settings';
+import {MEDIA_FORMATS, type AppSettings, type MediaCategory} from '@/lib/settings';
 import {matchesSearch, settingsCardClass, tabIconColors} from '../utils';
 import {CardHeading, SelectControl} from './SettingsControls';
 

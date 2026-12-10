@@ -1,9 +1,9 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {DropZone} from '../components/DropZone';
-import {CompressionQueue, type CompressionQueueItem} from '../components/CompressionQueue';
-import {enqueueCompression, getParallelism, openOutputDirectory as openOutputDirectoryCommand, openOutputFile, type JobUpdate, subscribeToProgress} from '../lib/media';
+import {DropZone} from '@/components/DropZone.tsx';
+import {CompressionQueue, type CompressionQueueItem} from './components/CompressionQueue.tsx';
+import {enqueueCompression, getParallelism, openOutputDirectory as openOutputDirectoryCommand, openOutputFile, type JobUpdate, subscribeToProgress} from '@/lib/media.ts';
 import {useTranslation} from 'react-i18next';
-import {useAppSettings} from '../lib/settings';
+import {useAppSettings} from '@/lib/settings.tsx';
 
 function basename(path: string) {
   return path.split(/[\\/]/).pop() || path;
@@ -137,7 +137,7 @@ export function CompressScreen() {
     <>
       <header className="mb-8">
         <h1 className="text-xl font-bold tracking-tight">{t('compressTitle')}</h1>
-        <p className="text-sm text-zinc-500">{t('compressDescription')}</p>
+        <p className="text-sm text-zinc-500">{t('compressDescription')} <span aria-hidden="true"> · </span>{t('concurrentProcesses', {count: parallelism})}</p>
       </header>
       <DropZone onFiles={addFilesCompress} multiple/>
       {openError && <p role="alert" className="mt-3 text-sm text-red-400">{t('openOutputError', {error: openError})}</p>}
@@ -147,7 +147,6 @@ export function CompressScreen() {
         onCompress={compress}
         onOpenOutput={(path) => void openOutput(path)}
         onOpenOutputDirectory={(path) => void openOutputDirectory(path)}
-        parallelism={parallelism}
         onRemove={removeItemCompress}
         onRemoveCompleted={removeCompletedCompress}
         onClear={clearQueueCompress}

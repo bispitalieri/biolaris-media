@@ -1,15 +1,20 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {TooltipText} from '../components/TooltipText';
+import {TooltipText} from '@/components/TooltipText';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-import {ActionBar} from '../components/ActionBar';
+import {StickyActionBar} from '@/components/StickyActionBar';
+import {AnchoredPopover} from '@/components/AnchoredPopover';
 import {
   faBezierCurve,
-  faFolderOpen,
+  faBroom,
   faFileCode,
+  faFolderOpen,
+  faImage,
   faPlay,
+  faSliders,
+  faTrash,
 } from '@fortawesome/free-solid-svg-icons';
-import {DropZone} from '../components/DropZone';
+import {DropZone} from '@/components/DropZone';
 import {
   enqueueVectorize,
   getParallelism,
@@ -18,7 +23,7 @@ import {
   subscribeToProgress,
   type JobUpdate,
   type VectorizeStyle
-} from '../lib/media';
+} from '@/lib/media';
 
 export type VectorizeItem = {
   path: string;
@@ -60,6 +65,8 @@ export function VectorizeScreen() {
   const [bottomBarStyle, setBottomBarStyle] = useState<VectorizeStyle>('logo');
   const [parallelism, setParallelism] = useState<number>(1);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [stylePopoverOpen, setStylePopoverOpen] = useState(false);
+  const styleTriggerRef = useRef<HTMLButtonElement>(null);
 
   const jobPathsRef = useRef<Record<string, string>>({});
   const pendingUpdates = useRef<Record<string, JobUpdate>>({});
@@ -341,18 +348,11 @@ export function VectorizeScreen() {
               <button
                 type="button"
                 onClick={removeCompleted}
-                className="rounded-lg border border-zinc-700 px-3 py-1 text-xs hover:bg-zinc-800"
+                aria-label={t('vectorizeRemoveCompleted')}
+                title={t('vectorizeRemoveCompleted')}
+                className="grid h-8 w-8 place-items-center rounded-lg border border-zinc-700 text-xs hover:bg-zinc-800"
               >
-                {t('vectorizeRemoveCompleted')}
-              </button>
-            )}
-            {items.length > 0 && (
-              <button
-                type="button"
-                onClick={clearQueue}
-                className="rounded-lg border border-zinc-700 px-3 py-1 text-xs hover:bg-zinc-800"
-              >
-                {t('vectorizeClear')}
+                <FontAwesomeIcon icon={faBroom} aria-hidden="true"/>
               </button>
             )}
             <span className="rounded-full bg-zinc-800 px-3 py-1 text-xs text-zinc-300">
@@ -367,57 +367,6 @@ export function VectorizeScreen() {
           </div>
         ) : (
           <div className="space-y-3">
-            {/* Header / Select all bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/70 p-3">
-              <label className="flex items-center gap-2 text-sm font-medium">
-                <input
-                  type="checkbox"
-                  checked={items.length > 0 && selectedPaths.length === items.length}
-                  onChange={toggleSelectAll}
-                />
-                <span>
-                  {selectedPaths.length === items.length
-                    ? t('vectorizeDeselectAll')
-                    : t('vectorizeSelectAll')}
-                </span>
-              </label>
-
-              {selectedPaths.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded bg-violet-950/70 px-2 py-1 text-violet-300">
-                    {t('vectorizeSelectedCount', {count: selectedPaths.length})}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-zinc-400">{t('vectorizeSetStyleForSelected')}:</span>
-                    <button
-                      type="button"
-                      onClick={() => applyStyleToSelected('logo')}
-                      title={t('vectorizeStyleLogoDesc')}
-                      className="rounded border border-zinc-700 px-2 py-0.5 hover:bg-zinc-800"
-                    >
-                      {t('vectorizeStyleLogo')}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => applyStyleToSelected('photo')}
-                      title={t('vectorizeStylePhotoDesc')}
-                      className="rounded border border-zinc-700 px-2 py-0.5 hover:bg-zinc-800"
-                    >
-                      {t('vectorizeStylePhoto')}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => applyStyleToSelected('bw')}
-                      title={t('vectorizeStyleBwDesc')}
-                      className="rounded border border-zinc-700 px-2 py-0.5 hover:bg-zinc-800"
-                    >
-                      {t('vectorizeStyleBw')}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-
             {/* Item Rows */}
             <div className="space-y-2">
               {items.map((item) => {
@@ -480,10 +429,11 @@ export function VectorizeScreen() {
                           type="button"
                           onClick={() => void vectorizeSingle(item)}
                           disabled={item.status === 'running'}
-                          className="flex items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
+                          aria-label={t('vectorizeAction')}
+                          title={t('vectorizeAction')}
+                          className="grid h-8 w-8 place-items-center rounded-lg bg-violet-600 text-xs font-medium text-white hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
                         >
-                          <FontAwesomeIcon icon={faPlay} className="text-[10px]" />
-                          <span>{t('vectorizeAction')}</span>
+                          <FontAwesomeIcon icon={faPlay} aria-hidden="true" className="text-[10px] text-white" />
                         </button>
                       )}
 
@@ -492,18 +442,20 @@ export function VectorizeScreen() {
                           <button
                             type="button"
                             onClick={() => void handleShowInFinder(item.outputPath!)}
-                            className="flex items-center gap-1.5 rounded-lg border border-emerald-700 bg-emerald-950/40 px-3 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-900/60"
+                            aria-label={t('vectorizeShowInFinder')}
+                            title={t('vectorizeShowInFinder')}
+                            className="grid h-8 w-8 place-items-center rounded-lg border border-emerald-700 bg-emerald-950/40 text-xs font-medium text-emerald-300 hover:bg-emerald-900/60"
                           >
-                            <FontAwesomeIcon icon={faFolderOpen} className="text-[11px]" />
-                            <span>{t('vectorizeShowInFinder')}</span>
+                            <FontAwesomeIcon icon={faFolderOpen} aria-hidden="true" className="text-[11px]" />
                           </button>
                           <button
                             type="button"
                             onClick={() => void handleOpenSvg(item.outputPath!)}
-                            className="flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800/80 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-700"
+                            aria-label={t('vectorizeOpenSvg')}
+                            title={t('vectorizeOpenSvg')}
+                            className="grid h-8 w-8 place-items-center rounded-lg border border-zinc-700 bg-zinc-800/80 text-xs font-medium text-zinc-200 hover:bg-zinc-700"
                           >
-                            <FontAwesomeIcon icon={faFileCode} className="text-[11px]" />
-                            <span>{t('vectorizeOpenSvg')}</span>
+                            <FontAwesomeIcon icon={faFileCode} aria-hidden="true" className="text-[11px]" />
                           </button>
                         </div>
                       )}
@@ -512,10 +464,11 @@ export function VectorizeScreen() {
                         type="button"
                         onClick={() => removeItem(item.path)}
                         disabled={item.status === 'running'}
-                        className="rounded-lg border border-zinc-700 px-2.5 py-1 text-sm text-zinc-400 hover:bg-zinc-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-                        aria-label={`Remove ${item.name}`}
+                        className="grid h-8 w-8 place-items-center rounded-lg border border-zinc-700 text-sm text-zinc-400 hover:bg-zinc-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                        aria-label={t('removeFile', {name: item.name})}
+                        title={t('removeFile', {name: item.name})}
                       >
-                        ×
+                        <FontAwesomeIcon icon={faTrash} aria-hidden="true" className="text-xs"/>
                       </button>
                     </div>
 
@@ -572,21 +525,64 @@ export function VectorizeScreen() {
 
       {/* Bottom Bar: Global style picker & batch actions */}
       {items.length > 0 && (
-        <ActionBar position="bottom" className="flex flex-wrap items-center justify-between gap-4">
-          {/* Style Picker in bottom bar */}
+        <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-              {t('vectorizeSetStyleForAll')}:
-            </span>
-            <div className="inline-flex rounded-xl border border-zinc-700 bg-zinc-900 p-0.5">
+            <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-zinc-300">
+              <span className="inline-grid">
+                <span className="col-start-1 row-start-1">
+                  {selectedPaths.length === items.length ? t('vectorizeDeselectAll') : t('vectorizeSelectAll')}:
+                </span>
+                <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+                  {t('vectorizeDeselectAll')}:
+                </span>
+                <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+                  {t('vectorizeSelectAll')}:
+                </span>
+              </span>
+              <input
+                type="checkbox"
+                checked={items.length > 0 && selectedPaths.length === items.length}
+                onChange={toggleSelectAll}
+                aria-label={
+                  selectedPaths.length === items.length ? t('vectorizeDeselectAll') : t('vectorizeSelectAll')
+                }
+                className="h-4 w-4 rounded accent-violet-500"
+                style={{ accentColor: 'var(--accent-color)' }}
+              />
+            </label>
+
+            <button
+              ref={styleTriggerRef}
+              type="button"
+              aria-label={t('settings')}
+              aria-expanded={stylePopoverOpen}
+              aria-controls="vectorize-style-popover"
+              title={t('settings')}
+              onClick={() => setStylePopoverOpen((open) => !open)}
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-zinc-700 px-3 text-sm text-zinc-100 hover:bg-zinc-800"
+            >
+              <FontAwesomeIcon icon={faSliders} aria-hidden="true"/>
+              <span>{t('settings')}</span>
+            </button>
+            <AnchoredPopover
+              open={stylePopoverOpen}
+              onClose={() => setStylePopoverOpen(false)}
+              triggerRef={styleTriggerRef}
+              id="vectorize-style-popover"
+              labelledBy="vectorize-style-popover-title"
+            >
+              <h2 id="vectorize-style-popover-title" className="mb-3 text-sm font-semibold">
+                {t('vectorizeSetStyleForAll')}
+              </h2>
+              <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => applyStyleToAll('logo')}
                 title={t('vectorizeStyleLogoDesc')}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                className={`rounded-lg px-3 py-1.5 m-0.5 text-xs font-medium transition ${
                   bottomBarStyle === 'logo'
-                    ? 'bg-violet-600 text-white'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    ? 'bg-violet-600 text-white!'
+                    : 'outline outline-violet-600 text-zinc-400 hover:text-zinc-100'
                 }`}
               >
                 {t('vectorizeStyleLogo')}
@@ -595,10 +591,10 @@ export function VectorizeScreen() {
                 type="button"
                 onClick={() => applyStyleToAll('photo')}
                 title={t('vectorizeStylePhotoDesc')}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                className={`rounded-lg px-3 py-1.5 m-0.5 text-xs font-medium transition ${
                   bottomBarStyle === 'photo'
-                    ? 'bg-violet-600 text-white'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    ? 'bg-violet-600 text-white!'
+                    : 'outline outline-violet-600 text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 {t('vectorizeStylePhoto')}
@@ -607,31 +603,42 @@ export function VectorizeScreen() {
                 type="button"
                 onClick={() => applyStyleToAll('bw')}
                 title={t('vectorizeStyleBwDesc')}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                className={`rounded-lg px-3 py-1.5 m-0.5 text-xs font-medium transition ${
                   bottomBarStyle === 'bw'
-                    ? 'bg-violet-600 text-white'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    ? 'bg-violet-600 text-white!'
+                    : 'outline outline-violet-600 text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 {t('vectorizeStyleBw')}
               </button>
-            </div>
+              </div>
+            </AnchoredPopover>
           </div>
 
           {/* Action buttons */}
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={clearQueue}
+              aria-label={t('vectorizeClear')}
+              title={t('vectorizeClear')}
+              className="inline-flex items-center gap-2 rounded-lg border border-red-900/70 px-3.5 py-2 text-sm font-medium text-red-200 hover:text-red-400 hover:bg-red-950/50"
+            >
+              <FontAwesomeIcon icon={faTrash} aria-hidden="true" className="text-red-600"/>
+              <span>{t('vectorizeClear')}</span>
+            </button>
             {selectedCompleted.length > 0 && (
               <button
                 type="button"
                 onClick={() => {
                   selectedCompleted.forEach((i) => void handleShowInFinder(i.outputPath!));
                 }}
-                className="flex items-center gap-1.5 rounded-lg border border-emerald-700/80 bg-emerald-950/40 px-3.5 py-2 text-xs font-medium text-emerald-300 hover:bg-emerald-900/60"
+                aria-label={t('vectorizeShowInFinder') + ` (${selectedCompleted.length})`}
+                title={t('vectorizeShowInFinder') + ` (${selectedCompleted.length})`}
+                className="inline-flex items-center gap-2 rounded-lg border border-emerald-700/80 bg-emerald-950/40 px-3.5 py-2 text-sm font-medium text-emerald-100 hover:bg-emerald-900/60"
               >
-                <FontAwesomeIcon icon={faFolderOpen} className="text-xs" />
-                <span>
-                  {t('vectorizeShowInFinder')} ({selectedCompleted.length})
-                </span>
+                <FontAwesomeIcon icon={faFolderOpen} aria-hidden="true" className="text-xs text-white" />
+                <span>{t('vectorizeShowInFinder')} ({selectedCompleted.length})</span>
               </button>
             )}
 
@@ -643,13 +650,26 @@ export function VectorizeScreen() {
                   runningCount > 0 ||
                   !selectedItems.some((i) => i.status === 'ready' || i.status === 'failed')
                 }
-                className="rounded-lg bg-zinc-800 px-3.5 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-700 disabled:opacity-40"
-              >
-                {t('vectorizeActionSelected', {
+                aria-label={t('vectorizeActionSelected', {
                   count: selectedItems.filter(
                     (i) => i.status === 'ready' || i.status === 'failed'
                   ).length,
                 })}
+                title={t('vectorizeActionSelected', {
+                  count: selectedItems.filter(
+                    (i) => i.status === 'ready' || i.status === 'failed'
+                  ).length,
+                })}
+                className="inline-flex items-center gap-2 rounded-lg bg-zinc-800 px-3.5 py-2 text-sm font-medium text-zinc-100 hover:bg-zinc-700 disabled:opacity-40"
+              >
+                <FontAwesomeIcon icon={faPlay} aria-hidden="true" className="text-zinc-100"/>
+                <span>
+                  {t('vectorizeActionSelected', {
+                    count: selectedItems.filter(
+                      (i) => i.status === 'ready' || i.status === 'failed'
+                    ).length,
+                  })}
+                </span>
               </button>
             )}
 
@@ -657,15 +677,15 @@ export function VectorizeScreen() {
               type="button"
               onClick={() => vectorizeMany(items)}
               disabled={runningCount > 0 || readyCount === 0}
+              aria-label={t('vectorizeActionAll', {count: readyCount || items.length})}
+              title={t('vectorizeActionAll', {count: readyCount || items.length})}
               className="flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-2 text-sm font-semibold text-white shadow-lg hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <FontAwesomeIcon icon={faBezierCurve} className="text-xs" />
-              <span>
-                {t('vectorizeActionAll', {count: readyCount || items.length})}
-              </span>
+              <FontAwesomeIcon icon={faBezierCurve} aria-hidden="true" className="text-xs text-white" />
+              <span className="text-white">{t('vectorizeActionAll', {count: readyCount || items.length})}</span>
             </button>
           </div>
-        </ActionBar>
+        </StickyActionBar>
       )}
     </section>
   );

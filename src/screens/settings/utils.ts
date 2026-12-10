@@ -1,5 +1,5 @@
 import {faCircleInfo, faFilePdf, faGear, faImage, faKeyboard, faMusic, faVideo} from '@fortawesome/free-solid-svg-icons';
-import type {MediaCategory} from '../../lib/settings';
+import type {MediaCategory} from '@/lib/settings';
 
 export type SettingsTab = 'general' | 'shortcuts' | 'about' | MediaCategory;
 

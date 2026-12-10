@@ -4,7 +4,7 @@ import {faFilePdf, faGripVertical, faLock, faTrash, faTriangleExclamation} from 
 import {useTranslation} from 'react-i18next';
 import {TooltipText} from '../components/TooltipText';
 import {DropZone} from '../components/DropZone';
-import {ActionBar} from '../components/ActionBar';
+import {StickyActionBar} from '../components/StickyActionBar';
 import {
   enqueueCombinePdfs,
   openOutputDirectory,
@@ -218,38 +218,12 @@ export function CombinePdfsScreen() {
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-800">
         <div className="h-full rounded-full bg-violet-500 transition-all" style={{width: `${progress}%`}}/>
       </div>
-      {outputPath && <>
-        <p className="mt-3 break-all text-xs text-zinc-400">{t('slideshowOutput')}: {outputPath}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" onClick={() => { setOpenError(null); void openOutputFile(outputPath).catch((reason) => setOpenError(String(reason))); }}
-                  className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">{t('openOutputFile')}</button>
-          <button type="button" onClick={() => { setOpenError(null); void openOutputDirectory(outputPath).catch((reason) => setOpenError(String(reason))); }}
-                  className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">{t('openOutputDirectory')}</button>
-        </div>
-      </>}
+      {outputPath && <p className="mt-3 break-all text-xs text-zinc-400">{t('slideshowOutput')}: {outputPath}</p>}
     </section>}
     {openError && <p role="alert" className="mt-3 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{openError}</p>}
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
 
     <section className="mt-6">
-      <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold">{t('combinePdfsList')}</h2>
-          <p className="text-sm text-zinc-400">{t('combinePdfsCount', {count: files.length})}</p>
-          <p className="text-xs text-zinc-500">{t('combinePdfsListHint')}</p>
-        </div>
-        <div className="flex gap-2">
-          <button type="button" disabled={!files.length || running} onClick={() => {
-            setFiles([]);
-            setSelectedPaths([]);
-            changed();
-          }} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 disabled:opacity-40">{t('clear')}</button>
-          <button type="button" disabled={!canCombine} onClick={() => void combine()}
-                  className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
-            {running ? t('combinePdfsRunning') : t('combinePdfsAction')}
-          </button>
-        </div>
-      </ActionBar>
       {lockedFiles.length > 0 && <p role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-orange-700/50 bg-orange-950/30 px-4 py-3 text-sm text-orange-300">
         <FontAwesomeIcon icon={faLock} className="mt-0.5 shrink-0"/>
         {t('combinePdfsLockedFiles', {count: lockedFiles.length})}
@@ -299,8 +273,37 @@ export function CombinePdfsScreen() {
             </button>
           </article>)}
         </div>}
-      {selectedPaths.length > 0 && <p className="mt-2 text-xs text-zinc-500">{t('combinePdfsSelectedCount', {count: selectedPaths.length})}</p>}
     </section>
+    <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="min-w-0">
+        <p className="truncate text-sm text-zinc-400">{t('combinePdfsCount', {count: files.length})}</p>
+        <p className="truncate text-xs text-zinc-500">{t('combinePdfsListHint')}</p>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {selectedPaths.length > 0 && <>
+          <span className="text-sm text-zinc-400">{t('combinePdfsSelectedCount', {count: selectedPaths.length})}</span>
+          <button type="button" disabled={running} onClick={() => removePaths(selectedPaths)}
+            className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">
+            {t('combinePdfsRemove')}
+          </button>
+        </>}
+        {outputPath && <>
+          <button type="button" onClick={() => { setOpenError(null); void openOutputFile(outputPath).catch((reason) => setOpenError(String(reason))); }}
+            className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">{t('openOutputFile')}</button>
+          <button type="button" onClick={() => { setOpenError(null); void openOutputDirectory(outputPath).catch((reason) => setOpenError(String(reason))); }}
+            className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">{t('openOutputDirectory')}</button>
+        </>}
+        <button type="button" disabled={!files.length || running} onClick={() => {
+          setFiles([]);
+          setSelectedPaths([]);
+          changed();
+        }} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">{t('clear')}</button>
+        <button type="button" disabled={!canCombine} onClick={() => void combine()}
+          className="accent-fill rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40">
+          {running ? t('combinePdfsRunning') : t('combinePdfsAction')}
+        </button>
+      </div>
+    </StickyActionBar>
 
     {contextMenu && <div role="menu" style={{left: contextMenu.x, top: contextMenu.y}} onClick={(event) => event.stopPropagation()}
       className="fixed z-50 min-w-44 rounded-lg border border-zinc-700 bg-zinc-900 p-1 shadow-xl">

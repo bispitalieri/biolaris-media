@@ -1,13 +1,13 @@
-import {useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faArrowDown, faArrowUp, faChevronDown, faChevronUp, faImage, faSliders, faTrash, faVideo} from '@fortawesome/free-solid-svg-icons';
-import {createPortal} from 'react-dom';
 import {convertFileSrc} from '@tauri-apps/api/core';
 import {useTranslation} from 'react-i18next';
 import {TooltipText} from '../components/TooltipText';
 import {useAppSettings} from '../lib/settings';
 import {DropZone} from '../components/DropZone';
-import {ActionBar} from '../components/ActionBar';
+import {AnchoredPopover} from '../components/AnchoredPopover';
+import {StickyActionBar} from '../components/StickyActionBar';
 import {
   enqueueSlideshow,
   getSlideshowFileInfo,
@@ -30,7 +30,6 @@ type SlideshowFile = {
   previewUnavailable?: boolean;
 };
 type SlideshowStatus = 'ready' | 'running' | 'completed' | 'failed';
-type PopoverPosition = {left: number; top: number; caret: number};
 
 const slideshowImageExtensions = [
   'jpg', 'jpeg', 'png', 'webp', 'webp2', 'heic', 'heif', 'avif', 'jxl', 'bpg',
@@ -90,9 +89,7 @@ export function SlideshowScreen() {
   const [error, setError] = useState<string | null>(null);
   const [outputPath, setOutputPath] = useState<string | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
-  const [popoverPosition, setPopoverPosition] = useState<PopoverPosition>({left: 12, top: 12, caret: 18});
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
-  const optionsPopoverRef = useRef<HTMLDivElement>(null);
   const jobId = useRef<string | null>(null);
   const pendingUpdates = useRef<Record<string, JobUpdate>>({});
   const selectedFiles = files.filter((file) => file.selected);
@@ -102,55 +99,6 @@ export function SlideshowScreen() {
   const videoDurationLoading = selectedFiles.some((file) => file.kind === 'video' && file.durationSeconds === undefined && !file.durationUnavailable);
   const formatNumber = (value: number) => new Intl.NumberFormat(i18n.language, {maximumFractionDigits: 1}).format(value);
   const formatSeconds = (value: number) => t('slideshowSecondsShort', {value: formatNumber(value)});
-
-  const updatePopoverPosition = useCallback(() => {
-    const trigger = optionsTriggerRef.current;
-    const popover = optionsPopoverRef.current;
-    if (!trigger || !popover) return;
-
-    const triggerBounds = trigger.getBoundingClientRect();
-    const popoverBounds = popover.getBoundingClientRect();
-    const margin = 12;
-    const centeredLeft = triggerBounds.left + triggerBounds.width / 2 - popoverBounds.width / 2;
-    const left = Math.max(margin, Math.min(centeredLeft, window.innerWidth - popoverBounds.width - margin));
-    const caret = Math.max(18, Math.min(triggerBounds.left + triggerBounds.width / 2 - left, popoverBounds.width - 18));
-    setPopoverPosition({
-      left,
-      top: Math.max(margin, triggerBounds.top - popoverBounds.height - 12),
-      caret,
-    });
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!optionsOpen) return;
-    updatePopoverPosition();
-    window.addEventListener('resize', updatePopoverPosition);
-    window.addEventListener('scroll', updatePopoverPosition, true);
-    return () => {
-      window.removeEventListener('resize', updatePopoverPosition);
-      window.removeEventListener('scroll', updatePopoverPosition, true);
-    };
-  }, [optionsOpen, updatePopoverPosition]);
-
-  useEffect(() => {
-    if (!optionsOpen) return;
-    const closeOnOutsideClick = (event: PointerEvent) => {
-      const target = event.target;
-      if (!(target instanceof Node)
-        || optionsTriggerRef.current?.contains(target)
-        || optionsPopoverRef.current?.contains(target)) return;
-      setOptionsOpen(false);
-    };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOptionsOpen(false);
-    };
-    document.addEventListener('pointerdown', closeOnOutsideClick);
-    document.addEventListener('keydown', closeOnEscape);
-    return () => {
-      document.removeEventListener('pointerdown', closeOnOutsideClick);
-      document.removeEventListener('keydown', closeOnEscape);
-    };
-  }, [optionsOpen]);
 
   const applyUpdate = useCallback((update: JobUpdate) => {
     setStatus(update.status);
@@ -300,7 +248,7 @@ export function SlideshowScreen() {
                 <input type="checkbox" aria-label={t('slideshowSelectFile', {name: file.name})} checked={file.selected} disabled={isRunning} onChange={(event) => updateSelection(file.path, event.target.checked)} className="h-4 w-4 disabled:opacity-50" style={{accentColor: 'var(--accent-color)'}}/>
                 <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-zinc-800">
                   {file.previewUnavailable ? (
-                    <div className="grid h-full w-full place-items-center text-zinc-400">
+                    <div className="grid h-full w-full place-items-center text-zinc-400" style={{color: file.selected ? 'var(--accent-color)' : undefined}}>
                       <FontAwesomeIcon icon={file.kind === 'video' ? faVideo : faImage} aria-hidden="true"/>
                     </div>
                   ) : file.kind === 'video' ? (
@@ -342,7 +290,7 @@ export function SlideshowScreen() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex min-w-0 items-center gap-1.5">
-                    {file.kind === 'video' && <FontAwesomeIcon icon={faVideo} className="shrink-0 text-[10px] text-zinc-400" aria-hidden="true"/>}
+                    {file.kind === 'video' && <FontAwesomeIcon icon={faVideo} className="shrink-0 text-[10px] text-zinc-400" style={{color: file.selected ? 'var(--accent-color)' : undefined}} aria-hidden="true"/>}
                     <TooltipText as="p" className="truncate text-sm font-medium">{file.name}</TooltipText>
                   </div>
                   <p className="truncate text-xs text-zinc-500">
@@ -377,9 +325,8 @@ export function SlideshowScreen() {
       </section>}
       {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
 
-      <ActionBar position="bottom" className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
+      <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-base font-semibold">{t('slideshowFiles')}</h2>
           <p className="truncate text-sm text-zinc-400">
             {t('slideshowSelectedCount', {selected: selectedFiles.length, total: files.length})}
             <span aria-hidden="true"> · </span>
@@ -411,23 +358,16 @@ export function SlideshowScreen() {
             {isRunning ? t('slideshowCreating') : t('createSlideshow')}
           </button>
         </div>
-      </ActionBar>
+      </StickyActionBar>
 
-      {optionsOpen && createPortal(
-        <div
-          id="slideshow-options-popover"
-          ref={optionsPopoverRef}
-          role="dialog"
-          aria-labelledby="slideshow-options-title"
-          className="slideshow-options-popover fixed z-50 w-[22rem] max-w-[calc(100vw-24px)] rounded-[14px] p-4"
-          style={{
-            left: `${popoverPosition.left}px`,
-            top: `${popoverPosition.top}px`,
-            '--popover-caret-left': `${popoverPosition.caret}px`,
-          } as CSSProperties}
-        >
-          <div className="overflow-y-auto" style={{maxHeight: 'calc(100vh - 60px)'}}>
-            <h2 id="slideshow-options-title" className="mb-4 text-sm font-semibold">{t('slideshowOptions')}</h2>
+      <AnchoredPopover
+        open={optionsOpen}
+        onClose={() => setOptionsOpen(false)}
+        triggerRef={optionsTriggerRef}
+        id="slideshow-options-popover"
+        labelledBy="slideshow-options-title"
+      >
+        <h2 id="slideshow-options-title" className="mb-4 text-sm font-semibold">{t('slideshowOptions')}</h2>
 
             <label className="flex flex-col gap-2 text-sm font-medium">
               <span>{t('slideshowResolution')}</span>
@@ -488,10 +428,7 @@ export function SlideshowScreen() {
               </span>
               <p id="slideshow-output-name-note" className="text-xs font-normal leading-relaxed text-zinc-500">{t('slideshowOutputNameNote')}</p>
             </div>
-          </div>
-        </div>,
-        document.body,
-      )}
+      </AnchoredPopover>
     </>
   );
 }

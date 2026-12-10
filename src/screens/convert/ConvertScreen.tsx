@@ -1,8 +1,8 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {DropZone} from '../components/DropZone';
-import {ConversionQueue, type QueueItem} from '../components/ConversionQueue';
-import {enqueueConversion, getParallelism, openOutputDirectory as openOutputDirectoryCommand, openOutputFile, type JobUpdate, type OutputFormat, subscribeToProgress, detectFileType} from '../lib/media';
-import {getConfiguredFormat, getConfiguredQuality, useAppSettings} from '../lib/settings';
+import {DropZone} from '@/components/DropZone';
+import {ConversionQueue, type QueueItem} from '@/screens/convert/components/ConversionQueue';
+import {enqueueConversion, getParallelism, openOutputDirectory as openOutputDirectoryCommand, openOutputFile, type JobUpdate, type OutputFormat, subscribeToProgress, detectFileType} from '@/lib/media';
+import {getConfiguredFormat, getConfiguredQuality, useAppSettings} from '@/lib/settings';
 import {useTranslation} from 'react-i18next';
 
 function basename(path: string) {
@@ -149,7 +149,7 @@ export function ConvertScreen() {
     <>
       <header className="mb-8">
         <h1 className="text-xl font-bold tracking-tight">{t('convertTitle')}</h1>
-        <p className="text-sm text-zinc-500">{t('convertDescription')}</p>
+        <p className="text-sm text-zinc-500">{t('convertDescription')} <span aria-hidden="true"> · </span>{t('concurrentProcesses', {count: parallelism})}</p>
       </header>
       <DropZone onFiles={addFilesConvert} multiple/>
       {openError && <p role="alert" className="mt-3 text-sm text-red-400">{t('openOutputError', {error: openError})}</p>}
@@ -160,7 +160,6 @@ export function ConvertScreen() {
         onConvertMany={convertMany}
         onOpenOutput={(path) => void openOutput(path)}
         onOpenOutputDirectory={(path) => void openOutputDirectory(path)}
-        parallelism={parallelism}
         onRemove={removeItemConvert}
         onRemoveCompleted={removeCompletedConvert}
         onClear={clearQueueConvert}

@@ -1,6 +1,6 @@
 import {describe, it, expect, vi, beforeEach} from 'vitest';
 import {render, screen, fireEvent} from '@testing-library/react';
-import {ConversionQueue, type QueueItem} from '../components/ConversionQueue';
+import {ConversionQueue, type QueueItem} from '../screens/convert/components/ConversionQueue';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -10,13 +10,12 @@ vi.mock('react-i18next', () => ({
         statusRunning: 'Running',
         statusCompleted: 'Completed',
         statusFailed: 'Failed',
-        conversionQueue: 'Conversion Queue',
         concurrentProcesses: '{{count}} concurrent processes',
         removeCompleted: 'Remove completed',
         clearQueue: 'Clear queue',
         fileCount: '{{count}} files',
         emptyQueue: 'Queue is empty',
-        selectAll: 'Select:',
+        selectAll: 'Select all',
         images: 'Images',
         videos: 'Videos',
         audio: 'Audio',
@@ -80,7 +79,6 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
@@ -99,7 +97,6 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
@@ -109,9 +106,30 @@ describe('ConversionQueue', () => {
     expect(screen.getByText('photo.jpg')).toBeInTheDocument();
     expect(screen.getByText('video.mp4')).toBeInTheDocument();
     expect(screen.getByText('song.mp3')).toBeInTheDocument();
+    expect(screen.getByText('video.mp4').closest('article')?.querySelector('[title="Videos"]')).toBeInTheDocument();
   });
 
   it('should show file count', () => {
+    const {container} = render(
+      <ConversionQueue
+        items={sampleItems}
+        onChange={mockOnChange}
+        onConvert={mockOnConvert}
+        onConvertMany={mockOnConvertMany}
+        onOpenOutput={mockOnOpenOutput}
+        onOpenOutputDirectory={mockOnOpenOutputDirectory}
+        onRemove={mockOnRemove}
+        onRemoveCompleted={mockOnRemoveCompleted}
+        onClear={mockOnClear}
+      />
+    );
+
+    expect(screen.getByText(/3 files/)).toBeInTheDocument();
+    expect(container.querySelector('.sticky.bottom-4')).toContainElement(screen.getByText(/3 files/));
+    expect(screen.queryByText('Conversion Queue')).not.toBeInTheDocument();
+  });
+
+  it('should highlight the video icon when its file is selected', () => {
     render(
       <ConversionQueue
         items={sampleItems}
@@ -120,14 +138,15 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
       />
     );
 
-    expect(screen.getByText('3 files')).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('Select video.mp4'));
+    const videoIcon = screen.getByText('video.mp4').closest('article')?.querySelector('[title="Videos"]');
+    expect(videoIcon?.getAttribute('style')).toContain('var(--accent-color)');
   });
 
   it('should show "Remove completed" button when there are completed items', () => {
@@ -139,14 +158,126 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
       />
     );
 
-    expect(screen.getByText('Remove completed')).toBeInTheDocument();
+    expect(screen.getByRole('button', {name: 'Remove completed'})).toBeInTheDocument();
+  });
+
+  it('should keep queue management actions in the sticky bottom bar', () => {
+    const {container} = render(
+      <ConversionQueue
+        items={sampleItems}
+        onChange={mockOnChange}
+        onConvert={mockOnConvert}
+        onConvertMany={mockOnConvertMany}
+        onOpenOutput={mockOnOpenOutput}
+        onOpenOutputDirectory={mockOnOpenOutputDirectory}
+        onRemove={mockOnRemove}
+        onRemoveCompleted={mockOnRemoveCompleted}
+        onClear={mockOnClear}
+      />
+    );
+
+    const actionBar = container.querySelector('.sticky.bottom-4');
+    expect(actionBar).toContainElement(screen.getByRole('button', {name: 'Remove completed'}));
+    const clearQueueButton = screen.getByRole('button', {name: 'Clear queue'});
+    expect(actionBar).toContainElement(clearQueueButton);
+    expect(clearQueueButton).toHaveClass('text-red-400');
+    expect(clearQueueButton).toHaveTextContent('Clear queue');
+
+    fireEvent.click(screen.getByRole('button', {name: 'Remove completed'}));
+    fireEvent.click(clearQueueButton);
+    expect(mockOnRemoveCompleted).toHaveBeenCalledOnce();
+    expect(mockOnClear).toHaveBeenCalledOnce();
+  });
+
+  it('should expose selected-file conversion controls in the sticky bottom bar', () => {
+    const {container} = render(
+      <ConversionQueue
+        items={sampleItems}
+        onChange={mockOnChange}
+        onConvert={mockOnConvert}
+        onConvertMany={mockOnConvertMany}
+        onOpenOutput={mockOnOpenOutput}
+        onOpenOutputDirectory={mockOnOpenOutputDirectory}
+        onRemove={mockOnRemove}
+        onRemoveCompleted={mockOnRemoveCompleted}
+        onClear={mockOnClear}
+      />
+    );
+
+    fireEvent.click(screen.getByLabelText('Select photo.jpg'));
+
+    const actionBar = container.querySelector('.sticky.bottom-4');
+    expect(actionBar).toContainElement(screen.getByText('1 selected'));
+    expect(screen.getByLabelText('Images').closest('label')?.getAttribute('style')).toContain('var(--accent-color)');
+    const settingsButton = screen.getByRole('button', {name: 'settings'});
+    expect(settingsButton).toHaveTextContent('settings');
+    fireEvent.click(settingsButton);
+    const options = screen.getByRole('dialog', {name: 'settings'});
+    expect(options).toContainElement(screen.getByLabelText('Output format for selected'));
+    expect(options).toContainElement(screen.getByLabelText('Quality for selected'));
+
+    const convertSelectedButton = screen.getByRole('button', {name: 'Convert 1 selected'});
+    expect(convertSelectedButton).toHaveTextContent('Convert 1 selected');
+    const clearQueueButton = screen.getByRole('button', {name: 'Clear queue'});
+    expect(convertSelectedButton.parentElement).toBe(clearQueueButton.parentElement);
+    fireEvent.click(convertSelectedButton);
+    expect(mockOnConvertMany).toHaveBeenCalledWith([sampleItems[0]]);
+    fireEvent.click(screen.getByRole('button', {name: 'Deselect all'}));
+    expect(screen.queryByText('1 selected')).not.toBeInTheDocument();
+  });
+
+  it('should select and deselect every file through the filters icon', () => {
+    render(
+      <ConversionQueue
+        items={sampleItems}
+        onChange={mockOnChange}
+        onConvert={mockOnConvert}
+        onConvertMany={mockOnConvertMany}
+        onOpenOutput={mockOnOpenOutput}
+        onOpenOutputDirectory={mockOnOpenOutputDirectory}
+        onRemove={mockOnRemove}
+        onRemoveCompleted={mockOnRemoveCompleted}
+        onClear={mockOnClear}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', {name: 'Select all'}));
+    expect(screen.getByText('3 selected')).toBeInTheDocument();
+    expect(screen.getByRole('button', {name: 'Deselect all'}).getAttribute('style') ?? '').toContain('var(--accent-color)');
+    fireEvent.click(screen.getByRole('button', {name: 'Deselect all'}));
+    expect(screen.queryByText('3 selected')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', {name: 'Deselect all'})).not.toBeInTheDocument();
+  });
+
+  it('should not highlight select-all when only one media type is selected', () => {
+    const imageAndVideoItems = sampleItems.filter((item) => item.path.endsWith('.jpg') || item.path.endsWith('.mp4'));
+    render(
+      <ConversionQueue
+        items={imageAndVideoItems}
+        onChange={mockOnChange}
+        onConvert={mockOnConvert}
+        onConvertMany={mockOnConvertMany}
+        onOpenOutput={mockOnOpenOutput}
+        onOpenOutputDirectory={mockOnOpenOutputDirectory}
+        onRemove={mockOnRemove}
+        onRemoveCompleted={mockOnRemoveCompleted}
+        onClear={mockOnClear}
+      />
+    );
+
+    fireEvent.click(screen.getByLabelText('Videos'));
+    const selectAllButton = screen.getByRole('button', {name: 'Select all'});
+    expect(selectAllButton.getAttribute('style') ?? '').not.toContain('var(--accent-color)');
+    expect(selectAllButton).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(screen.getByLabelText('Images'));
+    expect(screen.getByRole('button', {name: 'Deselect all'}).getAttribute('style')).toContain('var(--accent-color)');
   });
 
   it('should not show "Remove completed" button when no completed items', () => {
@@ -162,14 +293,13 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
       />
     );
 
-    expect(screen.queryByText('Remove completed')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', {name: 'Remove completed'})).not.toBeInTheDocument();
   });
 
   it('should call onConvert when convert button is clicked', () => {
@@ -181,15 +311,18 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
       />
     );
 
-    const convertButtons = screen.getAllByText('Convert');
-    fireEvent.click(convertButtons[0]);
+    const convertButton = screen.getAllByRole('button', {name: 'Convert'}).find((button) => !button.hasAttribute('disabled'));
+    expect(convertButton).toBeDefined();
+    if (convertButton) {
+      expect(convertButton).toHaveTextContent('Convert');
+      fireEvent.click(convertButton);
+    }
 
     expect(mockOnConvert).toHaveBeenCalled();
   });
@@ -203,16 +336,13 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
       />
     );
 
-    // The × button for removing
-    const removeButtons = screen.getAllByText('×');
-    fireEvent.click(removeButtons[0]);
+    fireEvent.click(screen.getByRole('button', {name: 'Remove photo.jpg'}));
 
     expect(mockOnRemove).toHaveBeenCalled();
   });
@@ -226,7 +356,6 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
@@ -247,7 +376,6 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
@@ -268,15 +396,15 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
       />
     );
 
-    expect(screen.getByText('Open file')).toBeInTheDocument();
-    expect(screen.getByText('Open folder')).toBeInTheDocument();
+    expect(screen.getByRole('button', {name: 'Open file'})).toBeInTheDocument();
+    expect(screen.getByRole('button', {name: 'Open folder'})).toBeInTheDocument();
+    expect(screen.queryByText('Videos')).not.toBeInTheDocument();
   });
 
   it('should call onOpenOutput when Open file button is clicked', () => {
@@ -288,14 +416,13 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
       />
     );
 
-    fireEvent.click(screen.getByText('Open file'));
+    fireEvent.click(screen.getByRole('button', {name: 'Open file'}));
     expect(mockOnOpenOutput).toHaveBeenCalledWith('/path/to/song.flac');
   });
 
@@ -308,14 +435,13 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}
       />
     );
 
-    fireEvent.click(screen.getByText('Open folder'));
+    fireEvent.click(screen.getByRole('button', {name: 'Open folder'}));
     expect(mockOnOpenOutputDirectory).toHaveBeenCalledWith('/path/to/song.flac');
   });
 
@@ -332,7 +458,6 @@ describe('ConversionQueue', () => {
         onConvertMany={mockOnConvertMany}
         onOpenOutput={mockOnOpenOutput}
         onOpenOutputDirectory={mockOnOpenOutputDirectory}
-        parallelism={4}
         onRemove={mockOnRemove}
         onRemoveCompleted={mockOnRemoveCompleted}
         onClear={mockOnClear}

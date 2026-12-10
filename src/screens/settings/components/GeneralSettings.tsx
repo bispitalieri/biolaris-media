@@ -2,9 +2,9 @@ import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faGear, faLanguage, faMoon, faPalette, faPlayCircle, faRocket} from '@fortawesome/free-solid-svg-icons';
 import {isTauri} from '@tauri-apps/api/core';
 import {useTranslation} from 'react-i18next';
-import {languageNames} from '../../../lib/i18n';
-import {DEFAULT_ACCENT_COLOR, type AppSettings, type ThemePreference} from '../../../lib/settings';
-import {useUpdater} from '../../../lib/updater';
+import {languageNames} from '@/lib/i18n';
+import {DEFAULT_ACCENT_COLOR, type AppSettings, type ThemePreference} from '@/lib/settings';
+import {useUpdater} from '@/lib/updater';
 import {accentPresets, matchesSearch, settingsCardClass} from '../utils';
 import {CardHeading, SelectControl} from './SettingsControls';
 

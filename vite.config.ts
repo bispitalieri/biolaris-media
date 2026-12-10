@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
-import {defineConfig} from 'vite';
+import {fileURLToPath} from 'node:url';
+import {defineConfig} from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
@@ -16,6 +17,8 @@ export default defineConfig({
   envPrefix: ['VITE_', 'TAURI_'],
   resolve: {
     alias: {
+      '@root': fileURLToPath(new URL('.', import.meta.url)),
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
       'onnxruntime-web/webgpu': 'onnxruntime-web/wasm',
     },
     conditions: ['onnxruntime-web-use-extern-wasm'],

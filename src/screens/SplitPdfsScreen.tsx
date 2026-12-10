@@ -1,10 +1,11 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-import {faFilePdf, faFolderOpen, faLock, faTrash, faTriangleExclamation} from '@fortawesome/free-solid-svg-icons';
+import {faFilePdf, faFolderOpen, faLock, faSliders, faTrash, faTriangleExclamation} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
 import {TooltipText} from '../components/TooltipText';
 import {DropZone} from '../components/DropZone';
-import {ActionBar} from '../components/ActionBar';
+import {AnchoredPopover} from '../components/AnchoredPopover';
+import {StickyActionBar} from '../components/StickyActionBar';
 import {
   enqueueSplitPdfs,
   openOutputDirectory,
@@ -35,7 +36,9 @@ export function SplitPdfsScreen() {
   const [error, setError] = useState<string | null>(null);
   const [outputDirectory, setOutputDirectory] = useState<string | null>(null);
   const [openError, setOpenError] = useState<string | null>(null);
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const jobId = useRef<string | null>(null);
+  const optionsTriggerRef = useRef<HTMLButtonElement>(null);
   const pending = useRef<Record<string, JobUpdate>>({});
   const running = status === 'running';
   const lockedFiles = files.filter((file) => file.status === 'locked');
@@ -137,18 +140,6 @@ export function SplitPdfsScreen() {
       description={t('splitPdfsDropDescription')}
     />
 
-    <section className="mt-5 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4">
-      <label htmlFor="pdf-page-ranges" className="block text-sm font-medium">{t('splitPdfsRangesLabel')}</label>
-      <input id="pdf-page-ranges" type="text" value={pageRanges} disabled={running}
-        onChange={(event) => {
-          setPageRanges(event.target.value);
-          changed();
-        }}
-        placeholder={t('splitPdfsRangesPlaceholder')}
-        className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 disabled:opacity-50"/>
-      <p className="mt-2 text-xs leading-relaxed text-zinc-400">{t('splitPdfsRangesHint')}</p>
-    </section>
-
     {(running || status === 'completed') && <section className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4" aria-live="polite">
       <div className="flex justify-between text-sm">
         <span>{running ? t('splitPdfsRunning') : t('statusCompleted')}</span>
@@ -157,36 +148,12 @@ export function SplitPdfsScreen() {
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-800">
         <div className="h-full rounded-full bg-violet-500 transition-all" style={{width: `${progress}%`}}/>
       </div>
-      {outputDirectory && <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="break-all text-xs text-zinc-400">{t('splitPdfsOutput')}: {outputDirectory}</p>
-        <button type="button" onClick={() => {
-          setOpenError(null);
-          void openOutputDirectory(outputDirectory).catch((reason) => setOpenError(String(reason)));
-        }} className="flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">
-          <FontAwesomeIcon icon={faFolderOpen}/>{t('openOutputDirectory')}
-        </button>
-      </div>}
+      {outputDirectory && <p className="mt-3 break-all text-xs text-zinc-400">{t('splitPdfsOutput')}: {outputDirectory}</p>}
     </section>}
     {openError && <p role="alert" className="mt-3 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{openError}</p>}
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
 
     <section className="mt-6">
-      <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold">{t('splitPdfsList')}</h2>
-          <p className="text-sm text-zinc-400">{t('splitPdfsCount', {count: files.length})}</p>
-        </div>
-        <div className="flex gap-2">
-          <button type="button" disabled={!files.length || running} onClick={() => {
-            setFiles([]);
-            changed();
-          }} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 disabled:opacity-40">{t('clear')}</button>
-          <button type="button" disabled={!ready} onClick={() => void split()}
-            className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
-            {running ? t('splitPdfsRunning') : t('splitPdfsAction')}
-          </button>
-        </div>
-      </ActionBar>
       {lockedFiles.length > 0 && <p role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-orange-700/50 bg-orange-950/30 px-4 py-3 text-sm text-orange-300">
         <FontAwesomeIcon icon={faLock} className="mt-0.5 shrink-0"/>
         {t('splitPdfsLockedFiles', {count: lockedFiles.length})}
@@ -217,5 +184,46 @@ export function SplitPdfsScreen() {
           </article>)}
         </div>}
     </section>
+    <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="min-w-0">
+        <p className="truncate text-sm text-zinc-400">{t('splitPdfsCount', {count: files.length})}</p>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <button ref={optionsTriggerRef} type="button" aria-expanded={optionsOpen} aria-controls="split-pdfs-options"
+          onClick={() => setOptionsOpen((open) => !open)} disabled={running}
+          className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">
+          <FontAwesomeIcon icon={faSliders} aria-hidden="true"/>{t('settings')}
+        </button>
+        {outputDirectory && <button type="button" onClick={() => {
+          setOpenError(null);
+          void openOutputDirectory(outputDirectory).catch((reason) => setOpenError(String(reason)));
+        }} className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">
+          <FontAwesomeIcon icon={faFolderOpen}/>{t('openOutputDirectory')}
+        </button>}
+        <button type="button" disabled={!files.length || running} onClick={() => {
+          setFiles([]);
+          changed();
+        }} className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">
+          <FontAwesomeIcon icon={faTrash} aria-hidden="true"/>{t('clear')}
+        </button>
+        <button type="button" disabled={!ready} onClick={() => void split()}
+          className="accent-fill rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40">
+          {running ? t('splitPdfsRunning') : t('splitPdfsAction')}
+        </button>
+      </div>
+    </StickyActionBar>
+    <AnchoredPopover open={optionsOpen} onClose={() => setOptionsOpen(false)} triggerRef={optionsTriggerRef}
+      id="split-pdfs-options" labelledBy="split-pdfs-options-title">
+      <h2 id="split-pdfs-options-title" className="mb-4 text-sm font-semibold">{t('settings')}</h2>
+      <label htmlFor="pdf-page-ranges" className="block text-sm font-medium">{t('splitPdfsRangesLabel')}</label>
+      <input id="pdf-page-ranges" type="text" value={pageRanges} disabled={running}
+        onChange={(event) => {
+          setPageRanges(event.target.value);
+          changed();
+        }}
+        placeholder={t('splitPdfsRangesPlaceholder')}
+        className="accent-focus mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 disabled:opacity-50"/>
+      <p className="mt-2 text-xs leading-relaxed text-zinc-400">{t('splitPdfsRangesHint')}</p>
+    </AnchoredPopover>
   </>;
 }

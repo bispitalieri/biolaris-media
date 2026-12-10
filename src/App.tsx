@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {Route, Routes, Navigate, useLocation, useNavigate} from 'react-router-dom';
-import {ConvertScreen} from './screens/ConvertScreen';
-import {CompressScreen} from './screens/CompressScreen';
+import {ConvertScreen} from '@/screens/convert/ConvertScreen.tsx';
+import {CompressScreen} from './screens/compress/CompressScreen.tsx';
 import {CropScreen} from './screens/CropScreen';
 import {SlideshowScreen} from './screens/SlideshowScreen';
 import {CombineVideosScreen} from './screens/CombineVideosScreen';
@@ -18,7 +18,7 @@ import {DownloadVideoScreen} from './screens/DownloadVideoScreen';
 import {SettingsScreen} from './screens/settings';
 import {RuntimeLicensesScreen} from './screens/RuntimeLicensesScreen';
 import Sidebar from "./components/Sidebar.tsx";
-import {OnboardingScreen, isOnboardingComplete, resetOnboarding} from './components/OnboardingScreen';
+import {OnboardingScreen, isOnboardingComplete, resetOnboarding} from './screens/OnboardingScreen';
 import TitleBar from './components/TitleBar';
 import {useTranslation} from 'react-i18next';
 

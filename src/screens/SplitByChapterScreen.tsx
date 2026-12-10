@@ -1,12 +1,13 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {convertFileSrc} from '@tauri-apps/api/core';
-import {faBookOpen, faFolderOpen, faPause, faPlay} from '@fortawesome/free-solid-svg-icons';
+import {faBookOpen, faFolderOpen, faPause, faPlay, faSliders, faTrash} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
 import {TooltipText} from '../components/TooltipText';
 import {useAppSettings} from '../lib/settings';
 import {DropZone} from '../components/DropZone';
-import {ActionBar} from '../components/ActionBar';
+import {AnchoredPopover} from '../components/AnchoredPopover';
+import {StickyActionBar} from '../components/StickyActionBar';
 import {
   enqueueSplitByChapter,
   openOutputDirectory,
@@ -55,7 +56,9 @@ export function SplitByChapterScreen() {
   const [playingChapter, setPlayingChapter] = useState<number | null>(null);
   const [loadingChapter, setLoadingChapter] = useState<number | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const optionsTriggerRef = useRef<HTMLButtonElement>(null);
   const previewRequest = useRef(0);
   const previewRange = useRef<ChapterPreview | null>(null);
   const jobId = useRef<string | null>(null);
@@ -171,6 +174,7 @@ export function SplitByChapterScreen() {
   }, [applyUpdate]);
 
   const selectFiles = useCallback((paths: string[]) => {
+    setOptionsOpen(false);
     const path = paths[0];
     if (!path || running) {
       if (!path && !running) {
@@ -259,23 +263,10 @@ export function SplitByChapterScreen() {
           <TooltipText as="p" className="truncate text-sm font-medium">{selection.name}</TooltipText>
           <TooltipText as="p" className="truncate text-xs text-zinc-500">{selection.path}</TooltipText>
         </div>
-        {!running && <button type="button" onClick={() => selectFiles([])} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800">{t('clear')}</button>}
       </div>
     </section>}
 
     {loading && <p className="mt-5 rounded-lg border border-zinc-800 bg-zinc-900/50 px-4 py-3 text-sm text-zinc-300" aria-live="polite">{t('splitByChapterLoading')}</p>}
-    {info && <section className="mt-5 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4 sm:p-5">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="flex flex-col gap-2 text-sm font-medium">
-          <span>{t('splitByChapterFormat')}</span>
-          <select value={format} disabled={running} onChange={(event) => setFormat(event.target.value as ChapterOutputFormat)} className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-zinc-100 disabled:opacity-50">
-            <option value="original">{t('splitByChapterOriginal', {format: info.originalFormat.toUpperCase()})}</option>
-            {availableFormats.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}
-          </select>
-        </label>
-        <div className="flex items-end text-sm text-zinc-400">{t('splitByChapterCount', {count: info.chapters.length})}</div>
-      </div>
-    </section>}
 
     {(running || status === 'completed') && <section className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4" aria-live="polite">
       <div className="flex justify-between text-sm">
@@ -285,23 +276,12 @@ export function SplitByChapterScreen() {
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-800">
         <div className="h-full rounded-full bg-violet-500 transition-all" style={{width: `${progress}%`}}/>
       </div>
-      {outputDirectory && <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="break-all text-xs text-zinc-400">{t('splitByChapterOutput')}: {outputDirectory}</p>
-        <button type="button" onClick={() => { setOpenError(null); void openOutputDirectory(outputDirectory).catch((reason) => setOpenError(String(reason))); }} className="flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">
-          <FontAwesomeIcon icon={faFolderOpen}/>{t('openOutputDirectory')}
-        </button>
-      </div>}
+      {outputDirectory && <p className="mt-3 break-all text-xs text-zinc-400">{t('splitByChapterOutput')}: {outputDirectory}</p>}
     </section>}
     {openError && <p role="alert" className="mt-3 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{openError}</p>}
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
 
     {info && <section className="mt-6">
-      <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div><h2 className="text-lg font-semibold">{t('splitByChapterList')}</h2><p className="text-sm text-zinc-400">{t('splitByChapterCount', {count: info.chapters.length})}</p></div>
-        <button type="button" disabled={running || loading || info.chapters.length === 0} onClick={() => void split()} className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
-          {running ? t('splitByChapterRunning') : t('splitByChapterAction')}
-        </button>
-      </ActionBar>
       <div className="space-y-2">
         {info.chapters.map((chapter, index) => <article key={`${chapter.start}-${index}`} className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-zinc-800 text-sm text-zinc-400">{index + 1}</span>
@@ -333,5 +313,45 @@ export function SplitByChapterScreen() {
              }}
              onPause={() => setPlayingChapter(null)}/>
     </section>}
+    <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="min-w-0">
+        <p className="truncate text-sm text-zinc-400">
+          {selection?.name}
+          {info ? <span> · {t('splitByChapterCount', {count: info.chapters.length})}</span> : null}
+          {loading ? <span> · {t('splitByChapterLoading')}</span> : null}
+        </p>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <button ref={optionsTriggerRef} type="button" aria-expanded={optionsOpen} aria-controls="split-chapter-options"
+          onClick={() => setOptionsOpen((open) => !open)} disabled={!info || running}
+          className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">
+          <FontAwesomeIcon icon={faSliders} aria-hidden="true"/>{t('settings')}
+        </button>
+        {outputDirectory && <button type="button" onClick={() => { setOpenError(null); void openOutputDirectory(outputDirectory).catch((reason) => setOpenError(String(reason))); }}
+          className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">
+          <FontAwesomeIcon icon={faFolderOpen}/>{t('openOutputDirectory')}
+        </button>}
+        <button type="button" onClick={() => selectFiles([])} disabled={!selection || running}
+          className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">
+          <FontAwesomeIcon icon={faTrash} aria-hidden="true"/>{t('clear')}
+        </button>
+        <button type="button" disabled={!info?.chapters.length || running || loading} onClick={() => void split()}
+          className="accent-fill rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40">
+          {running ? t('splitByChapterRunning') : t('splitByChapterAction')}
+        </button>
+      </div>
+    </StickyActionBar>
+    <AnchoredPopover open={optionsOpen} onClose={() => setOptionsOpen(false)} triggerRef={optionsTriggerRef}
+      id="split-chapter-options" labelledBy="split-chapter-options-title">
+      <h2 id="split-chapter-options-title" className="mb-4 text-sm font-semibold">{t('settings')}</h2>
+      {info && <label className="flex flex-col gap-2 text-sm font-medium">
+        <span>{t('splitByChapterFormat')}</span>
+        <select value={format} disabled={running} onChange={(event) => setFormat(event.target.value as ChapterOutputFormat)}
+          className="accent-focus w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-zinc-100 disabled:opacity-50">
+          <option value="original">{t('splitByChapterOriginal', {format: info.originalFormat.toUpperCase()})}</option>
+          {availableFormats.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}
+        </select>
+      </label>}
+    </AnchoredPopover>
   </>;
 }

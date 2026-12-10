@@ -261,7 +261,6 @@ export function OrganizePagesScreen() {
     {pdfPath && <section className="mt-6">
       <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold">{t('organizePagesList')}</h2>
           <TooltipText as="p" className="truncate text-sm text-zinc-400">{basename(pdfPath)}</TooltipText>
           {!loading && pages.length > 0 && <p className="text-xs text-zinc-500">
             {t('organizePagesCount', {count: pages.length})}

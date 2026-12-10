@@ -361,7 +361,6 @@ export function MergeAudioScreen() {
     <section className="mt-6">
       <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">{t('mergeAudioList')}</h2>
           <p className="text-sm text-zinc-400">{t('mergeAudioCount', {count: tracks.length})}</p>
           <p className="text-xs text-zinc-500">{t('mergeAudioListHint')}</p>
         </div>
