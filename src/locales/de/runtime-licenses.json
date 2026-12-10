@@ -1,0 +1,11 @@
+{
+  "runtimeLicensesName": "Name",
+  "runtimeLicensesAuthor": "Autor",
+  "runtimeLicensesLicense": "Lizenz",
+  "runtimeLicensesLoading": "Lizenzinformationen werden geladen…",
+  "runtimeLicensesLoadError": "Laufzeit-Lizenzinformationen sind nicht verfügbar.",
+  "runtimeLicensesEmpty": "Für diese Plattform sind keine Lizenzeinträge verfügbar.",
+  "runtimeLicensesClose": "Lizenzinformationen schließen",
+  "runtimeLicensesShowDependencies": "Abhängigkeiten anzeigen",
+  "runtimeLicensesHideDependencies": "Abhängigkeiten ausblenden"
+}

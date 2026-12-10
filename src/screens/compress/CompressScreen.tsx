@@ -16,7 +16,7 @@ function outputForCompress(path: string) {
 }
 
 export function CompressScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('compress');
   const {settings} = useAppSettings();
   const [compressItems, setCompressItems] = useState<CompressionQueueItem[]>([]);
   const [parallelism, setParallelism] = useState(1);

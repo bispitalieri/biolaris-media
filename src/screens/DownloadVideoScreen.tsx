@@ -6,7 +6,7 @@ import {TooltipText} from '../components/TooltipText';
 import {enqueueVideoDownload, openOutputDirectory, subscribeToProgress, type JobUpdate} from '../lib/media';
 
 export function DownloadVideoScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('download-video');
   const [links, setLinks] = useState('');
   const [outputDirectory, setOutputDirectory] = useState<string | null>(null);
   const [status, setStatus] = useState<'ready' | 'running' | 'completed' | 'failed'>('ready');

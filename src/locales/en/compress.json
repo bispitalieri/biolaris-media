@@ -1,0 +1,6 @@
+{
+  "compressDescription": "Compress files to reduce their size",
+  "compressFile": "Compress",
+  "compressSelected": "Compress selected ({{count}})",
+  "compressionQualityFor": "Compression quality for {{name}}"
+}

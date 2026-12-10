@@ -1,0 +1,12 @@
+{
+  "downloadVideoDescription": "Paste one or more video links, one per line. Downloads run through yt-dlp.",
+  "downloadVideoLinks": "Video links",
+  "downloadVideoPlaceholder": "https://…\nhttps://…",
+  "downloadVideoLinkCount": "{{count}} links ready",
+  "downloadVideoChooseFolder": "Choose destination folder",
+  "downloadVideoDefaultFolder": "Downloads folder (default)",
+  "downloadVideoUseDefault": "Use Downloads",
+  "downloadVideoAction": "Download {{count}} video(s)",
+  "downloadVideoRunning": "Downloading…",
+  "downloadVideoOpenFolder": "Open download folder"
+}

@@ -17,7 +17,7 @@ const basename = (path: string) => path.split(/[\\/]/).pop() || path;
 const extension = (path: string) => basename(path).split('.').pop()?.toLowerCase() || '';
 
 export function CombineVideosScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('combine-video');
   const {settings} = useAppSettings();
   const [videos, setVideos] = useState<Video[]>([]);
   const [format, setFormat] = useState<Format>('first');

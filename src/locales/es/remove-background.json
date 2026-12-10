@@ -1,0 +1,20 @@
+{
+  "removeBackgroundDescription": "El sujeto se detecta automáticamente. El resultado mantiene la resolución original y se exporta como PNG transparente.",
+  "removeBackgroundModelNote": "La máscara se calcula a 512×512 y se redimensiona a las dimensiones originales; los valores RGB permanecen sin cambios y solo se modifica la transparencia. El primer uso descarga BiRefNet Lite 512 (MIT, aprox. 183 MB). El procesamiento usa la CPU para un paquete de app más pequeño y es local; las imágenes nunca se suben.",
+  "removeBackgroundUnsupported": "Elige una imagen JPG, PNG o WebP.",
+  "removeBackgroundOpenOutputError": "No se pudo abrir la salida: {{error}}",
+  "removeBackgroundOpenOutputFile": "Abrir PNG",
+  "removeBackgroundOpenOutputDirectory": "Abrir carpeta de salida",
+  "removeBackgroundReadError": "No se pudo leer la imagen seleccionada.",
+  "removeBackgroundDimensionError": "El modelo devolvió una imagen con dimensiones no válidas.",
+  "removeBackgroundLoadingModel": "Descargando o cargando el modelo de IA…",
+  "removeBackgroundProcessing": "Detectando automáticamente el sujeto…",
+  "removeBackgroundSaving": "Guardando PNG…",
+  "removeBackgroundPreview": "Vista previa del sujeto aislado",
+  "removeBackgroundHint": "Vista previa original. El modelo detecta el sujeto automáticamente.",
+  "removeBackgroundAction": "Eliminar fondo automáticamente",
+  "removeBackgroundSaved": "PNG guardado",
+  "removeBackgroundNoNetwork": "No hay conexión a internet y el modelo de IA no está en caché. Conéctate a internet e inténtalo de nuevo.",
+  "removeBackgroundNetworkError": "No se pudo descargar el modelo de IA. Verifica tu conexión a internet e inténtalo de nuevo.",
+  "removeBackgroundOnnxUnavailable": "ONNX Runtime no está disponible en este entorno. La eliminación de fondo requiere soporte WebAssembly."
+}

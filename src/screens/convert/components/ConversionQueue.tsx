@@ -58,7 +58,7 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
   const [selectedPaths, setSelectedPaths] = useState<string[]>([]);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
-  const {t} = useTranslation();
+  const {t} = useTranslation('convert');
   const statusLabels: Record<QueueItem['status'], string> = {
     ready: t('statusReady'),
     running: t('statusRunning'),

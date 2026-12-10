@@ -14,7 +14,7 @@ type MediaSettingsProps = {
 };
 
 export function MediaSettings({category, settings, title, searchQuery, onDefaultFormatChange, onQualityChange}: Readonly<MediaSettingsProps>) {
-  const {t} = useTranslation();
+  const {t} = useTranslation('settings');
   const categorySettings = settings.media[category];
   const formats = MEDIA_FORMATS[category];
   const showAllFormats = matchesSearch(searchQuery, t('settingsQualityByFormat'), t('settingsQualityByFormatDescription'));

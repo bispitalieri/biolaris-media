@@ -35,7 +35,7 @@ function buildRuntimeLicenseRows(entries: RuntimeLicenseEntry[], expandedDepende
 }
 
 export function RuntimeLicensesScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('runtime-licenses');
   const [entries, setEntries] = useState<RuntimeLicenseEntry[]>([]);
   const [expandedDependencies, setExpandedDependencies] = useState<Set<RuntimeLicenseEntry>>(() => new Set());
   const [loading, setLoading] = useState(true);

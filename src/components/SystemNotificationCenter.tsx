@@ -20,7 +20,7 @@ type SuccessTimer = {
 };
 
 export function SystemNotificationCenter() {
-  const {t, i18n} = useTranslation();
+  const {t, i18n} = useTranslation('common');
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [now, setNow] = useState(Date.now());
   const successTimers = useRef(new Map<number, SuccessTimer>());

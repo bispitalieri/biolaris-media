@@ -63,7 +63,7 @@ export function AboutSettings({searchQuery, runtimeLicensesOpenError, externalLi
   onShowRuntimeLicenses: () => Promise<void>;
   onOpenExternalLink: (url: string) => Promise<void>;
 }>) {
-  const {t} = useTranslation();
+  const {t} = useTranslation('settings');
   const sectionMatches = (title: AboutTextKey, description: AboutTextKey) => matchesSearch(searchQuery, t(title), t(description));
   const visibleResources = sectionMatches('aboutResourcesTitle', 'aboutResourcesDescription')
     ? aboutResourceRows
@@ -126,7 +126,7 @@ function AboutInfoCard({title, description, rows}: Readonly<{
   description: string;
   rows: readonly { title: AboutTextKey; description: AboutTextKey; icon: typeof faGear; tone: string }[]
 }>) {
-  const {t} = useTranslation();
+  const {t} = useTranslation('settings');
   return (
     <section className={settingsCardClass}>
       <AboutCardHeading title={title} description={description} />

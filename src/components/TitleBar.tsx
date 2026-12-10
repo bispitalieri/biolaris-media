@@ -27,7 +27,7 @@ function isMacOS() {
 }
 
 export default function TitleBar({title, maximizable = true}: Readonly<{title: string; maximizable?: boolean}>) {
-  const {t} = useTranslation();
+  const {t} = useTranslation('common');
   const macOS = isMacOS();
 
   React.useEffect(() => {

@@ -20,7 +20,7 @@ const systems: {key: AppIconPlatform; label: string; detail: string}[] = [
 const basename = (path: string) => path.split(/[\\/]/).pop() || path;
 
 export function AppIconScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('app-icon');
   const [image, setImage] = useState<AppIconInput | null>(null);
   const [platforms, setPlatforms] = useState(defaults);
   const [outputDirectory, setOutputDirectory] = useState('');

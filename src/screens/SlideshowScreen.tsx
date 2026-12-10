@@ -78,7 +78,7 @@ function defaultOutputName(path: string) {
 }
 
 export function SlideshowScreen() {
-  const {t, i18n} = useTranslation();
+  const {t, i18n} = useTranslation('slideshow');
   const {settings} = useAppSettings();
   const [files, setFiles] = useState<SlideshowFile[]>([]);
   const [resolution, setResolution] = useState<SlideshowResolution>('1080p');

@@ -28,7 +28,7 @@ const pdfExtensions = ['pdf'];
 const basename = (path: string) => path.split(/[\\/]/).pop() || path;
 
 export function SplitPdfsScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('split-pdfs');
   const [files, setFiles] = useState<PdfFile[]>([]);
   const [pageRanges, setPageRanges] = useState('');
   const [status, setStatus] = useState<JobStatus>('ready');

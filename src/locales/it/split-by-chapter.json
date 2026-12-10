@@ -1,0 +1,18 @@
+{
+  "splitByChapterDescription": "Dividi un file audio o video con capitoli in file separati, mantenendo i titoli dei capitoli nei nomi.",
+  "splitByChapterDropTitle": "Trascina qui un file multimediale con capitoli",
+  "splitByChapterDropDescription": "Formati audio e video supportati · elaborazione locale",
+  "splitByChapterLoading": "Lettura dei capitoli…",
+  "splitByChapterNoChapters": "Nessun capitolo trovato nel file. Scegli un file multimediale che contenga marcatori di capitolo.",
+  "splitByChapterFormat": "Formato di output",
+  "splitByChapterOriginal": "Mantieni originale ({{format}})",
+  "splitByChapterCount": "{{count}} capitoli",
+  "splitByChapterList": "Capitoli",
+  "splitByChapterAction": "Dividi in file",
+  "splitByChapterRunning": "Divisione dei capitoli…",
+  "splitByChapterOutput": "File salvati in",
+  "splitByChapterPlay": "Riproduci {{name}}",
+  "splitByChapterPause": "Metti in pausa {{name}}",
+  "splitByChapterPreviewError": "Impossibile riprodurre questo capitolo: {{error}}",
+  "splitByChapterPreviewUnsupported": "Questo formato multimediale non è supportato dal lettore audio."
+}

@@ -15,7 +15,7 @@ import {SHORTCUT_LIST, ShortcutsSettings} from './components/ShortcutsSettings';
 import {settingsTabs, tabIcons, tabIconColors, tabTranslationKeys, mediaDescriptionKeys, matchesSearch, type SettingsTab} from './utils';
 
 export function SettingsScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('settings');
   const {settings, updateSettings} = useAppSettings();
   const [activeTab, setActiveTab] = useState<SettingsTab>('general');
   const [searchQuery, setSearchQuery] = useState('');

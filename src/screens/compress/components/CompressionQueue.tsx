@@ -34,7 +34,7 @@ export function CompressionQueue({items, onChange, onCompress, onOpenOutput, onO
   const [selectedPaths, setSelectedPaths] = useState<string[]>([]);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
-  const {t} = useTranslation();
+  const {t} = useTranslation('compress');
   const statusLabels: Record<CompressionQueueItem['status'], string> = {
     ready: t('statusReady'),
     running: t('statusRunning'),

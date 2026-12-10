@@ -96,7 +96,7 @@ function getSavedSidebarWidth() {
 }
 
 function SidebarLinkItem({link, iconOnly}: Readonly<{link: SidebarLink; iconOnly: boolean}>) {
-  const {t} = useTranslation();
+  const {t} = useTranslation('common');
   const label = t(link.label);
 
   return (
@@ -119,7 +119,7 @@ function SidebarLinkItem({link, iconOnly}: Readonly<{link: SidebarLink; iconOnly
 }
 
 const Sidebar = () => {
-  const {t} = useTranslation();
+  const {t} = useTranslation('common');
   const {update, stage, progress, showUpdate} = useUpdater();
   const [width, setWidth] = useState(getSavedSidebarWidth);
   const sidebarRef = useRef<HTMLElement>(null);

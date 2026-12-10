@@ -1,0 +1,12 @@
+{
+  "downloadVideoDescription": "Incolla uno o più link video, uno per riga. Il download viene eseguito tramite yt-dlp.",
+  "downloadVideoLinks": "Link video",
+  "downloadVideoPlaceholder": "https://…\nhttps://…",
+  "downloadVideoLinkCount": "{{count}} link pronti",
+  "downloadVideoChooseFolder": "Scegli cartella di destinazione",
+  "downloadVideoDefaultFolder": "Cartella Download (predefinita)",
+  "downloadVideoUseDefault": "Usa Download",
+  "downloadVideoAction": "Scarica {{count}} video",
+  "downloadVideoRunning": "Download…",
+  "downloadVideoOpenFolder": "Apri cartella di download"
+}

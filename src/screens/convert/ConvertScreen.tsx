@@ -16,7 +16,7 @@ function outputForConvert(path: string, format: OutputFormat) {
 }
 
 export function ConvertScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('convert');
   const {settings} = useAppSettings();
   const [items, setItems] = useState<QueueItem[]>([]);
   const [parallelism, setParallelism] = useState(1);

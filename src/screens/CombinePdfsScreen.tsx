@@ -42,7 +42,7 @@ const formatSize = (bytes: number) => {
 };
 
 export function CombinePdfsScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('combine-pdfs');
   const [files, setFiles] = useState<PdfFile[]>([]);
   const [selectedPaths, setSelectedPaths] = useState<string[]>([]);
   const [contextMenu, setContextMenu] = useState<ContextMenu | null>(null);

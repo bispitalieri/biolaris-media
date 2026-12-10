@@ -1,0 +1,18 @@
+{
+  "splitByChapterDescription": "Divisez un fichier audio ou vidéo avec chapitres en fichiers séparés, en conservant les titres de chapitre comme noms de fichiers.",
+  "splitByChapterDropTitle": "Déposez un fichier multimédia avec chapitres ici",
+  "splitByChapterDropDescription": "Formats audio et vidéo pris en charge · traitement local",
+  "splitByChapterLoading": "Lecture des marqueurs de chapitre…",
+  "splitByChapterNoChapters": "Aucun chapitre n'a été trouvé dans ce fichier. Choisissez un fichier multimédia contenant des marqueurs de chapitre.",
+  "splitByChapterFormat": "Format de sortie",
+  "splitByChapterOriginal": "Conserver l'original ({{format}})",
+  "splitByChapterCount": "{{count}} chapitres",
+  "splitByChapterList": "Chapitres",
+  "splitByChapterAction": "Diviser en fichiers",
+  "splitByChapterRunning": "Division des chapitres…",
+  "splitByChapterOutput": "Fichiers enregistrés dans",
+  "splitByChapterPlay": "Lire {{name}}",
+  "splitByChapterPause": "Mettre en pause {{name}}",
+  "splitByChapterPreviewError": "Impossible de lire ce chapitre : {{error}}",
+  "splitByChapterPreviewUnsupported": "Ce format multimédia ne peut pas être prévisualisé par le lecteur audio."
+}

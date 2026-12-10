@@ -1,37 +1,60 @@
 /// <reference types="vite/client" />
 import i18n from 'i18next';
 import {initReactI18next} from 'react-i18next';
-import englishLocale from '../locales/en.json';
 
 export type Language = string;
 
-type LocaleFile = {
-  languageName: string;
-  translation: Record<string, string>;
-};
+type LocaleValue = string | {[key: string]: LocaleValue};
+type LocaleFile = Record<string, LocaleValue>;
 
-const localeFiles = import.meta.glob<LocaleFile>('../locales/*.json', {
+const localeFiles = import.meta.glob<LocaleFile>('../locales/*/*.json', {
   eager: true,
   import: 'default',
 });
 
-const localeEntries = Object.entries(localeFiles).flatMap(([path, locale]) => {
-  const match = path.match(/\/([^/]+)\.json$/);
-  return match ? [[match[1], locale] as const] : [];
-});
+const resources: Record<Language, Record<string, LocaleFile>> = {};
+
+for (const [path, locale] of Object.entries(localeFiles)) {
+  const match = path.match(/\/([^/]+)\/([^/]+)\.json$/);
+  if (!match) continue;
+
+  const [, language, namespace] = match;
+  resources[language] ??= {};
+  resources[language][namespace] = locale;
+}
 
 export const languageNames = Object.fromEntries(
-  localeEntries.map(([code, locale]) => [code, locale.languageName]),
+  Object.entries(resources).flatMap(([code, locale]) => {
+    const languageName = locale.common?.languageName;
+    return typeof languageName === 'string' ? [[code, languageName] as const] : [];
+  }),
 ) as Record<Language, string>;
-
-const resources = Object.fromEntries(
-  localeEntries.map(([code, locale]) => [code, {translation: locale.translation}]),
-);
 
 declare module 'i18next' {
   interface CustomTypeOptions {
-    defaultNS: 'translation';
-    resources: {translation: typeof englishLocale.translation};
+    defaultNS: 'common';
+    fallbackNS: 'common';
+    resources: {
+      'app-icon': typeof import('../locales/en/app-icon.json');
+      'combine-pdfs': typeof import('../locales/en/combine-pdfs.json');
+      'combine-video': typeof import('../locales/en/combine-video.json');
+      common: typeof import('../locales/en/common.json');
+      compress: typeof import('../locales/en/compress.json');
+      convert: typeof import('../locales/en/convert.json');
+      crop: typeof import('../locales/en/crop.json');
+      'download-video': typeof import('../locales/en/download-video.json');
+      'images-to-pdf': typeof import('../locales/en/images-to-pdf.json');
+      'merge-audio': typeof import('../locales/en/merge-audio.json');
+      onboarding: typeof import('../locales/en/onboarding.json');
+      'organize-pages': typeof import('../locales/en/organize-pages.json');
+      'remove-background': typeof import('../locales/en/remove-background.json');
+      'runtime-licenses': typeof import('../locales/en/runtime-licenses.json');
+      settings: typeof import('../locales/en/settings.json');
+      slideshow: typeof import('../locales/en/slideshow.json');
+      'split-by-chapter': typeof import('../locales/en/split-by-chapter.json');
+      'split-pdfs': typeof import('../locales/en/split-pdfs.json');
+      vectorize: typeof import('../locales/en/vectorize.json');
+    };
   }
 }
 
@@ -52,6 +75,8 @@ void i18n.init({
   resources,
   lng: initialLanguage,
   fallbackLng: 'en',
+  defaultNS: 'common',
+  fallbackNS: 'common',
   interpolation: {escapeValue: false},
 }).then(() => {
   document.documentElement.lang = i18n.resolvedLanguage ?? 'en';

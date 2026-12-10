@@ -42,7 +42,7 @@ const timestamp = (seconds: number) => {
 };
 
 export function SplitByChapterScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('split-by-chapter');
   const {settings} = useAppSettings();
   const [selection, setSelection] = useState<Selection | null>(null);
   const [info, setInfo] = useState<ChapterFileInfo | null>(null);

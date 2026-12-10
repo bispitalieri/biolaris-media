@@ -98,7 +98,8 @@ function NavigationListener() {
 }
 
 export default function App() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('common');
+  const {t: tOnboarding} = useTranslation('onboarding');
   const location = useLocation();
   const isSettingsWindow = new URLSearchParams(location.search).get('window') === 'settings';
   const isRuntimeLicensesWindow = new URLSearchParams(location.search).get('window') === 'licenses';
@@ -111,7 +112,9 @@ export default function App() {
       : showOnboarding
         ? 'onboarding.welcome.title'
         : pageTitleKeys[location.pathname as keyof typeof pageTitleKeys] ?? 'convertTitle';
-  const title = t(titleKey);
+  const title = titleKey === 'onboarding.welcome.title'
+    ? tOnboarding('onboarding.welcome.title')
+    : t(titleKey);
 
   useEffect(() => {
     if (forceOnboarding && showOnboarding) {

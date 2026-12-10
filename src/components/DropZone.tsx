@@ -37,7 +37,7 @@ function pathsForDrop(paths: string[], imageOnly: boolean, videoOnly: boolean, a
 /** Uses Tauri's native file-drop event, which supplies real local filesystem paths. */
 export function DropZone({onFiles, imageOnly = false, videoOnly = false, audioOnly = false, multiple = false, allowedExtensions, title, description}: Readonly<Props>) {
   const [hovering, setHovering] = useState(false);
-  const {t} = useTranslation();
+  const {t} = useTranslation('common');
 
   const handleFileSelect = async () => {
     try {

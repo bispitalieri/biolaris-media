@@ -1,0 +1,18 @@
+{
+  "splitByChapterDescription": "Split a chapter-marked audio or video file into separate files, keeping chapter titles as filenames.",
+  "splitByChapterDropTitle": "Drop one chapter-marked media file here",
+  "splitByChapterDropDescription": "Supported audio and video formats · processed locally",
+  "splitByChapterLoading": "Reading chapter markers…",
+  "splitByChapterNoChapters": "No chapters were found in this file. Choose a media file that contains chapter markers.",
+  "splitByChapterFormat": "Output format",
+  "splitByChapterOriginal": "Keep original ({{format}})",
+  "splitByChapterCount": "{{count}} chapters",
+  "splitByChapterList": "Chapters",
+  "splitByChapterAction": "Split into files",
+  "splitByChapterRunning": "Splitting chapters…",
+  "splitByChapterOutput": "Files saved in",
+  "splitByChapterPlay": "Play {{name}}",
+  "splitByChapterPause": "Pause {{name}}",
+  "splitByChapterPreviewError": "Could not play this chapter: {{error}}",
+  "splitByChapterPreviewUnsupported": "This media format cannot be previewed by the audio player."
+}

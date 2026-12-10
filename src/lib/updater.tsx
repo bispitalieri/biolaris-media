@@ -287,7 +287,7 @@ function formatBytes(bytes: number) {
 }
 
 function UpdateDialog() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('common');
   const [linkError, setLinkError] = useState('');
   const {
     update, stage, progress, downloadedBytes, totalBytes, downloadSpeed, error,

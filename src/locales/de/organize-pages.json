@@ -1,0 +1,22 @@
+{
+  "organizePagesDescription": "Sortieren, entfernen und Seiten vorschauen. Das Original-PDF bleibt unverändert; eine organisierte Kopie wird daneben gespeichert. Nur in der App verfügbar.",
+  "organizePagesDropTitle": "Ein PDF hier ablegen",
+  "organizePagesDropDescription": "Wählen Sie ein PDF aus, um seine Seiten zu organisieren · lokale Verarbeitung",
+  "organizePagesList": "Seiten",
+  "organizePagesCount": "{{count}} verbleibende Seiten",
+  "organizePagesHint": "Ziehen Sie eine Seite; die hervorgehobene Karte zeigt ihre neue Position (Seiten bewegen sich, um Platz zu machen, ersetzen sich nicht). Wählen Sie Seiten aus und drücken Sie Entf oder klicken Sie mit der rechten Maustaste, um sie zu entfernen. Klicken Sie auf eine Miniaturansicht, um sie anzusehen.",
+  "organizePagesMoveToPosition": "Zu Position {{position}} bewegen",
+  "organizePagesRemove": "Ausgewählte entfernen",
+  "organizePagesSave": "Organisiertes PDF speichern",
+  "organizePagesSaving": "PDF wird gespeichert…",
+  "organizePagesSaved": "Organisiertes PDF gespeichert",
+  "organizePagesLoading": "PDF-Seitenminiaturen werden gerendert…",
+  "organizePagesKeepOne": "Behalten Sie mindestens eine Seite im PDF.",
+  "organizePagesPreview": "Vorschau der Seite {{page}}",
+  "organizePagesPageAlt": "PDF-Seite {{page}}",
+  "organizePagesSelect": "Seite {{page}} auswählen",
+  "organizePagesPageNumber": "Seite {{page}} · Original {{original}}",
+  "organizePagesRemovePage": "Seite {{page}} entfernen",
+  "organizePagesDragPage": "Seite {{page}} zum Sortieren ziehen",
+  "organizePagesPreviewLoading": "Vollständige Vorschau wird geladen…"
+}

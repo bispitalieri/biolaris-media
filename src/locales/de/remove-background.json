@@ -1,0 +1,20 @@
+{
+  "removeBackgroundDescription": "Das Motiv wird automatisch erkannt. Das Ergebnis behält die ursprüngliche Auflösung und wird als transparentes PNG exportiert.",
+  "removeBackgroundModelNote": "Die Maske wird in 512×512 berechnet und auf die ursprünglichen Abmessungen skaliert; die RGB-Werte bleiben unverändert und nur die Transparenz wird geändert. Bei der ersten Verwendung wird BiRefNet Lite 512 (MIT, ca. 183 MB) heruntergeladen. Die Verarbeitung verwendet die CPU für ein kleineres App-Paket und ist lokal; Bilder werden nie hochgeladen.",
+  "removeBackgroundUnsupported": "Wählen Sie ein JPG-, PNG- oder WebP-Bild aus.",
+  "removeBackgroundOpenOutputError": "Ausgabe konnte nicht geöffnet werden: {{error}}",
+  "removeBackgroundOpenOutputFile": "PNG öffnen",
+  "removeBackgroundOpenOutputDirectory": "Ausgabeverzeichnis öffnen",
+  "removeBackgroundReadError": "Das ausgewählte Bild konnte nicht gelesen werden.",
+  "removeBackgroundDimensionError": "Das Modell hat ein Bild mit ungültigen Abmessungen zurückgegeben.",
+  "removeBackgroundLoadingModel": "KI-Modell wird heruntergeladen oder geladen…",
+  "removeBackgroundProcessing": "Motiv wird automatisch erkannt…",
+  "removeBackgroundSaving": "PNG wird gespeichert…",
+  "removeBackgroundPreview": "Vorschau des isolierten Motivs",
+  "removeBackgroundHint": "Originalvorschau. Das Modell erkennt das Motiv automatisch.",
+  "removeBackgroundAction": "Hintergrund automatisch entfernen",
+  "removeBackgroundSaved": "PNG gespeichert",
+  "removeBackgroundNoNetwork": "Keine Internetverbindung und das KI-Modell ist nicht zwischengespeichert. Stellen Sie eine Internetverbindung her und versuchen Sie es erneut.",
+  "removeBackgroundNetworkError": "Das KI-Modell konnte nicht heruntergeladen werden. Überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+  "removeBackgroundOnnxUnavailable": "ONNX Runtime ist in dieser Umgebung nicht verfügbar. Das Entfernen des Hintergrunds erfordert WebAssembly-Unterstützung."
+}

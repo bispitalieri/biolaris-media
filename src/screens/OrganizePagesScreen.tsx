@@ -20,7 +20,7 @@ const pdfExtensions = ['pdf'];
 const basename = (path: string) => path.split(/[\\/]/).pop() || path;
 
 export function OrganizePagesScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('organize-pages');
   const [pdfPath, setPdfPath] = useState<string | null>(null);
   const [pages, setPages] = useState<Page[]>([]);
   const [selectedPages, setSelectedPages] = useState<number[]>([]);

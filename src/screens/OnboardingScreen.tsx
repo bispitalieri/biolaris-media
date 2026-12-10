@@ -40,64 +40,66 @@ export function resetOnboarding() {
 
 type Step = {
   icon: typeof faRocket;
-  titleKey: string;
-  descriptionKey: string;
-  features: string[];
+  titleKey: `onboarding.${OnboardingSection}.title`;
+  descriptionKey: `onboarding.${OnboardingSection}.description`;
+  features: `onboarding.${OnboardingSection}.feature${1 | 2 | 3}`[];
 };
 
+type OnboardingSection = 'welcome' | 'convert' | 'audio' | 'video' | 'ready';
+
 export function OnboardingScreen({onComplete}: {onComplete: () => void}) {
-  const {t} = useTranslation();
+  const {t} = useTranslation('onboarding');
   const [currentStep, setCurrentStep] = useState(0);
 
   const steps: Step[] = [
     {
       icon: faRocket,
-      titleKey: 'onboarding.welcome.title' as any,
-      descriptionKey: 'onboarding.welcome.description' as any,
+      titleKey: 'onboarding.welcome.title',
+      descriptionKey: 'onboarding.welcome.description',
       features: [
-        'onboarding.welcome.feature1' as any,
-        'onboarding.welcome.feature2' as any,
-        'onboarding.welcome.feature3' as any,
+        'onboarding.welcome.feature1',
+        'onboarding.welcome.feature2',
+        'onboarding.welcome.feature3',
       ],
     },
     {
       icon: faFileImage,
-      titleKey: 'onboarding.convert.title' as any,
-      descriptionKey: 'onboarding.convert.description' as any,
+      titleKey: 'onboarding.convert.title',
+      descriptionKey: 'onboarding.convert.description',
       features: [
-        'onboarding.convert.feature1' as any,
-        'onboarding.convert.feature2' as any,
-        'onboarding.convert.feature3' as any,
+        'onboarding.convert.feature1',
+        'onboarding.convert.feature2',
+        'onboarding.convert.feature3',
       ],
     },
     {
       icon: faMusic,
-      titleKey: 'onboarding.audio.title' as any,
-      descriptionKey: 'onboarding.audio.description' as any,
+      titleKey: 'onboarding.audio.title',
+      descriptionKey: 'onboarding.audio.description',
       features: [
-        'onboarding.audio.feature1' as any,
-        'onboarding.audio.feature2' as any,
-        'onboarding.audio.feature3' as any,
+        'onboarding.audio.feature1',
+        'onboarding.audio.feature2',
+        'onboarding.audio.feature3',
       ],
     },
     {
       icon: faVideo,
-      titleKey: 'onboarding.video.title' as any,
-      descriptionKey: 'onboarding.video.description' as any,
+      titleKey: 'onboarding.video.title',
+      descriptionKey: 'onboarding.video.description',
       features: [
-        'onboarding.video.feature1' as any,
-        'onboarding.video.feature2' as any,
-        'onboarding.video.feature3' as any,
+        'onboarding.video.feature1',
+        'onboarding.video.feature2',
+        'onboarding.video.feature3',
       ],
     },
     {
       icon: faBolt,
-      titleKey: 'onboarding.ready.title' as any,
-      descriptionKey: 'onboarding.ready.description' as any,
+      titleKey: 'onboarding.ready.title',
+      descriptionKey: 'onboarding.ready.description',
       features: [
-        'onboarding.ready.feature1' as any,
-        'onboarding.ready.feature2' as any,
-        'onboarding.ready.feature3' as any,
+        'onboarding.ready.feature1',
+        'onboarding.ready.feature2',
+        'onboarding.ready.feature3',
       ],
     },
   ];
@@ -157,12 +159,12 @@ export function OnboardingScreen({onComplete}: {onComplete: () => void}) {
 
           {/* Title */}
           <h1 className="mb-3 text-center text-2xl font-bold text-zinc-50">
-            {t(step.titleKey as any)}
+            {t(step.titleKey)}
           </h1>
 
           {/* Description */}
           <p className="mb-6 text-center text-base text-zinc-400">
-            {t(step.descriptionKey as any)}
+            {t(step.descriptionKey)}
           </p>
 
           {/* Features list */}
@@ -172,7 +174,7 @@ export function OnboardingScreen({onComplete}: {onComplete: () => void}) {
                 <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-500/20">
                   <FontAwesomeIcon icon={faCheck} className="h-3 w-3 text-violet-400" />
                 </div>
-                <span className="text-sm text-zinc-300">{t(featureKey as any)}</span>
+                <span className="text-sm text-zinc-300">{t(featureKey)}</span>
               </li>
             ))}
           </ul>

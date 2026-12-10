@@ -40,7 +40,7 @@ const normalizeFormat = (ext: string): Exclude<MergeAudioFormat, 'first'> | null
 };
 
 export function MergeAudioScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('merge-audio');
   const {settings, updateSettings} = useAppSettings();
   const [tracks, setTracks] = useState<AudioTrack[]>([]);
   const [selectedPaths, setSelectedPaths] = useState<string[]>([]);

@@ -19,7 +19,7 @@ export const SHORTCUT_LIST = [
 ];
 
 export function ShortcutsSettings({searchQuery}: Readonly<{ searchQuery: string }>) {
-  const {t} = useTranslation();
+  const {t} = useTranslation('settings');
   const modKey = typeof navigator !== 'undefined' && navigator.userAgent.includes('Mac') ? '⌘' : 'Ctrl';
 
   return (

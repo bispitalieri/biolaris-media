@@ -26,7 +26,7 @@ type GeneralSettingsProps = {
 };
 
 export function GeneralSettings({settings, searchQuery, autostartAvailable, autostartBusy, autostartError, onboardingLaunchError, onRestartOnboarding, onLanguageChange, onThemeChange, onAccentColorChange, onAutoRenameOutputsChange, onDesktopNotificationsChange, onAutostartChange, onUpdateSettings}: Readonly<GeneralSettingsProps>) {
-  const {t} = useTranslation();
+  const {t} = useTranslation('settings');
   const updater = useUpdater();
   const languageOptions = Object.entries(languageNames).sort(([codeA, nameA], [codeB, nameB]) => {
     if (codeA === 'en') return -1;

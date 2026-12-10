@@ -60,7 +60,7 @@ function outputForVectorize(inputPath: string): string {
 }
 
 export function VectorizeScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('vectorize');
   const [items, setItems] = useState<VectorizeItem[]>([]);
   const [selectedPaths, setSelectedPaths] = useState<string[]>([]);
   const [bottomBarStyle, setBottomBarStyle] = useState<VectorizeStyle>('logo');

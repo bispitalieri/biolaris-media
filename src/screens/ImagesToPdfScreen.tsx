@@ -57,7 +57,7 @@ function pageDimensions(
 }
 
 export function ImagesToPdfScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('images-to-pdf');
   const {settings} = useAppSettings();
   const [images, setImages] = useState<PdfImage[]>([]);
   const [pageSize, setPageSize] = useState<ImagesToPdfPageSize>('fit-to-image');

@@ -1,0 +1,11 @@
+{
+  "cropDescription": "Seleziona un'area dell'immagine e salvala come nuovo file.",
+  "cropUnsupportedImage": "Scegli un'immagine JPG, PNG, WebP, AVIF, GIF, BMP o SVG.",
+  "cropRatio": "Proporzioni",
+  "cropRatioFree": "Libere",
+  "cropSelection": "Selezione",
+  "cropDragHint": "Trascina sull'immagine per selezionare l'area da ritagliare.",
+  "cropReset": "Azzera",
+  "cropSave": "Salva ritaglio",
+  "cropSaved": "Immagine salvata"
+}

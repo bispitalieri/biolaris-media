@@ -117,7 +117,7 @@ function encodeBase64(bytes: Uint8Array) {
 }
 
 export function RemoveBackgroundScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('remove-background');
   const {settings} = useAppSettings();
   const [image, setImage] = useState<SourceImage | null>(null);
   const [resultUrl, setResultUrl] = useState('');

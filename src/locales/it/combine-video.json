@@ -1,0 +1,13 @@
+{
+  "combineVideosDescription": "Unisci i video senza perdita nei fotogrammi; frequenze diverse vengono mantenute con frame rate variabile.",
+  "combineVideosFormat": "Formato di output",
+  "combineVideosSameAsFirst": "Come il primo video ({{format}})",
+  "combineVideosOutputName": "Nome del video",
+  "combineVideosList": "Video da unire",
+  "combineVideosCount": "{{count}} video aggiunti",
+  "combineVideosAction": "Unisci video",
+  "combineVideosRunning": "Unione…",
+  "combineVideosEmpty": "Aggiungi almeno due video per iniziare.",
+  "combineVideosMoveUp": "Sposta {{name}} in alto",
+  "combineVideosMoveDown": "Sposta {{name}} in basso"
+}

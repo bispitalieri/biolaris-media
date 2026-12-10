@@ -1,0 +1,11 @@
+{
+  "cropDescription": "Wählen Sie einen Bereich des Bildes aus und speichern Sie ihn als neue Datei.",
+  "cropUnsupportedImage": "Wählen Sie ein JPG-, PNG-, WebP-, AVIF-, GIF-, BMP- oder SVG-Bild aus.",
+  "cropRatio": "Seitenverhältnis",
+  "cropRatioFree": "Frei",
+  "cropSelection": "Auswahl",
+  "cropDragHint": "Ziehen Sie über das Bild, um den Bereich zum Zuschneiden auszuwählen.",
+  "cropReset": "Zurücksetzen",
+  "cropSave": "Zuschnitt speichern",
+  "cropSaved": "Bild gespeichert"
+}

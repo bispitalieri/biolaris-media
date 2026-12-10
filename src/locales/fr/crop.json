@@ -1,0 +1,11 @@
+{
+  "cropDescription": "Sélectionnez une zone de l'image et enregistrez-la comme un nouveau fichier.",
+  "cropUnsupportedImage": "Choisissez une image JPG, PNG, WebP, AVIF, GIF, BMP ou SVG.",
+  "cropRatio": "Rapport d'aspect",
+  "cropRatioFree": "Libre",
+  "cropSelection": "Sélection",
+  "cropDragHint": "Faites glisser sur l'image pour sélectionner la zone à recadrer.",
+  "cropReset": "Réinitialiser",
+  "cropSave": "Enregistrer le recadrage",
+  "cropSaved": "Image enregistrée"
+}

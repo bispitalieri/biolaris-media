@@ -80,7 +80,7 @@ function mimeTypeFor(path: string) {
 }
 
 export function CropScreen() {
-  const {t} = useTranslation();
+  const {t} = useTranslation('crop');
   const {settings} = useAppSettings();
   const [image, setImage] = useState<CropImage | null>(null);
   const [selection, setSelection] = useState<CropRect | null>(null);

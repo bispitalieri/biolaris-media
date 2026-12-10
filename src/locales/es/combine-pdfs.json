@@ -1,0 +1,22 @@
+{
+  "combinePdfsDescription": "Combina PDFs localmente en orden de filas. El resultado se guarda junto al primer PDF como «<nombre> (combined).pdf»; los nombres existentes se numeran en lugar de sobrescribirse.",
+  "combinePdfsDropTitle": "Suelta los PDFs aquí",
+  "combinePdfsDropDescription": "Añade PDFs y arrastra para establecer su orden · procesamiento local",
+  "combinePdfsList": "PDFs a combinar",
+  "combinePdfsCount": "{{count}} PDFs añadidos",
+  "combinePdfsListHint": "Arrastra filas para reordenar. Selecciona filas y presiona Suprimir para eliminarlas, o haz clic derecho para Eliminar / Mostrar en el Finder.",
+  "combinePdfsFileInfo": "{{pages}} páginas · {{size}}",
+  "combinePdfsFileSizeOnly": "Conteo de páginas no disponible mientras está bloqueado · {{size}}",
+  "combinePdfsChecking": "Leyendo PDF…",
+  "combinePdfsUnlock": "Desbloquea en Vista previa, luego elimina y añade este PDF de nuevo.",
+  "combinePdfsLockedFiles": "{{count}} PDF(s) están protegidos con contraseña y no se pueden combinar. Desbloquéalos en Vista previa, luego elimínalos y añádelos de nuevo.",
+  "combinePdfsInvalidFiles": "{{count}} archivo(s) no se pueden leer como PDFs. Elimínalos para habilitar la combinación.",
+  "combinePdfsUnreadable": "PDF no legible: {{error}}",
+  "combinePdfsEmpty": "Añade al menos dos PDFs para comenzar.",
+  "combinePdfsAction": "Combinar PDFs",
+  "combinePdfsRunning": "Combinando PDFs…",
+  "combinePdfsSelect": "Seleccionar {{name}}",
+  "combinePdfsSelectedCount": "{{count}} seleccionados · presiona Suprimir para eliminar",
+  "combinePdfsRemove": "Eliminar",
+  "combinePdfsShowInFinder": "Mostrar en el Finder"
+}

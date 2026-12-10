@@ -1,0 +1,20 @@
+{
+  "removeBackgroundDescription": "Le sujet est détecté automatiquement. Le résultat conserve la résolution d'origine et est exporté en PNG transparent.",
+  "removeBackgroundModelNote": "Le masque est calculé à 512×512 et redimensionné aux dimensions d'origine ; les valeurs RGB restent inchangées et seule la transparence est modifiée. La première utilisation télécharge BiRefNet Lite 512 (MIT, environ 183 Mo). Le traitement utilise le CPU pour un package d'application plus petit et est local ; les images ne sont jamais téléchargées.",
+  "removeBackgroundUnsupported": "Choisissez une image JPG, PNG ou WebP.",
+  "removeBackgroundOpenOutputError": "Impossible d'ouvrir la sortie : {{error}}",
+  "removeBackgroundOpenOutputFile": "Ouvrir le PNG",
+  "removeBackgroundOpenOutputDirectory": "Ouvrir le dossier de sortie",
+  "removeBackgroundReadError": "Impossible de lire l'image sélectionnée.",
+  "removeBackgroundDimensionError": "Le modèle a retourné une image avec des dimensions non valides.",
+  "removeBackgroundLoadingModel": "Téléchargement ou chargement du modèle d'IA…",
+  "removeBackgroundProcessing": "Détection automatique du sujet…",
+  "removeBackgroundSaving": "Enregistrement du PNG…",
+  "removeBackgroundPreview": "Aperçu du sujet isolé",
+  "removeBackgroundHint": "Aperçu d'origine. Le modèle détecte le sujet automatiquement.",
+  "removeBackgroundAction": "Supprimer l'arrière-plan automatiquement",
+  "removeBackgroundSaved": "PNG enregistré",
+  "removeBackgroundNoNetwork": "Aucune connexion internet et le modèle d'IA n'est pas en cache. Connectez-vous à internet et réessayez.",
+  "removeBackgroundNetworkError": "Impossible de télécharger le modèle d'IA. Vérifiez votre connexion internet et réessayez.",
+  "removeBackgroundOnnxUnavailable": "ONNX Runtime n'est pas disponible dans cet environnement. La suppression de l'arrière-plan nécessite le support WebAssembly."
+}

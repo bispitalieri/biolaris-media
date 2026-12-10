@@ -1,0 +1,12 @@
+{
+  "downloadVideoDescription": "Collez un ou plusieurs liens vidéo, un par ligne. Les téléchargements s'exécutent via yt-dlp.",
+  "downloadVideoLinks": "Liens vidéo",
+  "downloadVideoPlaceholder": "https://…\nhttps://…",
+  "downloadVideoLinkCount": "{{count}} liens prêts",
+  "downloadVideoChooseFolder": "Choisir le dossier de destination",
+  "downloadVideoDefaultFolder": "Dossier Téléchargements (par défaut)",
+  "downloadVideoUseDefault": "Utiliser Téléchargements",
+  "downloadVideoAction": "Télécharger {{count}} vidéo(s)",
+  "downloadVideoRunning": "Téléchargement…",
+  "downloadVideoOpenFolder": "Ouvrir le dossier de téléchargement"
+}
