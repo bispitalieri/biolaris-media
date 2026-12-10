@@ -214,16 +214,8 @@ pub struct ChapterFileInfo {
   pub original_format: String,
 }
 
-/// Emit a job update and, if the job completed successfully, show a desktop notification.
+/// Emit a job update to the frontend.
 pub fn emit_job_update(app: &tauri::AppHandle, event: &str, update: JobUpdate) {
   use tauri::Emitter;
   let _ = app.emit(event, update.clone());
-  if update.status == "completed" {
-    use tauri_plugin_notification::NotificationExt;
-    let _ = app.notification()
-      .builder()
-      .title(crate::t!("app.notification_title"))
-      .body(crate::t!("app.notification_body"))
-      .show();
-  }
 }

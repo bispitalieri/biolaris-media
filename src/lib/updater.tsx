@@ -7,6 +7,7 @@ import {open} from '@tauri-apps/plugin-shell';
 import ReactMarkdown from 'react-markdown';
 import {useTranslation} from 'react-i18next';
 import {useAppSettings} from './settings';
+import {notifySystem} from './notifications';
 
 const UPDATE_STATE_KEY = 'biolaris-updater-state';
 const RELEASES_URL = 'https://github.com/bispitalieri/biolaris-media/releases/latest';
@@ -113,6 +114,7 @@ export function UpdaterProvider({children}: Readonly<{children: ReactNode}>) {
       setStage('idle');
       setResult(null);
       setError('');
+      void notifySystem('info');
       if (remindTimer.current) clearTimeout(remindTimer.current);
       if (saved.remindAt && saved.remindAt > Date.now()) {
         setModalVisible(false);
@@ -194,9 +196,11 @@ export function UpdaterProvider({children}: Readonly<{children: ReactNode}>) {
       });
       setProgress(100);
       setStage('ready');
+      void notifySystem('success');
     } catch (downloadError) {
       setError(errorText(downloadError));
       setStage('error');
+      void notifySystem('error', errorText(downloadError));
     }
   }, [update]);
 

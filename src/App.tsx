@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {Route, Routes, Navigate, useLocation, useNavigate} from 'react-router-dom';
 import {ConvertScreen} from '@/screens/convert/ConvertScreen.tsx';
-import {CompressScreen} from './screens/compress/CompressScreen.tsx';
+import {CompressScreen} from '@/screens/compress';
 import {CropScreen} from './screens/CropScreen';
 import {SlideshowScreen} from './screens/SlideshowScreen';
 import {CombineVideosScreen} from './screens/CombineVideosScreen';
@@ -20,7 +20,9 @@ import {RuntimeLicensesScreen} from './screens/RuntimeLicensesScreen';
 import Sidebar from "./components/Sidebar.tsx";
 import {OnboardingScreen, isOnboardingComplete, resetOnboarding} from './screens/OnboardingScreen';
 import TitleBar from './components/TitleBar';
+import {SystemNotificationCenter} from './components/SystemNotificationCenter';
 import {useTranslation} from 'react-i18next';
+import {APP_NOTIFICATION_NAVIGATE_EVENT, type NotificationTarget} from '@/lib/notifications';
 
 const pageTitleKeys = {
   '/convert': 'convertTitle',
@@ -45,8 +47,10 @@ const ONBOARDING_START_EVENT = 'biolaris-start-onboarding';
 
 function NavigationListener() {
   const navigate = useNavigate();
+  const location = useLocation();
   const ref = useRef(navigate);
   ref.current = navigate;
+  const [focusTarget, setFocusTarget] = useState<NotificationTarget | null>(null);
 
   useEffect(() => {
     const handler = (event: Event) => {
@@ -55,9 +59,40 @@ function NavigationListener() {
         void ref.current(detail.path, {replace: true});
       }
     };
+    const handleNotificationNavigate = (event: Event) => {
+      const {detail} = event as CustomEvent<NotificationTarget>;
+      if (!detail?.route) return;
+      setFocusTarget(detail);
+      void ref.current(detail.route);
+    };
     window.addEventListener('tauri-navigate', handler);
-    return () => window.removeEventListener('tauri-navigate', handler);
+    window.addEventListener(APP_NOTIFICATION_NAVIGATE_EVENT, handleNotificationNavigate);
+    return () => {
+      window.removeEventListener('tauri-navigate', handler);
+      window.removeEventListener(APP_NOTIFICATION_NAVIGATE_EVENT, handleNotificationNavigate);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!focusTarget || location.pathname !== focusTarget.route) return;
+    const frame = window.requestAnimationFrame(() => {
+      const content = document.querySelector<HTMLElement>('main.app-scrollbar');
+      const queueItem = focusTarget.sourcePath
+        ? Array.from(content?.querySelectorAll<HTMLElement>('[data-notification-path]') ?? [])
+          .find((element) => element.dataset.notificationPath === focusTarget.sourcePath)
+        : undefined;
+      const target = queueItem ?? content?.querySelector<HTMLElement>('[role="alert"]');
+      if (target) {
+        target.scrollIntoView({behavior: 'smooth', block: 'center'});
+        if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+        target.focus({preventScroll: true});
+      } else {
+        content?.scrollTo({top: 0, behavior: 'smooth'});
+      }
+      setFocusTarget(null);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [focusTarget, location.pathname]);
 
   return null;
 }
@@ -109,6 +144,7 @@ export default function App() {
   return (
     <div className="flex h-screen flex-col overflow-hidden">
       <TitleBar title={title} maximizable={!isRuntimeLicensesWindow} />
+      <SystemNotificationCenter />
       {showOnboarding ? (
         <div className="min-h-0 flex-1 overflow-y-auto">
           <OnboardingScreen onComplete={() => setShowOnboarding(false)} />

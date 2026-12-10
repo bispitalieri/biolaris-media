@@ -14,6 +14,7 @@ export type AppSettings = {
     accentColor: string;
     launchAtStartup: boolean;
     autoRenameOutputs: boolean;
+    desktopNotifications: boolean;
     automaticUpdates: boolean;
     updateCheckInterval: UpdateCheckInterval;
   };
@@ -43,6 +44,7 @@ const initialSettings: AppSettings = {
     accentColor: DEFAULT_ACCENT_COLOR,
     launchAtStartup: false,
     autoRenameOutputs: true,
+    desktopNotifications: true,
     automaticUpdates: true,
     updateCheckInterval: 'daily',
   },
@@ -151,6 +153,7 @@ export function loadAppSettings(): AppSettings {
       accentColor: isHexColor(general.accentColor) ? general.accentColor.toLowerCase() : DEFAULT_ACCENT_COLOR,
       launchAtStartup: typeof general.launchAtStartup === 'boolean' ? general.launchAtStartup : false,
       autoRenameOutputs: typeof general.autoRenameOutputs === 'boolean' ? general.autoRenameOutputs : true,
+      desktopNotifications: typeof general.desktopNotifications === 'boolean' ? general.desktopNotifications : true,
       automaticUpdates: typeof general.automaticUpdates === 'boolean' ? general.automaticUpdates : true,
       updateCheckInterval: general.updateCheckInterval === '5m' || general.updateCheckInterval === 'weekly'
         ? general.updateCheckInterval

@@ -54,7 +54,7 @@ export function CompressionQueue({items, onChange, onCompress, onOpenOutput, onO
   return <section className="mt-8">
     {items.length === 0 ?
       <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('emptyQueue')}</div> :
-      <div className="space-y-3">{items.map((item) => <article key={item.path} className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
+      <div className="space-y-3">{items.map((item) => <article key={item.path} data-notification-path={item.path} tabIndex={-1} className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400">
         <div className="flex flex-wrap items-center gap-3">
           <input type="checkbox" aria-label={t('selectFile', {name: item.name})} checked={selectedPaths.includes(item.path)} onChange={() => setSelectedPaths((current) => current.includes(item.path) ? current.filter((path) => path !== item.path) : [...current, item.path])} className="accent-violet-500"/>
           <div className="min-w-0 flex-1"><TooltipText as="p" className="truncate font-medium">{item.name}</TooltipText><TooltipText as="p"
@@ -64,7 +64,7 @@ export function CompressionQueue({items, onChange, onCompress, onOpenOutput, onO
               {qualityOptions.map((q) => <option key={q} value={q}>{q}%</option>)}
             </select>
           </label>}
-          {selected.length === 0 && <button type="button" disabled={item.status === 'running' || item.status === 'completed'} onClick={() => onCompress(item)} aria-label={t('compressFile')} title={t('compressFile')} className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
+          {selected.length === 0 && <button type="button" disabled={item.status === 'running' || item.status === 'completed'} onClick={() => onCompress(item)} aria-label={t('compressFile')} title={t('compressFile')} className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium hover:bg-violet-500 text-white! disabled:cursor-not-allowed disabled:opacity-40">
             <FontAwesomeIcon icon={faCompress} aria-hidden="true"/>
             {t('compressFile')}
           </button>

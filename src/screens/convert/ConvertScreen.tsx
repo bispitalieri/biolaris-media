@@ -3,6 +3,7 @@ import {DropZone} from '@/components/DropZone';
 import {ConversionQueue, type QueueItem} from '@/screens/convert/components/ConversionQueue';
 import {enqueueConversion, getParallelism, openOutputDirectory as openOutputDirectoryCommand, openOutputFile, type JobUpdate, type OutputFormat, subscribeToProgress, detectFileType} from '@/lib/media';
 import {getConfiguredFormat, getConfiguredQuality, useAppSettings} from '@/lib/settings';
+import {registerJobNotificationTarget} from '@/lib/notifications';
 import {useTranslation} from 'react-i18next';
 
 function basename(path: string) {
@@ -96,6 +97,7 @@ export function ConvertScreen() {
         autoRenameOutputs: settings.general.autoRenameOutputs
       });
 
+      registerJobNotificationTarget(id, {route: '/convert', sourcePath: item.path});
       jobPathsRef.current = {...jobPathsRef.current, [id]: item.path};
       setJobPaths(jobPathsRef.current);
 

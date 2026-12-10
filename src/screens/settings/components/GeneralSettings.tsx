@@ -1,5 +1,5 @@
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-import {faGear, faLanguage, faMoon, faPalette, faPlayCircle, faRocket} from '@fortawesome/free-solid-svg-icons';
+import {faBell, faGear, faLanguage, faMoon, faPalette, faPlayCircle, faRocket} from '@fortawesome/free-solid-svg-icons';
 import {isTauri} from '@tauri-apps/api/core';
 import {useTranslation} from 'react-i18next';
 import {languageNames} from '@/lib/i18n';
@@ -20,11 +20,12 @@ type GeneralSettingsProps = {
   onThemeChange: (theme: ThemePreference) => void;
   onAccentColorChange: (color: string) => void;
   onAutoRenameOutputsChange: (enabled: boolean) => void;
+  onDesktopNotificationsChange: (enabled: boolean) => void;
   onAutostartChange: (enabled: boolean) => void;
   onUpdateSettings: (patch: Partial<AppSettings['general']>) => void;
 };
 
-export function GeneralSettings({settings, searchQuery, autostartAvailable, autostartBusy, autostartError, onboardingLaunchError, onRestartOnboarding, onLanguageChange, onThemeChange, onAccentColorChange, onAutoRenameOutputsChange, onAutostartChange, onUpdateSettings}: Readonly<GeneralSettingsProps>) {
+export function GeneralSettings({settings, searchQuery, autostartAvailable, autostartBusy, autostartError, onboardingLaunchError, onRestartOnboarding, onLanguageChange, onThemeChange, onAccentColorChange, onAutoRenameOutputsChange, onDesktopNotificationsChange, onAutostartChange, onUpdateSettings}: Readonly<GeneralSettingsProps>) {
   const {t} = useTranslation();
   const updater = useUpdater();
   const languageOptions = Object.entries(languageNames).sort(([codeA, nameA], [codeB, nameB]) => {
@@ -118,6 +119,24 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
             <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${settings.general.autoRenameOutputs ? 'left-6' : 'left-1'}`} />
           </button>
         </div>
+      </section>}
+
+      {matchesSearch(searchQuery, t('settingsDesktopNotifications'), t('settingsDesktopNotificationsDescription')) && <section className={settingsCardClass}>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <CardHeading icon={faBell} title={t('settingsDesktopNotifications')} description={t('settingsDesktopNotificationsDescription')} color="text-amber-400" compact />
+          <button
+            type="button"
+            role="switch"
+            aria-checked={settings.general.desktopNotifications}
+            aria-label={t('settingsDesktopNotifications')}
+            disabled={!isTauri()}
+            onClick={() => onDesktopNotificationsChange(!settings.general.desktopNotifications)}
+            className={`relative h-7 w-12 rounded-full transition ${settings.general.desktopNotifications ? 'bg-blue-500' : 'bg-zinc-700'} disabled:cursor-not-allowed disabled:opacity-50`}
+          >
+            <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${settings.general.desktopNotifications ? 'left-6' : 'left-1'}`} />
+          </button>
+        </div>
+        {!isTauri() && <p className="mt-3 text-xs text-amber-300">{t('settingsDesktopOnly')}</p>}
       </section>}
 
       {matchesSearch(searchQuery, t('settingsLaunchAtStartup'), t('settingsLaunchAtStartupDescription')) && <section className={settingsCardClass}>

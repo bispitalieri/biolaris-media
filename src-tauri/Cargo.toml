@@ -37,6 +37,7 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 rust-i18n = "4"
 tauri-plugin-os = "2"
+tauri-plugin-notification = "2"
 
 [package.metadata.i18n]
 available-locales = ["it", "en"]

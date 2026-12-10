@@ -5,6 +5,7 @@ import {useAppSettings} from '../lib/settings';
 import {DropZone} from '../components/DropZone';
 import {ActionBar} from '../components/ActionBar';
 import {detectFileType, openOutputDirectory, openOutputFile, saveBackgroundRemovedPng} from '../lib/media';
+import {notifySystem} from '../lib/notifications';
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import wasmFactoryUrl from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
 
@@ -196,6 +197,7 @@ export function RemoveBackgroundScreen() {
         autoRenameOutputs:settings.general.autoRenameOutputs,
       });
       setOutputPath(savedPath); setStatus('completed'); setProgress(100);
+      void notifySystem('success', t('removeBackgroundSaved'));
     } catch (reason) {
       const message = String(reason);
       segmenterPromise = null;
@@ -208,6 +210,7 @@ export function RemoveBackgroundScreen() {
       } else {
         setError(message);
       }
+      void notifySystem('error', message);
     }
   };
 

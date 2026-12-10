@@ -4,6 +4,7 @@ import {CompressionQueue, type CompressionQueueItem} from './components/Compress
 import {enqueueCompression, getParallelism, openOutputDirectory as openOutputDirectoryCommand, openOutputFile, type JobUpdate, subscribeToProgress} from '@/lib/media.ts';
 import {useTranslation} from 'react-i18next';
 import {useAppSettings} from '@/lib/settings.tsx';
+import {registerJobNotificationTarget} from '@/lib/notifications';
 
 function basename(path: string) {
   return path.split(/[\\/]/).pop() || path;
@@ -90,6 +91,7 @@ export function CompressScreen() {
         autoRenameOutputs: settings.general.autoRenameOutputs
       });
 
+      registerJobNotificationTarget(id, {route: '/compress', sourcePath: item.path});
       jobPathsRef.current = {...jobPathsRef.current, [id]: item.path};
       setJobPaths(jobPathsRef.current);
 

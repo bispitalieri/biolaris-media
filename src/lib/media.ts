@@ -1,5 +1,6 @@
 import {invoke} from '@tauri-apps/api/core';
 import {listen, type UnlistenFn} from '@tauri-apps/api/event';
+import {APP_JOB_PROGRESS_EVENT, notifySystem, registerJobNotificationTarget} from './notifications';
 
 export type OutputFormat =
   | 'mp4' | 'webm' | 'mkv' | 'avi' | 'mov' | 'gif'
@@ -240,4 +241,13 @@ export const showInFinder = (path: string) => invoke<void>('show_in_finder', {pa
 export const getParallelism = () => invoke<number>('available_parallelism');
 
 export const subscribeToProgress = (callback: (update: JobUpdate) => void): Promise<UnlistenFn> =>
-  listen<JobUpdate>('conversion-progress', ({payload}) => callback(payload));
+  listen<JobUpdate>('conversion-progress', ({payload}) => {
+    registerJobNotificationTarget(payload.id, {route: window.location.pathname});
+    window.dispatchEvent(new CustomEvent<JobUpdate>(APP_JOB_PROGRESS_EVENT, {detail: payload}));
+    if (payload.status === 'completed') {
+      void notifySystem('success', undefined, payload.id);
+    } else if (payload.status === 'failed') {
+      void notifySystem('error', payload.error || undefined, payload.id);
+    }
+    callback(payload);
+  });

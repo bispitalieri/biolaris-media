@@ -212,6 +212,7 @@ export function SettingsScreen() {
                     onThemeChange={(theme) => updateGeneral({theme})}
                     onAccentColorChange={(accentColor) => updateGeneral({accentColor})}
                     onAutoRenameOutputsChange={(enabled) => updateGeneral({autoRenameOutputs: enabled})}
+                    onDesktopNotificationsChange={(enabled) => updateGeneral({desktopNotifications: enabled})}
                     onAutostartChange={(enabled) => void setLaunchAtStartup(enabled)}
                     onUpdateSettings={(patch) => updateGeneral(patch)}
                   />

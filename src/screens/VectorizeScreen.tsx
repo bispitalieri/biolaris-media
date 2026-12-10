@@ -24,6 +24,7 @@ import {
   type JobUpdate,
   type VectorizeStyle
 } from '@/lib/media';
+import {registerJobNotificationTarget} from '@/lib/notifications';
 
 export type VectorizeItem = {
   path: string;
@@ -200,6 +201,7 @@ export function VectorizeScreen() {
         autoRenameOutputs: true,
       });
 
+      registerJobNotificationTarget(id, {route: '/vectorize', sourcePath: item.path});
       jobPathsRef.current = {...jobPathsRef.current, [id]: item.path};
 
       if (pendingUpdates.current[id]) {
@@ -375,6 +377,8 @@ export function VectorizeScreen() {
                 return (
                   <article
                     key={item.path}
+                    data-notification-path={item.path}
+                    tabIndex={-1}
                     className={`rounded-xl border p-4 transition ${
                       isSelected
                         ? 'border-violet-700/60 bg-violet-950/20'

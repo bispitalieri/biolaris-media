@@ -87,13 +87,12 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
     {items.length === 0 ? (
       <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('emptyQueue')}</div>
     ) : (
-      <>
       <div className="space-y-3">{items.map((item) => {
         const availableFormats = getAvailableFormats(detectFileType(item.path));
         const isVideo = detectFileType(item.path) === 'video';
 
         return (
-          <article key={item.path} className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
+          <article key={item.path} data-notification-path={item.path} tabIndex={-1} className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400">
             <div className="flex flex-wrap items-center gap-3">
               <input type="checkbox" aria-label={t('selectFile', {name: item.name})} checked={selectedPaths.includes(item.path)} onChange={() => setSelectedPaths((current) => current.includes(item.path) ? current.filter((path) => path !== item.path) : [...current, item.path])} />
               <div className="min-w-0 flex-1">
@@ -114,7 +113,7 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
                 disabled={item.status === 'running'}
                 onChange={(e) => onChange(item.path, {quality: Number(e.target.value)})}
                 className="w-24 accent-violet-500 disabled:cursor-not-allowed disabled:opacity-40"/></label>}
-              {selected.length === 0 && item.status !== 'completed' && <button type="button" disabled={item.status === 'running'} onClick={() => onConvert(item)} aria-label={t('convertFile')} title={t('convertFile')} className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
+              {selected.length === 0 && item.status !== 'completed' && <button type="button" disabled={item.status === 'running'} onClick={() => onConvert(item)} aria-label={t('convertFile')} title={t('convertFile')} className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium hover:bg-violet-500 text-white! disabled:cursor-not-allowed disabled:opacity-40">
                 <FontAwesomeIcon icon={faPlay} aria-hidden="true"/>
                 {t('convertFile')}
               </button>
@@ -145,7 +144,6 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
         );
       })}
       </div>
-      </>
     )}
     <StickyActionBar className="mt-6 mb-3 flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
