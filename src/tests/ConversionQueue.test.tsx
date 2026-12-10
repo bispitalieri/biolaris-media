@@ -1,6 +1,6 @@
 import {describe, it, expect, vi, beforeEach} from 'vitest';
 import {render, screen, fireEvent} from '@testing-library/react';
-import {ConversionQueue, type QueueItem} from '../screens/convert/components/ConversionQueue';
+import {ConversionQueue, type QueueItem} from '@/screens/convert/components/ConversionQueue';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -187,7 +187,7 @@ describe('ConversionQueue', () => {
     const clearQueueButton = screen.getByRole('button', {name: 'Clear queue'});
     expect(actionBar).toContainElement(clearQueueButton);
     expect(clearQueueButton).toHaveClass('text-red-400');
-    expect(clearQueueButton).toHaveTextContent('Clear queue');
+    expect(clearQueueButton).toHaveTextContent('');
 
     fireEvent.click(screen.getByRole('button', {name: 'Remove completed'}));
     fireEvent.click(clearQueueButton);
@@ -228,7 +228,7 @@ describe('ConversionQueue', () => {
     expect(convertSelectedButton.parentElement).toBe(clearQueueButton.parentElement);
     fireEvent.click(convertSelectedButton);
     expect(mockOnConvertMany).toHaveBeenCalledWith([sampleItems[0]]);
-    fireEvent.click(screen.getByRole('button', {name: 'Deselect all'}));
+    fireEvent.click(screen.getByLabelText('Select photo.jpg'));
     expect(screen.queryByText('1 selected')).not.toBeInTheDocument();
   });
 

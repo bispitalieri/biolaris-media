@@ -155,6 +155,7 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
             <button type="button"
               aria-label={t(allSelected ? 'deselectAll' : 'selectAll')}
               title={t(allSelected ? 'deselectAll' : 'selectAll')}
+              name={t(allSelected ? 'deselectAll' : 'selectAll')}
               aria-pressed={allSelected}
               onClick={() => setSelectedPaths(allSelected ? [] : items.map((item) => item.path))}
               className="grid h-8 w-8 place-items-center rounded-lg text-zinc-400 transition hover:bg-zinc-800"
