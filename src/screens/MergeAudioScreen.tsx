@@ -1,12 +1,13 @@
-import {useCallback, useEffect, useRef, useState, type MouseEvent} from 'react';
+import {useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {convertFileSrc} from '@tauri-apps/api/core';
-import {faGripVertical, faMusic, faPause, faPlay, faTrash, faTriangleExclamation} from '@fortawesome/free-solid-svg-icons';
+import {faFolderOpen, faGripVertical, faMusic, faPause, faPlay, faSliders, faTrash, faTriangleExclamation} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
-import {TooltipText} from '../components/TooltipText';
-import {useAppSettings} from '../lib/settings';
-import {DropZone} from '../components/DropZone';
-import {ActionBar} from '../components/ActionBar';
+import {TooltipText} from '@/components/TooltipText';
+import {useAppSettings} from '@/lib/settings';
+import {DropZone} from '@/components/DropZone';
+import {AnchoredPopover} from '@/components/AnchoredPopover';
+import {StickyActionBar} from '@/components/StickyActionBar';
 import {
   enqueueMergeAudio,
   openOutputDirectory,
@@ -17,7 +18,7 @@ import {
   subscribeToProgress,
   type JobUpdate,
   type MergeAudioFormat,
-} from '../lib/media';
+} from '@/lib/media';
 
 type AudioTrack = {
   path: string;
@@ -26,7 +27,6 @@ type AudioTrack = {
   error?: string;
 };
 type JobStatus = 'ready' | 'running' | 'completed' | 'failed';
-type ContextMenu = {x: number; y: number; path: string};
 type AudioPreview = {path: string; trackPath: string; name: string};
 const formats: Exclude<MergeAudioFormat, 'first'>[] = ['mp3', 'm4a', 'm4b', 'aac', 'wav', 'aiff', 'flac', 'ogg', 'opus', 'ac3'];
 const basename = (path: string) => path.split(/[\\/]/).pop() || path;
@@ -48,7 +48,6 @@ export function MergeAudioScreen() {
   const [addChapterMarkers, setAddChapterMarkers] = useState(settings.mergeAudio.addChapterMarkers);
   const [outputName, setOutputName] = useState('');
   const [optionsOpen, setOptionsOpen] = useState(false);
-  const [contextMenu, setContextMenu] = useState<ContextMenu | null>(null);
   const [status, setStatus] = useState<JobStatus>('ready');
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -59,10 +58,13 @@ export function MergeAudioScreen() {
   const [previewLoadingPath, setPreviewLoadingPath] = useState<string | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const optionsButtonRef = useRef<HTMLButtonElement>(null);
   const previewRequest = useRef(0);
   const jobId = useRef<string | null>(null);
   const pending = useRef<Record<string, JobUpdate>>({});
-  const draggedIndex = useRef<number | null>(null);
+  const [draggedPath, setDraggedPath] = useState<string | null>(null);
+  const [dropTarget, setDropTarget] = useState<{path: string; position: 'before' | 'after'} | null>(null);
+  const dragSession = useRef<{path: string; pointerId: number} | null>(null);
   const selectedRef = useRef(selectedPaths);
   selectedRef.current = selectedPaths;
   const running = status === 'running';
@@ -207,7 +209,6 @@ export function MergeAudioScreen() {
       || (previewLoadingPath && paths.includes(previewLoadingPath))) stopPreview();
     setTracks((current) => current.filter((track) => !paths.includes(track.path)));
     setSelectedPaths((current) => current.filter((path) => !paths.includes(path)));
-    setContextMenu(null);
     changed();
   };
 
@@ -227,29 +228,54 @@ export function MergeAudioScreen() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [running]);
 
-  useEffect(() => {
-    if (!contextMenu) return;
-    const close = () => setContextMenu(null);
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') close();
-    };
-    window.addEventListener('click', close);
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('click', close);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [contextMenu]);
-
-  const moveTrack = (from: number, to: number) => {
-    if (from === to || to < 0 || to >= tracks.length) return;
-    setTracks((current) => {
-      const next = [...current];
-      const [moved] = next.splice(from, 1);
-      next.splice(to, 0, moved);
-      return next;
-    });
+  const moveTrack = (sourcePath: string, targetPath: string, position: 'before' | 'after') => {
+    if (sourcePath === targetPath) return;
+    const from = tracks.findIndex(({path}) => path === sourcePath);
+    const to = tracks.findIndex(({path}) => path === targetPath);
+    if (from < 0 || to < 0) return;
+    const next = [...tracks];
+    const [moved] = next.splice(from, 1);
+    const targetIndex = next.findIndex(({path}) => path === targetPath);
+    next.splice(targetIndex + (position === 'after' ? 1 : 0), 0, moved);
+    if (next.every((track, index) => track.path === tracks[index]?.path)) return;
+    setTracks(next);
     changed();
+  };
+
+  const getDropTarget = (x: number, y: number) => {
+    const row = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-audio-track-path]');
+    const path = row?.dataset.audioTrackPath;
+    if (!row || !path) return null;
+    const bounds = row.getBoundingClientRect();
+    return {path, position: y < bounds.top + bounds.height / 2 ? 'before' : 'after'} as const;
+  };
+
+  const startTrackDrag = (event: ReactPointerEvent<HTMLButtonElement>, path: string) => {
+    if (running || event.button !== 0) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragSession.current = {path, pointerId: event.pointerId};
+    setDraggedPath(path);
+    setDropTarget(null);
+  };
+
+  const updateTrackDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (dragSession.current?.pointerId !== event.pointerId) return;
+    const target = getDropTarget(event.clientX, event.clientY);
+    const nextTarget = target && target.path !== dragSession.current.path ? target : null;
+    setDropTarget((current) => current?.path === nextTarget?.path && current?.position === nextTarget?.position
+      ? current
+      : nextTarget);
+  };
+
+  const finishTrackDrag = (event: ReactPointerEvent<HTMLButtonElement>, cancelled = false) => {
+    const session = dragSession.current;
+    if (!session || session.pointerId !== event.pointerId) return;
+    const target = cancelled ? null : getDropTarget(event.clientX, event.clientY);
+    if (target) moveTrack(session.path, target.path, target.position);
+    dragSession.current = null;
+    setDraggedPath(null);
+    setDropTarget(null);
   };
 
   const merge = async () => {
@@ -280,17 +306,6 @@ export function MergeAudioScreen() {
     }
   };
 
-  const openMenu = (event: MouseEvent, path: string) => {
-    event.preventDefault();
-    event.stopPropagation();
-    if (!selectedPaths.includes(path)) setSelectedPaths([path]);
-    setContextMenu({
-      x: Math.min(event.clientX, window.innerWidth - 190),
-      y: Math.min(event.clientY, window.innerHeight - 100),
-      path,
-    });
-  };
-
   return <>
     <header className="mb-8">
       <h1 className="text-xl font-bold tracking-tight">{t('mergeAudioTitle')}</h1>
@@ -298,44 +313,6 @@ export function MergeAudioScreen() {
     </header>
     <DropZone onFiles={addAudio} audioOnly multiple title={t('audioDropTitle')} description={t('audioDropDescription')}/>
     <p className="mt-3 text-sm text-zinc-400">{t('mergeAudioLosslessNote')}</p>
-
-    <section className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4 sm:p-5">
-      <div>
-        <h2 className="font-semibold">{t('mergeAudioOptions')}</h2>
-        <p className="text-sm text-zinc-400">{t('mergeAudioOutputFormat')}: {outputFormat.toUpperCase()}</p>
-      </div>
-      <button type="button" aria-expanded={optionsOpen} onClick={() => setOptionsOpen((open) => !open)}
-              className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-200 transition hover:bg-zinc-800">
-        {t('mergeAudioOptions')}
-      </button>
-      {optionsOpen && <div className="grid w-full gap-4 border-t border-zinc-800 pt-4 sm:grid-cols-2">
-        <label className="flex flex-col gap-2 text-sm font-medium">
-          <span>{t('mergeAudioOutputFormat')}</span>
-          <select value={format} disabled={running} onChange={(event) => setMergeFormat(event.target.value as MergeAudioFormat)}
-                  className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-zinc-100 disabled:opacity-50">
-            <option value="first">{t('mergeAudioSameAsFirst', {format: outputFormat.toUpperCase()})}</option>
-            {formats.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}
-          </select>
-        </label>
-        <label className="flex flex-col gap-2 text-sm font-medium">
-          <span>{t('mergeAudioOutputName')}</span>
-          <span className="flex">
-            <input type="text" value={outputName} maxLength={240} disabled={running} placeholder={defaultName}
-                   onChange={(event) => {
-                     setOutputName(event.target.value.replace(new RegExp(`\\.${outputFormat}$`, 'i'), ''));
-                     changed();
-                   }}
-                   className="min-w-0 flex-1 rounded-l-lg border border-r-0 border-zinc-700 bg-zinc-800 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 disabled:opacity-50"/>
-            <span className="inline-flex items-center rounded-r-lg border border-zinc-700 bg-zinc-700/70 px-3 text-sm text-zinc-300">.{outputFormat}</span>
-          </span>
-        </label>
-        {outputFormat === 'm4b' && <label className="flex items-center gap-2 text-sm text-zinc-300 sm:col-span-2">
-          <input type="checkbox" checked={addChapterMarkers} disabled={running}
-                 onChange={(event) => setChapterMarkers(event.target.checked)} className="accent-violet-500"/>
-          {t('mergeAudioChapterMarkers')}
-        </label>}
-      </div>}
-    </section>
 
     {(running || status === 'completed') && <section className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4" aria-live="polite">
       <div className="flex justify-between text-sm">
@@ -359,47 +336,47 @@ export function MergeAudioScreen() {
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
 
     <section className="mt-6">
-      <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="text-sm text-zinc-400">{t('mergeAudioCount', {count: tracks.length})}</p>
-          <p className="text-xs text-zinc-500">{t('mergeAudioListHint')}</p>
-        </div>
-        <div className="flex gap-2">
-          <button type="button" disabled={!tracks.length || running} onClick={() => {
-            stopPreview();
-            setTracks([]);
-            setSelectedPaths([]);
-            setOutputName('');
-            changed();
-          }} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 disabled:opacity-40">{t('clear')}</button>
-          <button type="button" disabled={!canMerge} onClick={() => void merge()}
-                  className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
-            {running ? t('mergeAudioRunning') : t('mergeAudioAction')}
-          </button>
-        </div>
-      </ActionBar>
       {invalidTracks.length > 0 && <p role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-orange-700/50 bg-orange-950/30 px-4 py-3 text-sm text-orange-300">
         <FontAwesomeIcon icon={faTriangleExclamation} className="mt-0.5 shrink-0"/>
         {t('mergeAudioInvalidFiles', {count: invalidTracks.length})}
       </p>}
       {tracks.length === 0 ? <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('mergeAudioEmpty')}</div> :
-        <div className="space-y-2" onContextMenu={(event) => event.preventDefault()}>
-          {tracks.map((track, index) => <article key={track.path} draggable={!running}
-            onDragStart={() => { draggedIndex.current = index; }}
-            onDragOver={(event) => event.preventDefault()}
-            onDrop={(event) => {
-              event.preventDefault();
-              if (draggedIndex.current !== null) moveTrack(draggedIndex.current, index);
-              draggedIndex.current = null;
-            }}
-            onDragEnd={() => { draggedIndex.current = null; }}
-            onContextMenu={(event) => openMenu(event, track.path)}
-            className={`flex items-center gap-3 rounded-xl border px-3 py-3 ${selectedPaths.includes(track.path) ? 'border-violet-600/70 bg-violet-950/20' : 'border-zinc-800 bg-zinc-900/60'}`}>
+        <div className="space-y-2">
+          {tracks.map((track, index) => <article key={track.path} data-audio-track-path={track.path}
+            className={`flex items-center gap-3 rounded-xl border px-3 py-3 transition ${
+              draggedPath === track.path
+                ? 'scale-[0.99] border-violet-400 opacity-40'
+                : dropTarget?.path === track.path
+                  ? dropTarget.position === 'before'
+                    ? 'border-t-2 border-t-violet-400 bg-violet-950/30'
+                    : 'border-b-2 border-b-violet-400 bg-violet-950/30'
+                  : selectedPaths.includes(track.path)
+                    ? 'border-violet-600/70 bg-violet-950/20'
+                    : 'border-zinc-800 bg-zinc-900/60'
+            }`}>
             <input type="checkbox" aria-label={t('mergeAudioSelect', {name: track.name})} checked={selectedPaths.includes(track.path)}
                    disabled={running} onChange={() => setSelectedPaths((current) => current.includes(track.path)
                      ? current.filter((path) => path !== track.path)
                      : [...current, track.path])} className="accent-violet-500"/>
-            <FontAwesomeIcon icon={faGripVertical} className="cursor-grab text-zinc-600"/>
+            <button type="button" draggable={false} disabled={running}
+                    aria-label={t('mergeAudioReorder', {name: track.name})}
+                    title={t('mergeAudioReorder', {name: track.name})}
+                    onPointerDown={(event) => startTrackDrag(event, track.path)}
+                    onPointerMove={updateTrackDrag}
+                    onPointerUp={(event) => finishTrackDrag(event)}
+                    onPointerCancel={(event) => finishTrackDrag(event, true)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'ArrowUp' && index > 0) {
+                        event.preventDefault();
+                        moveTrack(track.path, tracks[index - 1].path, 'before');
+                      } else if (event.key === 'ArrowDown' && index < tracks.length - 1) {
+                        event.preventDefault();
+                        moveTrack(track.path, tracks[index + 1].path, 'after');
+                      }
+                    }}
+                    className="grid h-8 w-8 shrink-0 touch-none place-items-center rounded-md text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200 active:cursor-grabbing disabled:cursor-not-allowed">
+              <FontAwesomeIcon icon={faGripVertical} aria-hidden="true" className="cursor-grab"/>
+            </button>
             <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-zinc-800 text-zinc-400"><FontAwesomeIcon icon={faMusic}/></div>
             <div className="min-w-0 flex-1">
               <TooltipText as="p" className="truncate text-sm font-medium">{track.name}</TooltipText>
@@ -415,6 +392,11 @@ export function MergeAudioScreen() {
                     onClick={() => void togglePreview(track)}
                     className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-violet-300 hover:bg-violet-950/60 hover:text-violet-200 disabled:opacity-30">
               <FontAwesomeIcon icon={playingPath === track.path ? faPause : faPlay} className="text-xs"/>
+            </button>
+            <button type="button" aria-label={t('mergeAudioShowInFinder')} title={t('mergeAudioShowInFinder')}
+                    onClick={() => void showInFinder(track.path).catch((reason) => setOpenError(String(reason)))}
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100">
+              <FontAwesomeIcon icon={faFolderOpen} className="text-xs"/>
             </button>
             <button type="button" aria-label={t('removeFile', {name: track.name})} onClick={() => removePaths([track.path])}
                     disabled={running} className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-red-950/60 hover:text-red-300 disabled:opacity-30">
@@ -434,21 +416,79 @@ export function MergeAudioScreen() {
       </div>}
       {previewError && <p role="alert" className="mt-3 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{previewError}</p>}
       {selectedPaths.length > 0 && <p className="mt-2 text-xs text-zinc-500">{t('mergeAudioSelectedCount', {count: selectedPaths.length})}</p>}
+      <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-sm text-zinc-400">{t('mergeAudioCount', {count: tracks.length})}</p>
+          <p className="text-xs text-zinc-500">{t('mergeAudioListHint')}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            ref={optionsButtonRef}
+            type="button"
+            aria-expanded={optionsOpen}
+            aria-controls="merge-audio-options-popover"
+            aria-label={t('mergeAudioOptions')}
+            title={t('mergeAudioOptions')}
+            disabled={running}
+            onClick={() => setOptionsOpen((open) => !open)}
+            className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-100 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <FontAwesomeIcon icon={faSliders} aria-hidden="true"/>
+            <span>{t('mergeAudioOptions')}</span>
+          </button>
+          <AnchoredPopover
+            open={optionsOpen}
+            onClose={() => setOptionsOpen(false)}
+            triggerRef={optionsButtonRef}
+            id="merge-audio-options-popover"
+            labelledBy="merge-audio-options-title"
+          >
+            <h2 id="merge-audio-options-title" className="mb-4 text-sm font-semibold">{t('mergeAudioOptions')}</h2>
+            <div className="grid gap-4">
+              <label className="flex flex-col gap-2 text-sm font-medium">
+                <span>{t('mergeAudioOutputFormat')}</span>
+                <select value={format} disabled={running} onChange={(event) => setMergeFormat(event.target.value as MergeAudioFormat)}
+                        className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-zinc-100 disabled:opacity-50">
+                  <option value="first">{t('mergeAudioSameAsFirst', {format: outputFormat.toUpperCase()})}</option>
+                  {formats.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}
+                </select>
+              </label>
+              <label className="flex flex-col gap-2 text-sm font-medium">
+                <span>{t('mergeAudioOutputName')}</span>
+                <span className="flex">
+                  <input type="text" value={outputName} maxLength={240} disabled={running} placeholder={defaultName}
+                    onChange={(event) => {
+                      setOutputName(event.target.value.replace(new RegExp(`\\.${outputFormat}$`, 'i'), ''));
+                      changed();
+                    }}
+                    className="min-w-0 flex-1 rounded-l-lg border border-r-0 border-zinc-700 bg-zinc-800 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 disabled:opacity-50"/>
+                  <span className="inline-flex items-center rounded-r-lg border border-zinc-700 bg-zinc-700/70 px-3 text-sm text-zinc-300">.{outputFormat}</span>
+                </span>
+              </label>
+              {outputFormat === 'm4b' && <label className="flex items-center gap-2 text-sm text-zinc-300">
+                <input type="checkbox" checked={addChapterMarkers} disabled={running}
+                       onChange={(event) => setChapterMarkers(event.target.checked)} className="accent-violet-500"/>
+                {t('mergeAudioChapterMarkers')}
+              </label>}
+            </div>
+          </AnchoredPopover>
+          <button type="button" disabled={!tracks.length || running} onClick={() => {
+            stopPreview();
+            setTracks([]);
+            setSelectedPaths([]);
+            setOutputName('');
+            changed();
+          }} className="inline-flex items-center gap-2 rounded-lg border border-red-900/70 px-3 py-2 text-sm text-red-200 disabled:cursor-not-allowed disabled:opacity-40">
+            <FontAwesomeIcon icon={faTrash} aria-hidden="true" className="text-red-600"/>
+            <span>{t('clear')}</span>
+          </button>
+          <button type="button" disabled={!canMerge} onClick={() => void merge()} className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white! transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
+            <FontAwesomeIcon icon={faMusic} aria-hidden="true" className="text-white" />
+            {running ? t('mergeAudioRunning') : t('mergeAudioAction')}
+          </button>
+        </div>
+      </StickyActionBar>
     </section>
 
-    {contextMenu && <div role="menu" style={{left: contextMenu.x, top: contextMenu.y}} onClick={(event) => event.stopPropagation()}
-      className="fixed z-50 min-w-44 rounded-lg border border-zinc-700 bg-zinc-900 p-1 shadow-xl">
-      <button type="button" role="menuitem" disabled={running} onClick={() => removePaths(selectedPaths.includes(contextMenu.path) ? selectedPaths : [contextMenu.path])}
-              className="block w-full rounded px-3 py-2 text-left text-sm text-zinc-200 hover:bg-zinc-800 disabled:opacity-40">
-        {t('mergeAudioRemove')}
-      </button>
-      <button type="button" role="menuitem" onClick={() => {
-        const path = contextMenu.path;
-        setContextMenu(null);
-        void showInFinder(path).catch((reason) => setOpenError(String(reason)));
-      }} className="block w-full rounded px-3 py-2 text-left text-sm text-zinc-200 hover:bg-zinc-800">
-        {t('mergeAudioShowInFinder')}
-      </button>
-    </div>}
   </>;
 }

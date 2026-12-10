@@ -197,7 +197,6 @@ const Sidebar = () => {
           {!iconOnly && <span className="min-w-0 truncate">{t('settings')}</span>}
         </button>
         {showStatus && <div className="flex min-w-0 items-center justify-between gap-2 px-3">
-          <span className="inline-block min-w-0 max-w-[45%] truncate rounded-full border border-zinc-800 px-3 py-1 text-xs text-zinc-400" title={t('offline')}>{t('offline')}</span>
           <button
             type="button"
             onClick={showUpdate}

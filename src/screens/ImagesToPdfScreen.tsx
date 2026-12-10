@@ -1,12 +1,12 @@
-import {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
-import {createPortal} from 'react-dom';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-import {faArrowDown, faArrowUp, faGripVertical, faLock, faTrash} from '@fortawesome/free-solid-svg-icons';
+import {faArrowDown, faArrowUp, faFilePdf, faGripVertical, faLock, faSliders, faTrash} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
-import {useAppSettings} from '../lib/settings';
-import {DropZone} from '../components/DropZone';
-import {ActionBar} from '../components/ActionBar';
-import {TooltipText} from '../components/TooltipText';
+import {useAppSettings} from '@/lib/settings';
+import {DropZone} from '@/components/DropZone';
+import {AnchoredPopover} from '@/components/AnchoredPopover';
+import {StickyActionBar} from '@/components/StickyActionBar';
+import {TooltipText} from '@/components/TooltipText';
 import {
   enqueueImagesToPdf,
   previewImageForPdf,
@@ -14,7 +14,7 @@ import {
   type ImageToPdfPreview,
   type ImagesToPdfPageSize,
   type JobUpdate,
-} from '../lib/media';
+} from '@/lib/media';
 
 type PdfImage = {
   path: string;
@@ -70,11 +70,9 @@ export function ImagesToPdfScreen() {
   const [error, setError] = useState<string | null>(null);
   const [outputPath, setOutputPath] = useState<string | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
-  const [optionsPosition, setOptionsPosition] = useState({left: 0, top: 0});
   const [draggedImagePath, setDraggedImagePath] = useState<string | null>(null);
   const [dropTarget, setDropTarget] = useState<{path: string; after: boolean} | null>(null);
   const optionsButtonRef = useRef<HTMLButtonElement>(null);
-  const optionsPanelRef = useRef<HTMLDivElement>(null);
   const dragSession = useRef<{path: string} | null>(null);
   const jobId = useRef<string | null>(null);
   const pendingUpdates = useRef<Record<string, JobUpdate>>({});
@@ -85,46 +83,6 @@ export function ImagesToPdfScreen() {
   const invalidCustomSize = pageSize === 'custom'
     && (![customWidth, customHeight].every(Number.isFinite)
       || customWidth < 10 || customWidth > 2000 || customHeight < 10 || customHeight > 2000);
-
-  const updateOptionsPosition = useCallback(() => {
-    const button = optionsButtonRef.current;
-    if (!button) return;
-    const rect = button.getBoundingClientRect();
-    const panelWidth = optionsPanelRef.current?.offsetWidth ?? 320;
-    const center = rect.left + rect.width / 2;
-    setOptionsPosition({
-      left: Math.max(16 + panelWidth / 2, Math.min(center, window.innerWidth - 16 - panelWidth / 2)),
-      top: rect.bottom - 18,
-    });
-  }, []);
-
-  useLayoutEffect(() => {
-    if (optionsOpen) updateOptionsPosition();
-  }, [optionsOpen, updateOptionsPosition]);
-
-  useEffect(() => {
-    if (!optionsOpen) return;
-    const closeOnOutsideClick = (event: PointerEvent) => {
-      const target = event.target;
-      if (!(target instanceof Node)
-        || optionsButtonRef.current?.contains(target)
-        || optionsPanelRef.current?.contains(target)) return;
-      setOptionsOpen(false);
-    };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOptionsOpen(false);
-    };
-    document.addEventListener('pointerdown', closeOnOutsideClick);
-    document.addEventListener('keydown', closeOnEscape);
-    window.addEventListener('resize', updateOptionsPosition);
-    window.addEventListener('scroll', updateOptionsPosition, true);
-    return () => {
-      document.removeEventListener('pointerdown', closeOnOutsideClick);
-      document.removeEventListener('keydown', closeOnEscape);
-      window.removeEventListener('resize', updateOptionsPosition);
-      window.removeEventListener('scroll', updateOptionsPosition, true);
-    };
-  }, [optionsOpen, updateOptionsPosition]);
 
   useEffect(() => {
     if (!draggedImagePath) return;
@@ -310,26 +268,34 @@ export function ImagesToPdfScreen() {
     />
 
     <section className="mt-6">
-      <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm text-zinc-400">{t('imagesToPdfCount', {count: images.length})}</p>
           <p className="text-xs text-zinc-500">{t('imagesToPdfListHint')}</p>
         </div>
-        <div className="flex items-center gap-2">
-          <button type="button" onClick={() => { setImages([]); resetResult(); }}
-            disabled={!images.length || running}
-            className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 disabled:cursor-not-allowed disabled:opacity-40">
-            {t('clear')}
-          </button>
-          <button ref={optionsButtonRef} type="button" aria-expanded={optionsOpen} aria-haspopup="dialog"
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            ref={optionsButtonRef}
+            type="button"
+            aria-expanded={optionsOpen}
+            aria-controls="images-to-pdf-options-popover"
+            aria-label={t('imagesToPdfOptions')}
+            title={t('imagesToPdfOptions')}
             onClick={() => setOptionsOpen((open) => !open)}
-            className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800">
-            {t('imagesToPdfOptions')}
+            className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-100 hover:bg-zinc-800"
+          >
+            <FontAwesomeIcon icon={faSliders} aria-hidden="true"/>
+            <span>{t('imagesToPdfOptions')}</span>
           </button>
-          {optionsOpen && createPortal(
-            <div ref={optionsPanelRef} role="dialog" aria-label={t('imagesToPdfOptions')}
-              style={{left: optionsPosition.left, top: optionsPosition.top}}
-              className="fixed z-[1000] w-80 max-w-[calc(100vw-2rem)] space-y-4 rounded-xl border border-zinc-700 bg-zinc-900 p-4 shadow-xl">
+          <AnchoredPopover
+            open={optionsOpen}
+            onClose={() => setOptionsOpen(false)}
+            triggerRef={optionsButtonRef}
+            id="images-to-pdf-options-popover"
+            labelledBy="images-to-pdf-options-title"
+          >
+            <div className="space-y-4">
+              <h2 id="images-to-pdf-options-title" className="text-sm font-semibold">{t('imagesToPdfOptions')}</h2>
               <label className="flex flex-col gap-2 text-sm font-medium">
                 <span>{t('imagesToPdfPageSize')}</span>
                 <select value={pageSize} disabled={running}
@@ -377,16 +343,25 @@ export function ImagesToPdfScreen() {
                   className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 disabled:opacity-50"/>
                 <span className="text-xs font-normal text-zinc-500">{t('imagesToPdfPasswordHint')}</span>
               </label>
-            </div>,
-            document.body,
-          )}
+            </div>
+          </AnchoredPopover>
+          <button
+            type="button"
+            onClick={() => { setImages([]); resetResult(); }}
+            disabled={!images.length || running}
+            className="inline-flex items-center gap-2 rounded-lg border border-red-900/70 px-3 py-2 text-sm text-red-200 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <FontAwesomeIcon icon={faTrash} aria-hidden="true" className="text-zinc-100"/>
+            <span>{t('clear')}</span>
+          </button>
           <button type="button" onClick={() => void createPdf()}
             disabled={!canCreate || invalidCustomSize}
-            className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
+            className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
+            <FontAwesomeIcon icon={faFilePdf} aria-hidden="true"/>
             {running ? t('imagesToPdfRunning') : t('imagesToPdfAction')}
           </button>
         </div>
-      </ActionBar>
+      </StickyActionBar>
 
       {images.length === 0 ? <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('imagesToPdfEmpty')}</div>
         : <div className="space-y-2" onContextMenu={(event) => event.preventDefault()}>
