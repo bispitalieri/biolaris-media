@@ -2,6 +2,9 @@
 
 ### 🚀 Features
 
+- *(licenses)* Add dedicated runtime licenses window
+- *(runtime-licenses)* Add expandable dependency tree in licenses screen
+- *(sidebar)* Use the application icon in the sidebar header
 - *(ui)* Add custom title bar with platform-specific window controls
 - *(onboarding)* Add ability to restart welcome guide from settings
 - *(ui)* Add action bar, tooltip text, and multi-file selection
@@ -20,6 +23,7 @@
 
 ### 🚜 Refactor
 
+- *(settings)* Manage settings window from the backend
 - *(titlebar)* Use Tauri's native drag region attribute
 - *(settings)* Restructure onboarding settings card layout
 - *(settings)* Split settings screen into modular components
@@ -33,31 +37,17 @@
 
 ### ⚙️ Miscellaneous Tasks
 
+- *(release)* Read release notes from annotated tags
+- Release v1.0.1
 - *(release)* Extract release notes from CHANGELOG instead of annotated tag
 - Release v1.0.2
 - *(release)* Bump version to 1.1.0
-- Release v1.1.1
+- Release v1.1.2
 
 ### 💼 Other
 
 - *(deps)* Upgrade Tauri ecosystem packages and Rust dependencies
 - Add Makefile for unified development workflows and update docs
-## [1.0.1] - 2026-12-06
-
-### 🚀 Features
-
-- *(licenses)* Add dedicated runtime licenses window
-- *(runtime-licenses)* Add expandable dependency tree in licenses screen
-- *(sidebar)* Use the application icon in the sidebar header
-
-### 🚜 Refactor
-
-- *(settings)* Manage settings window from the backend
-
-### ⚙️ Miscellaneous Tasks
-
-- *(release)* Read release notes from annotated tags
-- Release v1.0.1
 ## [1.0.0] - 2026-12-04
 
 ### 🚀 Features
