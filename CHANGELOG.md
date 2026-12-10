@@ -1,4 +1,4 @@
-## [1.1.0] - 2026-12-08
+## [1.0.2] - 2026-12-10
 
 ### 🚀 Features
 
@@ -9,6 +9,9 @@
 - *(settings)* Add accent color customization
 - *(ui)* Add contrast-safe accent link color and light theme enhancements
 - *(settings)* Add window title and notification permissions; refine settings UI and sidebar styling
+- *(slideshow)* Add video support to slideshow
+- *(ui)* Unify action bars and make audio reordering accessible
+- *(notifications)* Add in-app system notification center with desktop alerts
 
 ### 🐛 Bug Fixes
 
@@ -20,6 +23,13 @@
 - *(titlebar)* Use Tauri's native drag region attribute
 - *(settings)* Restructure onboarding settings card layout
 - *(settings)* Split settings screen into modular components
+- *(ui)* Reorganize screens into feature modules and standardize imports
+- *(ui)* Move images-to-pdf action bar below results
+- *(ui)* Use floating-ui for anchored popover positioning
+
+### 🧪 Testing
+
+- *(convert)* Fix select-all naming and align queue tests
 
 ### ⚙️ Miscellaneous Tasks
 
@@ -28,6 +38,7 @@
 ### 💼 Other
 
 - *(deps)* Upgrade Tauri ecosystem packages and Rust dependencies
+- Add Makefile for unified development workflows and update docs
 ## [1.0.1] - 2026-12-06
 
 ### 🚀 Features
