@@ -1,4 +1,4 @@
-## [1.1.2] - 2026-12-10
+## [1.1.3] - 2026-12-10
 
 ### 🚀 Features
 
@@ -35,6 +35,8 @@
 
 - *(release)* Extract release notes from CHANGELOG instead of annotated tag
 - Release v1.0.2
+- *(release)* Bump version to 1.1.0
+- Release v1.1.1
 
 ### 💼 Other
 
