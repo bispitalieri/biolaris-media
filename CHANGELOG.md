@@ -1,8 +1,18 @@
+## [1.1.5] - 2026-12-10
+
+### 🚜 Refactor
+
+- *(i18n)* Split locales into per-feature namespaces
+- *(i18n)* Drop redundant prefixes from translation keys
 ## [1.1.4] - 2026-12-10
 
 ### 🐛 Bug Fixes
 
 - *(organize-pages)* Use path aliases and fix save button text color
+
+### ⚙️ Miscellaneous Tasks
+
+- Release v1.1.4
 ## [1.1.3] - 2026-12-10
 
 ### 🚀 Features
