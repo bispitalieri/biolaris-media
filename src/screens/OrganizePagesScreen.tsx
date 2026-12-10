@@ -2,9 +2,9 @@ import {useCallback, useEffect, useRef, useState, type MouseEvent, type PointerE
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faGripVertical, faTrash, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
-import {TooltipText} from '../components/TooltipText';
-import {DropZone} from '../components/DropZone';
-import {ActionBar} from '../components/ActionBar';
+import {TooltipText} from '@/components/TooltipText';
+import {DropZone} from '@/components/DropZone';
+import {ActionBar} from '@/components/ActionBar';
 import {
   openOutputDirectory,
   openOutputFile,
@@ -12,7 +12,7 @@ import {
   renderPdfPage,
   renderPdfPages,
   type PdfPagePreview,
-} from '../lib/media';
+} from '@/lib/media';
 
 type Page = PdfPagePreview & {originalPage: number};
 type ContextMenu = {x: number; y: number; page: number};
@@ -273,7 +273,7 @@ export function OrganizePagesScreen() {
             {t('organizePagesRemove')}
           </button>
           <button type="button" disabled={!pages.length || busy} onClick={() => void save()}
-            className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
+            className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40 text-white!">
             {saving ? t('organizePagesSaving') : t('organizePagesSave')}
           </button>
         </div>
