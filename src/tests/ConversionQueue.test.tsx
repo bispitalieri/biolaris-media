@@ -195,7 +195,7 @@ describe('ConversionQueue', () => {
     expect(mockOnClear).toHaveBeenCalledOnce();
   });
 
-  it('should expose selected-file conversion controls in the sticky bottom bar', () => {
+  it('should expose selected-file conversion controls in the sticky bottom bar', async () => {
     const {container} = render(
       <ConversionQueue
         items={sampleItems}
@@ -218,7 +218,7 @@ describe('ConversionQueue', () => {
     const settingsButton = screen.getByRole('button', {name: 'settings'});
     expect(settingsButton).toHaveTextContent('settings');
     fireEvent.click(settingsButton);
-    const options = screen.getByRole('dialog', {name: 'settings'});
+    const options = await screen.findByRole('dialog', {name: 'settings'});
     expect(options).toContainElement(screen.getByLabelText('Output format for selected'));
     expect(options).toContainElement(screen.getByLabelText('Quality for selected'));
 

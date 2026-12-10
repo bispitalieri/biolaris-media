@@ -59,7 +59,7 @@ describe('CompressionQueue', () => {
     vi.clearAllMocks();
   });
 
-  it('places queue actions and selected compression controls in the sticky bottom bar', () => {
+  it('places queue actions and selected compression controls in the sticky bottom bar', async () => {
     const {container} = render(
       <CompressionQueue
         items={items}
@@ -89,7 +89,7 @@ describe('CompressionQueue', () => {
     expect(settingsButton).toHaveTextContent('Settings');
     fireEvent.click(settingsButton);
 
-    const options = screen.getByRole('dialog', {name: 'Settings'});
+    const options = await screen.findByRole('dialog', {name: 'Settings'});
     expect(options).toContainElement(screen.getByLabelText('Quality for selected'));
     fireEvent.change(screen.getByLabelText('Quality for selected'), {target: {value: '70'}});
     expect(onChange).toHaveBeenCalledWith('/one.jpg', {quality: 70});

@@ -289,6 +289,14 @@ body {
   transform: translateX(-50%) rotate(45deg);
 }
 
+.anchored-options-popover[data-side='bottom']::after {
+  top: -7px;
+  bottom: auto;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
 :root[data-theme='light'] .anchored-options-popover {
   border-color: rgba(0, 0, 0, 0.12);
   background: rgba(255, 255, 255, 0.94);

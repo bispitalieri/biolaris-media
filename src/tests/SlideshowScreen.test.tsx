@@ -40,17 +40,18 @@ describe('SlideshowScreen options popover', () => {
     vi.clearAllMocks();
   });
 
-  it('opens and closes the options popover with outside click and Escape', () => {
+  it('opens and closes the options popover with outside click and Escape', async () => {
     render(<SlideshowScreen/>);
 
     const trigger = screen.getByRole('button', {name: 'slideshowOptions'});
     fireEvent.click(trigger);
-    expect(screen.getByRole('dialog', {name: 'slideshowOptions'})).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', {name: 'slideshowOptions'})).toBeInTheDocument();
 
     fireEvent.keyDown(document, {key: 'Escape'});
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
     fireEvent.click(trigger);
+    await screen.findByRole('dialog', {name: 'slideshowOptions'});
     fireEvent.pointerDown(document.body);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
@@ -59,6 +60,7 @@ describe('SlideshowScreen options popover', () => {
     render(<SlideshowScreen/>);
     fireEvent.click(screen.getByRole('button', {name: 'Pick media'}));
     fireEvent.click(screen.getByRole('button', {name: 'slideshowOptions'}));
+    await screen.findByRole('dialog', {name: 'slideshowOptions'});
     fireEvent.change(screen.getByRole('combobox', {name: 'slideshowResolution'}), {target: {value: '4k'}});
     fireEvent.change(screen.getByRole('slider', {name: 'slideshowSecondsPerImage'}), {target: {value: '5'}});
     fireEvent.change(screen.getByRole('textbox', {name: 'slideshowOutputName'}), {target: {value: 'trip'}});

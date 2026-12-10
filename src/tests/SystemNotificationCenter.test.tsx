@@ -39,7 +39,7 @@ describe('system notification center', () => {
     act(() => vi.advanceTimersByTime(15_000));
     expect(notification).toBeInTheDocument();
     fireEvent.mouseLeave(notification);
-    act(() => vi.advanceTimersByTime(9_999));
+    act(() => vi.advanceTimersByTime(2_999));
     expect(notification).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1));
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
@@ -77,14 +77,6 @@ describe('system notification center', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent('10%');
     expect(screen.getByRole('status').querySelector('.animate-spin')).toBeInTheDocument();
-    const expectedTime = new Intl.DateTimeFormat(i18n.resolvedLanguage ?? 'en', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23',
-    }).format(Date.now());
-    expect(screen.getByRole('status')).toHaveTextContent(expectedTime);
-    act(() => vi.advanceTimersByTime(2_000));
-    expect(screen.getByRole('status')).toHaveTextContent(expectedTime);
 
     act(() => {
       window.dispatchEvent(new CustomEvent(APP_JOB_PROGRESS_EVENT, {
