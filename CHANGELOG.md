@@ -1,9 +1,18 @@
+## [1.1.6] - 2026-12-10
+
+### 🚀 Features
+
+- *(i18n)* Add German, Spanish, and French backend locales
 ## [1.1.5] - 2026-12-10
 
 ### 🚜 Refactor
 
 - *(i18n)* Split locales into per-feature namespaces
 - *(i18n)* Drop redundant prefixes from translation keys
+
+### ⚙️ Miscellaneous Tasks
+
+- Release v1.1.5
 ## [1.1.4] - 2026-12-10
 
 ### 🐛 Bug Fixes
