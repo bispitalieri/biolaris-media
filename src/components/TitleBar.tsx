@@ -1,4 +1,5 @@
 import React from "react";
+import type {ReactNode} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faMinus, faWindowMaximize, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {isTauri} from '@tauri-apps/api/core';
@@ -26,7 +27,7 @@ function isMacOS() {
   return /macintosh|mac os x|macintel/i.test(navigator.userAgent);
 }
 
-export default function TitleBar({title, maximizable = true}: Readonly<{title: string; maximizable?: boolean}>) {
+export default function TitleBar({title, maximizable = true, actions}: Readonly<{title: string; maximizable?: boolean; actions?: ReactNode}>) {
   const {t} = useTranslation('common');
   const macOS = isMacOS();
 
@@ -120,7 +121,9 @@ export default function TitleBar({title, maximizable = true}: Readonly<{title: s
           >
             <TooltipText data-tauri-drag-region={true} className="truncate">Biolaris Media — {title}</TooltipText>
           </div>
-          <div aria-hidden="true" className={maximizable ? 'w-[82px] shrink-0' : 'w-[60px] shrink-0'} />
+          <div className={`z-10 flex h-full shrink-0 items-center justify-end ${maximizable ? 'w-[82px]' : 'w-[60px]'}`}>
+            {actions}
+          </div>
         </>
       ) : (
         <>
@@ -132,6 +135,7 @@ export default function TitleBar({title, maximizable = true}: Readonly<{title: s
             <TooltipText data-tauri-drag-region={true} className="truncate">Biolaris Media — {title}</TooltipText>
           </div>
           <div className="z-10 flex h-full shrink-0 items-center">
+            {actions}
             {minimizeButton}
             {maximizeButton}
             {closeButton}

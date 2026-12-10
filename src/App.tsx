@@ -20,7 +20,7 @@ import {RuntimeLicensesScreen} from './screens/RuntimeLicensesScreen';
 import Sidebar from "./components/Sidebar.tsx";
 import {OnboardingScreen, isOnboardingComplete, resetOnboarding} from './screens/OnboardingScreen';
 import TitleBar from './components/TitleBar';
-import {SystemNotificationCenter} from './components/SystemNotificationCenter';
+import {NotificationBell, NotificationCenterProvider} from './components/SystemNotificationCenter';
 import {useTranslation} from 'react-i18next';
 import {APP_NOTIFICATION_NAVIGATE_EVENT, type NotificationTarget} from '@/lib/notifications';
 
@@ -145,53 +145,58 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden">
-      <TitleBar title={title} maximizable={!isRuntimeLicensesWindow} />
-      <SystemNotificationCenter />
-      {showOnboarding ? (
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          <OnboardingScreen onComplete={() => setShowOnboarding(false)} />
-        </div>
-      ) : isSettingsWindow ? (
-        <div className="min-h-0 flex-1 overflow-hidden">
-          <SettingsScreen />
-        </div>
-      ) : isRuntimeLicensesWindow ? (
-        <div className="min-h-0 flex-1 overflow-hidden">
-          <RuntimeLicensesScreen />
-        </div>
-      ) : (
-        <div className="flex min-h-0 flex-1 overflow-hidden">
-          <NavigationListener />
-          <Sidebar />
-          <main className="app-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto">
-            <div className="mx-auto max-w-5xl px-8 py-8">
-              <Routes>
-                <Route path="/" element={<Navigate to="/convert" replace/>}/>
-                <Route path="/licenses" element={<RuntimeLicensesScreen/>}/>
-                <Route path="/convert" element={<ConvertScreen/>}/>
-                <Route path="/compress" element={<CompressScreen/>}/>
-                <Route path="/crop" element={<CropScreen/>}/>
-                <Route path="/remove-background" element={<RemoveBackgroundScreen/>}/>
-                <Route path="/vectorize" element={<VectorizeScreen/>}/>
-                <Route path="/slideshow" element={<SlideshowScreen/>}/>
-                <Route path="/combine-videos" element={<CombineVideosScreen/>}/>
-                <Route path="/combine-pdfs" element={<CombinePdfsScreen/>}/>
-                <Route path="/images-to-pdf" element={<ImagesToPdfScreen/>}/>
-                <Route path="/split-pdfs" element={<SplitPdfsScreen/>}/>
-                <Route path="/organize-pages" element={<OrganizePagesScreen/>}/>
-                <Route path="/merge-audio" element={<MergeAudioScreen/>}/>
-                <Route path="/split-by-chapter" element={<SplitByChapterScreen/>}/>
-                <Route path="/download-video" element={<DownloadVideoScreen/>}/>
-                <Route path="/app-icon" element={<AppIconScreen/>}/>
-              </Routes>
-              <p className="mt-8 text-center text-xs text-zinc-600">
-                {t('privacyNote')}
-              </p>
-            </div>
+    <NotificationCenterProvider route={location.pathname}>
+      <div className="flex h-screen flex-col overflow-hidden">
+        <TitleBar
+          title={title}
+          maximizable={!isRuntimeLicensesWindow}
+          actions={!isSettingsWindow && !isRuntimeLicensesWindow && !showOnboarding ? <NotificationBell key={location.pathname} /> : undefined}
+        />
+        {showOnboarding ? (
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <OnboardingScreen onComplete={() => setShowOnboarding(false)} />
+          </div>
+        ) : isSettingsWindow ? (
+          <div className="min-h-0 flex-1 overflow-hidden">
+            <SettingsScreen />
+          </div>
+        ) : isRuntimeLicensesWindow ? (
+          <div className="min-h-0 flex-1 overflow-hidden">
+            <RuntimeLicensesScreen />
+          </div>
+        ) : (
+          <div className="flex min-h-0 flex-1 overflow-hidden">
+            <NavigationListener />
+            <Sidebar />
+            <main className="app-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto">
+              <div className="mx-auto max-w-5xl px-8 py-8">
+                <Routes>
+                  <Route path="/" element={<Navigate to="/convert" replace/>}/>
+                  <Route path="/licenses" element={<RuntimeLicensesScreen/>}/>
+                  <Route path="/convert" element={<ConvertScreen/>}/>
+                  <Route path="/compress" element={<CompressScreen/>}/>
+                  <Route path="/crop" element={<CropScreen/>}/>
+                  <Route path="/remove-background" element={<RemoveBackgroundScreen/>}/>
+                  <Route path="/vectorize" element={<VectorizeScreen/>}/>
+                  <Route path="/slideshow" element={<SlideshowScreen/>}/>
+                  <Route path="/combine-videos" element={<CombineVideosScreen/>}/>
+                  <Route path="/combine-pdfs" element={<CombinePdfsScreen/>}/>
+                  <Route path="/images-to-pdf" element={<ImagesToPdfScreen/>}/>
+                  <Route path="/split-pdfs" element={<SplitPdfsScreen/>}/>
+                  <Route path="/organize-pages" element={<OrganizePagesScreen/>}/>
+                  <Route path="/merge-audio" element={<MergeAudioScreen/>}/>
+                  <Route path="/split-by-chapter" element={<SplitByChapterScreen/>}/>
+                  <Route path="/download-video" element={<DownloadVideoScreen/>}/>
+                  <Route path="/app-icon" element={<AppIconScreen/>}/>
+                </Routes>
+                <p className="mt-8 text-center text-xs text-zinc-600">
+                  {t('privacyNote')}
+                </p>
+              </div>
           </main>
-        </div>
-      )}
-    </div>
+          </div>
+        )}
+      </div>
+    </NotificationCenterProvider>
   );
 }

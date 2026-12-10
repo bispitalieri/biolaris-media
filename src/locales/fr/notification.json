@@ -1,0 +1,21 @@
+{
+  "notificationSuccessTitle": "Opération terminée",
+  "notificationSuccessBody": "L'opération s'est terminée correctement.",
+  "notificationJobTitle": "{{operation}} : {{fileName}}",
+  "notificationJobSuccessBody": "{{operation}} s'est terminé correctement : {{fileName}}",
+  "notificationJobErrorBody": "Échec de {{operation}} : {{fileName}}",
+  "notificationErrorTitle": "Échec de l'opération",
+  "notificationErrorBody": "L'opération n'a pas pu être terminée.",
+  "notificationWarningTitle": "Avertissement",
+  "notificationWarningBody": "Veuillez vérifier le résultat de l'opération.",
+  "notificationInfoTitle": "Information",
+  "notificationInfoBody": "Biolaris Media dispose d'une nouvelle mise à jour.",
+  "notificationPendingTitle": "Opération en cours",
+  "notificationPendingBody": "Une opération multimédia est en cours.",
+  "notificationBell": "Notifications",
+  "notificationInboxTitle": "Notifications",
+  "notificationEmpty": "Aucune notification",
+  "notificationClearAll": "Tout effacer",
+  "notificationDismiss": "Fermer la notification",
+  "notificationGoToError": "Accéder à l'emplacement de l'erreur"
+}

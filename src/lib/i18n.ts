@@ -46,6 +46,7 @@ declare module 'i18next' {
       'download-video': typeof import('../locales/en/download-video.json');
       'images-to-pdf': typeof import('../locales/en/images-to-pdf.json');
       'merge-audio': typeof import('../locales/en/merge-audio.json');
+      notification: typeof import('../locales/en/notification.json');
       onboarding: typeof import('../locales/en/onboarding.json');
       'organize-pages': typeof import('../locales/en/organize-pages.json');
       'remove-background': typeof import('../locales/en/remove-background.json');

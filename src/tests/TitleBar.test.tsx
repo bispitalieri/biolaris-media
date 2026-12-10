@@ -52,6 +52,12 @@ describe('TitleBar', () => {
     expect(windowApi.setTitle).toHaveBeenLastCalledWith('Compress');
   });
 
+  it('renders notification actions in the title bar', () => {
+    render(<TitleBar title="Convert" actions={<button type="button">Notifications</button>} />);
+
+    expect(screen.getByRole('button', {name: 'Notifications'})).toBeInTheDocument();
+  });
+
   it('places macOS traffic-light controls on the left', () => {
     vi.mocked(platform).mockReturnValue('macos');
 

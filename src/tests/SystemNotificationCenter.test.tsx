@@ -1,7 +1,7 @@
 import {act, fireEvent, render, screen} from '@testing-library/react';
 import {afterEach, describe, expect, it, vi} from 'vitest';
-import {SystemNotificationCenter} from '../components/SystemNotificationCenter';
-import {APP_JOB_PROGRESS_EVENT, APP_NOTIFICATION_EVENT, type AppNotification} from '../lib/notifications';
+import {NotificationBell, NotificationCenterProvider} from '../components/SystemNotificationCenter';
+import {APP_JOB_PROGRESS_EVENT, APP_NOTIFICATION_EVENT, notifySystem, registerJobNotificationTarget, type AppNotification} from '../lib/notifications';
 import i18n from '../lib/i18n';
 
 function emitNotification(kind: AppNotification['kind'], id: number, body = `${kind} message`) {
@@ -10,54 +10,72 @@ function emitNotification(kind: AppNotification['kind'], id: number, body = `${k
   }));
 }
 
+function renderNotificationCenter(route = '/convert') {
+  return render(
+    <NotificationCenterProvider route={route}><NotificationBell key={route} /></NotificationCenterProvider>,
+  );
+}
+
 describe('system notification center', () => {
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  it('keeps error notifications until dismissed', () => {
+  it('automatically dismisses error toasts after 1.5 seconds', () => {
     vi.useFakeTimers();
-    render(<SystemNotificationCenter />);
+    renderNotificationCenter();
     act(() => emitNotification('error', 1));
 
     expect(screen.getByRole('alert')).toHaveTextContent('error message');
-    act(() => vi.advanceTimersByTime(60_000));
+    act(() => vi.advanceTimersByTime(1_499));
     expect(screen.getByRole('alert')).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', {name: i18n.t('notificationDismiss')}));
+    act(() => vi.advanceTimersByTime(1));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', {name: i18n.t('notification:notificationBell')}));
+    expect(screen.getByText('error title')).toBeInTheDocument();
   });
 
-  it('pauses the ten-second success timer while hovered', () => {
+  it('renders a single-line toast and dismisses it after 1.5 seconds', () => {
     vi.useFakeTimers();
-    render(<SystemNotificationCenter />);
+    renderNotificationCenter();
     act(() => emitNotification('success', 2));
     const notification = screen.getByRole('status');
 
-    expect(notification.querySelector('p.mt-1')).toHaveClass('line-clamp-2');
-    fireEvent.mouseEnter(notification);
-    act(() => vi.advanceTimersByTime(15_000));
-    expect(notification).toBeInTheDocument();
-    fireEvent.mouseLeave(notification);
-    act(() => vi.advanceTimersByTime(2_999));
+    expect(notification.querySelector('p')).toHaveClass('truncate');
+    act(() => vi.advanceTimersByTime(1_499));
     expect(notification).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1));
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
-  it('shows the full error in the native title and emits a navigation request when clicked', () => {
+  it('includes the operation and source file name in job notifications', async () => {
+    renderNotificationCenter();
+    registerJobNotificationTarget('job-specific', {
+      route: '/convert',
+      sourcePath: '/queue/photos/photo.jpg',
+    });
+
+    await act(async () => {
+      await notifySystem('success', undefined, 'job-specific');
+    });
+
+    const notification = screen.getByRole('status');
+    expect(notification).toHaveTextContent('photo.jpg');
+    expect(notification).toHaveTextContent(i18n.t('convert'));
+  });
+
+  it('navigates to the source item from the notification inbox', () => {
     const fullError = 'First line\nSecond line\nThird line\nFourth line with the full details';
-    render(<SystemNotificationCenter />);
+    renderNotificationCenter();
     act(() => window.dispatchEvent(new CustomEvent<AppNotification>(APP_NOTIFICATION_EVENT, {
       detail: {id: 3, kind: 'error', title: 'Error', body: fullError, route: '/convert', sourcePath: '/long/queue/file.mp4'},
     })));
-    const errorButton = screen.getByRole('button', {name: i18n.t('notificationGoToError')});
-    expect(errorButton).toHaveAttribute('title', fullError);
-    expect(errorButton).toHaveClass('line-clamp-2');
+    fireEvent.click(screen.getByRole('button', {name: i18n.t('notification:notificationBell')}));
 
     const navigateListener = vi.fn();
     window.addEventListener('biolaris:notification-navigate', navigateListener);
-    fireEvent.click(errorButton);
+    fireEvent.click(screen.getByRole('button', {name: /Error[\s\S]*Fourth line with the full details/}));
     expect(navigateListener).toHaveBeenCalledOnce();
     expect(navigateListener.mock.calls[0]?.[0]).toMatchObject({
       detail: {route: '/convert', sourcePath: '/long/queue/file.mp4'},
@@ -68,7 +86,7 @@ describe('system notification center', () => {
   it('shows a spinner and local time for running jobs until they finish', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 11, 10, 11, 47));
-    render(<SystemNotificationCenter />);
+    renderNotificationCenter();
     act(() => {
       window.dispatchEvent(new CustomEvent(APP_JOB_PROGRESS_EVENT, {
         detail: {id: 'job-1', status: 'running', progress: 10, outputPath: null, error: null},
@@ -84,5 +102,20 @@ describe('system notification center', () => {
       }));
     });
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('clears toast and inbox notifications when the route changes', () => {
+    const {rerender} = renderNotificationCenter();
+    act(() => emitNotification('error', 4));
+    fireEvent.click(screen.getByRole('button', {name: i18n.t('notification:notificationBell')}));
+    expect(screen.getAllByText('error title')).toHaveLength(2);
+
+    rerender(
+      <NotificationCenterProvider route="/compress"><NotificationBell /></NotificationCenterProvider>,
+    );
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByText('error title')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', {name: i18n.t('notification:notificationBell')})).toHaveAttribute('aria-expanded', 'false');
   });
 });

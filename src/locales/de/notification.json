@@ -1,0 +1,21 @@
+{
+  "notificationSuccessTitle": "Vorgang abgeschlossen",
+  "notificationSuccessBody": "Der Vorgang wurde erfolgreich abgeschlossen.",
+  "notificationJobTitle": "{{operation}}: {{fileName}}",
+  "notificationJobSuccessBody": "{{operation}} erfolgreich abgeschlossen: {{fileName}}",
+  "notificationJobErrorBody": "{{operation}} fehlgeschlagen: {{fileName}}",
+  "notificationErrorTitle": "Vorgang fehlgeschlagen",
+  "notificationErrorBody": "Der Vorgang konnte nicht abgeschlossen werden.",
+  "notificationWarningTitle": "Warnung",
+  "notificationWarningBody": "Bitte überprüfen Sie das Ergebnis des Vorgangs.",
+  "notificationInfoTitle": "Information",
+  "notificationInfoBody": "Biolaris Media hat ein neues Update.",
+  "notificationPendingTitle": "Vorgang läuft",
+  "notificationPendingBody": "Ein Medienvorgang wird ausgeführt.",
+  "notificationBell": "Benachrichtigungen",
+  "notificationInboxTitle": "Benachrichtigungen",
+  "notificationEmpty": "Keine Benachrichtigungen",
+  "notificationClearAll": "Alle löschen",
+  "notificationDismiss": "Benachrichtigung schließen",
+  "notificationGoToError": "Zur Fehlerstelle wechseln"
+}

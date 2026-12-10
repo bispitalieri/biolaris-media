@@ -48,6 +48,38 @@ const titleKeys = {
   pending: 'notificationPendingTitle',
 } as const satisfies Record<SystemNotificationKind, string>;
 
+const operationKeys: Record<string, string> = {
+  '/convert': 'convert',
+  '/compress': 'compress',
+  '/crop': 'crop',
+  '/combine-videos': 'combineVideos',
+  '/slideshow': 'slideshow',
+  '/app-icon': 'appIcon',
+  '/remove-background': 'removeBackground',
+  '/vectorize': 'vectorize',
+  '/download-video': 'downloadVideo',
+  '/merge-audio': 'mergeAudio',
+  '/split-by-chapter': 'splitByChapter',
+  '/combine-pdfs': 'combinePdfs',
+  '/images-to-pdf': 'imagesToPdf',
+  '/split-pdfs': 'splitPdfs',
+  '/organize-pages': 'organizePages',
+};
+
+function basename(path: string): string {
+  const normalized = path.replace(/\\/g, '/').replace(/\/+$/, '');
+  return normalized.slice(normalized.lastIndexOf('/') + 1);
+}
+
+function getJobDetails(jobId: string | undefined) {
+  if (!jobId) return undefined;
+  const target = getJobNotificationTarget(jobId);
+  if (!target) return undefined;
+  const fileName = target.sourcePath ? basename(target.sourcePath) : undefined;
+  const operationKey = operationKeys[target.route];
+  return {target, fileName, operationKey};
+}
+
 export async function notifySystem(
   kind: SystemNotificationKind,
   body?: string,
@@ -56,17 +88,31 @@ export async function notifySystem(
   if (!loadAppSettings().general.desktopNotifications) return;
 
   const {default: i18n} = await import('./i18n');
-  const title = i18n.t(titleKeys[kind]);
-  const message = body || i18n.t(kind === 'success'
-    ? 'notificationSuccessBody'
-    : kind === 'error'
-      ? 'notificationErrorBody'
-      : kind === 'warning'
-        ? 'notificationWarningBody'
-        : kind === 'info'
-          ? 'notificationInfoBody'
-          : 'notificationPendingBody');
-  const target = jobId ? getJobNotificationTarget(jobId) : undefined;
+  const details = getJobDetails(jobId);
+  const operation = details?.operationKey
+    ? String(i18n.t(details.operationKey as never))
+    : undefined;
+  const fileName = details?.fileName;
+  const hasJobDetails = Boolean(operation || fileName);
+  const title = String(hasJobDetails
+    ? operation && fileName
+      ? i18n.t('notificationJobTitle', {ns: 'notification', operation, fileName})
+      : operation || fileName || i18n.t(titleKeys[kind], {ns: 'notification'})
+    : i18n.t(titleKeys[kind], {ns: 'notification'}));
+  const message = body || String(kind === 'success' && operation && fileName
+    ? i18n.t('notificationJobSuccessBody', {ns: 'notification', operation, fileName})
+    : kind === 'error' && operation && fileName
+      ? i18n.t('notificationJobErrorBody', {ns: 'notification', operation, fileName})
+      : i18n.t(kind === 'success'
+        ? 'notificationSuccessBody'
+        : kind === 'error'
+          ? 'notificationErrorBody'
+          : kind === 'warning'
+            ? 'notificationWarningBody'
+            : kind === 'info'
+              ? 'notificationInfoBody'
+              : 'notificationPendingBody', {ns: 'notification'}));
+  const target = details?.target;
   window.dispatchEvent(new CustomEvent<AppNotification>(APP_NOTIFICATION_EVENT, {
     detail: {
       id: createAppNotificationId(),

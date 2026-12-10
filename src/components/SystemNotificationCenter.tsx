@@ -1,8 +1,8 @@
-import {useEffect, useRef, useState} from 'react';
+import {createContext, useContext, useEffect, useRef, useState, type ReactNode} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-import {faCheck, faCircleExclamation, faInfoCircle, faSpinner, faTriangleExclamation, faXmark} from '@fortawesome/free-solid-svg-icons';
+import {faBell, faCheck, faCircleExclamation, faInfoCircle, faSpinner, faTriangleExclamation, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
-import {APP_JOB_PROGRESS_EVENT, APP_NOTIFICATION_EVENT, APP_NOTIFICATION_NAVIGATE_EVENT, clearJobNotificationTarget, createAppNotificationId, type AppNotification} from '@/lib/notifications';
+import {APP_JOB_PROGRESS_EVENT, APP_NOTIFICATION_EVENT, APP_NOTIFICATION_NAVIGATE_EVENT, clearJobNotificationTarget, createAppNotificationId, type AppNotification, type NotificationTarget} from '@/lib/notifications';
 import type {JobUpdate} from '@/lib/media';
 
 const appearance = {
@@ -11,45 +11,82 @@ const appearance = {
   warning: {icon: faTriangleExclamation, color: 'text-amber-300', border: 'border-amber-700/60'},
   info: {icon: faInfoCircle, color: 'text-blue-300', border: 'border-blue-700/60'},
 } as const;
-const SUCCESS_NOTIFICATION_DURATION = 3_000;
+const TOAST_DURATION = 1_500;
 
-type SuccessTimer = {
-  timeoutId: number | null;
-  startedAt: number;
-  remaining: number;
+type NotificationContextValue = {
+  notifications: AppNotification[];
+  unreadCount: number;
+  markAsRead: () => void;
+  dismissNotification: (id: number) => void;
+  clearNotifications: () => void;
 };
 
-export function SystemNotificationCenter() {
-  const {t, i18n} = useTranslation('common');
+const NotificationContext = createContext<NotificationContextValue | null>(null);
+
+function useNotifications() {
+  const context = useContext(NotificationContext);
+  if (!context) throw new Error('Notification components must be rendered inside NotificationCenterProvider');
+  return context;
+}
+
+export function NotificationCenterProvider({children, route}: Readonly<{children: ReactNode; route: string}>) {
+  const {t} = useTranslation('notification');
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
-  const [now, setNow] = useState(Date.now());
-  const successTimers = useRef(new Map<number, SuccessTimer>());
+  const [toasts, setToasts] = useState<AppNotification[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const timers = useRef(new Map<number, number>());
+  const notificationsRef = useRef(notifications);
+  const translate = useRef(t);
+  notificationsRef.current = notifications;
+  translate.current = t;
 
   useEffect(() => {
+    notificationsRef.current.forEach(({jobId}) => {
+      if (jobId) clearJobNotificationTarget(jobId);
+    });
+    setNotifications([]);
+    setToasts([]);
+    setUnreadCount(0);
+    timers.current.forEach((timeoutId) => window.clearTimeout(timeoutId));
+    timers.current.clear();
+  }, [route]);
+
+  useEffect(() => {
+    const dismissToast = (id: number) => {
+      const timeoutId = timers.current.get(id);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      timers.current.delete(id);
+      setToasts((current) => current.filter((notification) => notification.id !== id));
+    };
+
     const handleNotification = (event: Event) => {
       const {detail} = event as CustomEvent<AppNotification>;
-      setNotifications((current) => [
-        ...current.filter((notification) => notification.jobId !== detail.jobId || !detail.jobId),
-        detail,
-      ]);
-
-      if (detail.kind === 'success') {
-        const timeoutId = window.setTimeout(() => {
-          successTimers.current.delete(detail.id);
-          setNotifications((current) => current.filter((notification) => notification.id !== detail.id));
-        }, SUCCESS_NOTIFICATION_DURATION);
-        successTimers.current.set(detail.id, {
-          timeoutId,
-          startedAt: Date.now(),
-          remaining: SUCCESS_NOTIFICATION_DURATION,
+      setNotifications((current) => [detail, ...current.filter((notification) => notification.id !== detail.id)]);
+      setUnreadCount((current) => current + 1);
+      setToasts((current) => {
+        const replaced = detail.jobId
+          ? current.filter((notification) => notification.jobId === detail.jobId)
+          : [];
+        replaced.forEach(({id}) => {
+          const timeoutId = timers.current.get(id);
+          if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+          timers.current.delete(id);
         });
+        return [
+          ...current.filter((notification) => notification.jobId !== detail.jobId || !detail.jobId),
+          detail,
+        ];
+      });
+
+      if (detail.kind !== 'pending') {
+        timers.current.set(detail.id, window.setTimeout(() => dismissToast(detail.id), TOAST_DURATION));
       }
     };
 
     const handleJobProgress = (event: Event) => {
       const {detail: update} = event as CustomEvent<JobUpdate>;
       if (update.status === 'running') {
-        setNotifications((current) => {
+        setToasts((current) => {
           const existing = current.find((notification) => notification.jobId === update.id);
           if (existing) {
             return current.map((notification) => notification.id === existing.id
@@ -60,13 +97,13 @@ export function SystemNotificationCenter() {
             id: createAppNotificationId(),
             jobId: update.id,
             kind: 'pending',
-            title: t('notificationPendingTitle'),
-            body: t('notificationPendingBody'),
+            title: translate.current('notificationPendingTitle'),
+            body: translate.current('notificationPendingBody'),
             progress: update.progress,
           }];
         });
       } else {
-        setNotifications((current) => current.filter((notification) => notification.jobId !== update.id));
+        setToasts((current) => current.filter((notification) => notification.jobId !== update.id));
       }
     };
 
@@ -75,108 +112,163 @@ export function SystemNotificationCenter() {
     return () => {
       window.removeEventListener(APP_NOTIFICATION_EVENT, handleNotification);
       window.removeEventListener(APP_JOB_PROGRESS_EVENT, handleJobProgress);
-      successTimers.current.forEach(({timeoutId}) => {
-        if (timeoutId !== null) window.clearTimeout(timeoutId);
-      });
-      successTimers.current.clear();
+      timers.current.forEach((timeoutId) => window.clearTimeout(timeoutId));
+      timers.current.clear();
     };
-  }, [t]);
+  }, []);
 
-  const dismiss = (id: number) => {
-    const timer = successTimers.current.get(id);
-    if (timer?.timeoutId !== null && timer?.timeoutId !== undefined) {
-      window.clearTimeout(timer.timeoutId);
-    }
-    successTimers.current.delete(id);
+  const dismissNotification = (id: number) => {
     const notification = notifications.find((item) => item.id === id);
     if (notification?.jobId) clearJobNotificationTarget(notification.jobId);
     setNotifications((current) => current.filter((notification) => notification.id !== id));
   };
 
-  const navigateToError = (notification: AppNotification) => {
-    if (notification.route) {
-      window.dispatchEvent(new CustomEvent(APP_NOTIFICATION_NAVIGATE_EVENT, {
-        detail: {route: notification.route, sourcePath: notification.sourcePath},
-      }));
-    }
-    // dismiss(notification.id);
+  const clearNotifications = () => {
+    notifications.forEach(({jobId}) => {
+      if (jobId) clearJobNotificationTarget(jobId);
+    });
+    setNotifications([]);
   };
-
-  const pauseSuccessTimer = (id: number) => {
-    const timer = successTimers.current.get(id);
-    if (!timer || timer?.timeoutId === null) return;
-    window.clearTimeout(timer.timeoutId);
-    timer.remaining = Math.max(0, timer.remaining - (Date.now() - timer.startedAt));
-    timer.timeoutId = null;
-  };
-
-  const resumeSuccessTimer = (id: number) => {
-    const timer = successTimers.current.get(id);
-    if (!timer || timer?.timeoutId !== null) return;
-    timer.startedAt = Date.now();
-    timer.timeoutId = window.setTimeout(() => {
-      successTimers.current.delete(id);
-      setNotifications((current) => current.filter((notification) => notification.id !== id));
-    }, timer.remaining);
-  };
-
-  useEffect(() => {
-    if (!notifications.some((notification) => notification.kind === 'pending')) return;
-    const intervalId = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(intervalId);
-  }, [notifications]);
+  const markAsRead = () => setUnreadCount(0);
 
   return (
-    <div className="pointer-events-none fixed right-2 bottom-20 z-50 flex w-[min(24rem,calc(100vw-2.5rem))] flex-col gap-3">
-      {notifications.map((notification) => {
-        const isPending = notification.kind === 'pending';
-        const style = notification.kind === 'pending'
-          ? {icon: faSpinner, color: 'text-blue-300', border: 'border-blue-700/60'}
-          : appearance[notification.kind];
-        return (
-          <div
-            key={notification.id}
-            role={notification.kind === 'error' ? 'alert' : 'status'}
-            aria-live={notification.kind === 'error' ? 'assertive' : 'polite'}
-            onMouseEnter={() => notification.kind === 'success' && pauseSuccessTimer(notification.id)}
-            onMouseLeave={() => notification.kind === 'success' && resumeSuccessTimer(notification.id)}
-            className={`pointer-events-auto relative flex items-start gap-3 rounded-xl border ${style.border} bg-zinc-900/95 p-4 text-zinc-100 shadow-xl backdrop-blur`}
-          >
-            <FontAwesomeIcon icon={style.icon} className={`mt-0.5 ${style.color} ${isPending ? 'animate-spin' : ''}`} aria-hidden="true" />
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold">
-                {isPending && (
-                  <span className="mt-1 text-xs tabular-nums text-zinc-400">
-                    {notification.progress !== undefined && `${notification.progress}% · `}
-                  </span>
-                )}
-                {notification.title}
-              </p>
-              {notification.kind === 'error' ? (
-                <button
-                  type="button"
-                  title={notification.body}
-                  aria-label={t('notificationGoToError')}
-                  onClick={() => navigateToError(notification)}
-                  className="mt-1 block w-full line-clamp-2 wrap-break-word text-left text-sm text-zinc-300 hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-                >
-                  <span className="line-clamp-2">{notification.body}</span>
-                </button>
-              ) : (
-                <p className="mt-1 line-clamp-2 wrap-break-word text-sm text-zinc-300">{notification.body}</p>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={() => dismiss(notification.id)}
-              aria-label={t('notificationDismiss')}
-              className="rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+    <NotificationContext.Provider value={{notifications, unreadCount, markAsRead, dismissNotification, clearNotifications}}>
+      {children}
+      <div className="pointer-events-none fixed right-2 bottom-20 z-50 flex w-[min(24rem,calc(100vw-2.5rem))] flex-col gap-3">
+        {toasts.map((notification) => {
+          const isPending = notification.kind === 'pending';
+          const style = notification.kind === 'pending'
+            ? {icon: faSpinner, color: 'text-blue-300', border: 'border-blue-700/60'}
+            : appearance[notification.kind];
+          return (
+            <div
+              key={notification.id}
+              role={notification.kind === 'error' ? 'alert' : 'status'}
+              aria-live={notification.kind === 'error' ? 'assertive' : 'polite'}
+              title={`${notification.title}: ${notification.body}`}
+              className={`pointer-events-auto flex min-w-0 items-center gap-3 rounded-xl border ${style.border} bg-zinc-900/95 px-3 py-2 text-zinc-100 shadow-xl backdrop-blur`}
             >
-              <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
-            </button>
-          </div>
-        );
-      })}
+              <FontAwesomeIcon icon={style.icon} className={`${style.color} ${isPending ? 'animate-spin' : ''}`} aria-hidden="true" />
+              <p className="min-w-0 flex-1 truncate text-sm">
+                {isPending && notification.progress !== undefined && (
+                  <span className="font-semibold tabular-nums">{notification.progress}% · </span>
+                )}
+                <span className="font-semibold">{notification.title}</span>
+                {notification.body && ` · ${notification.body}`}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  const timeoutId = timers.current.get(notification.id);
+                  if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+                  timers.current.delete(notification.id);
+                  setToasts((current) => current.filter((item) => item.id !== notification.id));
+                }}
+                aria-label={t('notificationDismiss')}
+                className="shrink-0 rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+              >
+                <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </NotificationContext.Provider>
+  );
+}
+
+export function NotificationBell() {
+  const {t} = useTranslation('notification');
+  const {notifications, unreadCount, markAsRead, dismissNotification, clearNotifications} = useNotifications();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleOpen = () => {
+    if (!isOpen) markAsRead();
+    setIsOpen((open) => !open);
+  };
+
+  const navigateToNotification = (notification: AppNotification) => {
+    if (!notification.route) return;
+    window.dispatchEvent(new CustomEvent<NotificationTarget>(APP_NOTIFICATION_NAVIGATE_EVENT, {
+      detail: {route: notification.route, sourcePath: notification.sourcePath},
+    }));
+    setIsOpen(false);
+  };
+
+  return (
+    <div className="relative flex h-full items-center">
+      <button
+        type="button"
+        aria-label={t('notificationBell')}
+        aria-expanded={isOpen}
+        aria-controls="notification-inbox"
+        title={t('notificationBell')}
+        onClick={toggleOpen}
+        className="relative grid h-10 w-10 place-items-center text-zinc-300 transition hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+      >
+        <FontAwesomeIcon icon={faBell} aria-hidden="true" className="h-4 w-4" />
+        {unreadCount > 0 && (
+          <span className="absolute top-1 right-1 grid min-h-4 min-w-4 place-items-center rounded-full bg-red-500 px-1 text-[10px] leading-none text-white">
+            {unreadCount > 99 ? '99+' : unreadCount}
+          </span>
+        )}
+      </button>
+      {isOpen && (
+        <section
+          id="notification-inbox"
+          aria-label={t('notificationInboxTitle')}
+          className="absolute top-full right-0 z-50 mt-1 w-[min(22rem,calc(100vw-1rem))] rounded-xl border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 shadow-2xl"
+        >
+          <header className="mb-2 flex items-center justify-between gap-3">
+            <h2 className="text-sm font-semibold">{t('notificationInboxTitle')}</h2>
+            {notifications.length > 0 && (
+              <button
+                type="button"
+                onClick={clearNotifications}
+                className="text-xs text-zinc-400 hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-violet-400"
+              >
+                {t('notificationClearAll')}
+              </button>
+            )}
+          </header>
+          {notifications.length === 0 ? (
+            <p className="py-4 text-center text-sm text-zinc-400">{t('notificationEmpty')}</p>
+          ) : (
+            <ul className="max-h-80 space-y-1 overflow-y-auto">
+              {notifications.map((notification) => {
+                const style = notification.kind === 'pending'
+                  ? {icon: faSpinner, color: 'text-blue-300'}
+                  : appearance[notification.kind];
+                return (
+                  <li key={notification.id} className="flex items-start gap-2 rounded-lg p-2 hover:bg-zinc-800">
+                    <button
+                      type="button"
+                      disabled={!notification.route}
+                      title={`${notification.title}: ${notification.body}`}
+                      onClick={() => navigateToNotification(notification)}
+                      className="flex min-w-0 flex-1 items-start gap-2 text-left disabled:cursor-default"
+                    >
+                      <FontAwesomeIcon icon={style.icon} className={`mt-0.5 shrink-0 ${style.color}`} aria-hidden="true" />
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-medium">{notification.title}</span>
+                        <span className="block line-clamp-2 wrap-break-word text-xs text-zinc-400">{notification.body}</span>
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => dismissNotification(notification.id)}
+                      aria-label={t('notificationDismiss')}
+                      className="shrink-0 rounded p-1 text-zinc-500 hover:bg-zinc-700 hover:text-zinc-100"
+                    >
+                      <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      )}
     </div>
   );
 }
