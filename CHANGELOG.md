@@ -1,4 +1,4 @@
-## [1.0.2] - 2026-12-10
+## [1.1.2] - 2026-12-10
 
 ### 🚀 Features
 
@@ -34,6 +34,7 @@
 ### ⚙️ Miscellaneous Tasks
 
 - *(release)* Extract release notes from CHANGELOG instead of annotated tag
+- Release v1.0.2
 
 ### 💼 Other
 
