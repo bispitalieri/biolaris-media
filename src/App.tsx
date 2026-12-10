@@ -110,10 +110,10 @@ export default function App() {
     : isRuntimeLicensesWindow
       ? 'runtimeLicensesTitle'
       : showOnboarding
-        ? 'onboarding.welcome.title'
+        ? 'welcome.title'
         : pageTitleKeys[location.pathname as keyof typeof pageTitleKeys] ?? 'convertTitle';
-  const title = titleKey === 'onboarding.welcome.title'
-    ? tOnboarding('onboarding.welcome.title')
+  const title = titleKey === 'welcome.title'
+    ? tOnboarding('welcome.title')
     : t(titleKey);
 
   useEffect(() => {

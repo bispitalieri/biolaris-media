@@ -137,7 +137,7 @@ export function CropScreen() {
     if (!path) return;
 
     if (detectFileType(path) !== 'image' || !previewableExtensions.has(extension(path))) {
-      setError(t('cropUnsupportedImage'));
+      setError(t('unsupportedImage'));
       return;
     }
 
@@ -213,7 +213,7 @@ export function CropScreen() {
     <>
       <header className="mb-8">
         <h1 className="text-xl font-bold tracking-tight">{t('cropTitle')}</h1>
-        <p className="text-sm text-zinc-500">{t('cropDescription')}</p>
+        <p className="text-sm text-zinc-500">{t('description')}</p>
       </header>
 
       <DropZone onFiles={addFiles} imageOnly/>
@@ -228,9 +228,9 @@ export function CropScreen() {
             <p className="mt-1 text-xs text-zinc-500">{image.width > 0 ? `${image.width} × ${image.height} px` : image.path}</p>
           </div>
           <label className="flex items-center gap-2 text-xs text-zinc-400">
-            {t('cropRatio')}
+            {t('ratio')}
             <select value={aspectRatio} onChange={(event) => { setAspectRatio(event.target.value as AspectRatio); setSelection(null); }} className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100">
-              <option value="free">{t('cropRatioFree')}</option>
+              <option value="free">{t('ratioFree')}</option>
               <option value="1:1">1:1</option>
               <option value="4:3">4:3</option>
               <option value="16:9">16:9</option>
@@ -278,11 +278,11 @@ export function CropScreen() {
 
         <ActionBar className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="text-sm text-zinc-400">
-            {hasSelection ? <>{t('cropSelection')}: <span className="font-medium text-zinc-200">{selection!.width} × {selection!.height} px</span></> : t('cropDragHint')}
+            {hasSelection ? <>{t('selection')}: <span className="font-medium text-zinc-200">{selection!.width} × {selection!.height} px</span></> : t('dragHint')}
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => setSelection(null)} disabled={!hasSelection || status === 'running'} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">{t('cropReset')}</button>
-            <button type="button" onClick={() => void crop()} disabled={!hasSelection || status === 'running' || image.width === 0} className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">{status === 'running' ? `${t('statusRunning')} · ${progress}%` : t('cropSave')}</button>
+            <button type="button" onClick={() => setSelection(null)} disabled={!hasSelection || status === 'running'} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">{t('reset')}</button>
+            <button type="button" onClick={() => void crop()} disabled={!hasSelection || status === 'running' || image.width === 0} className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">{status === 'running' ? `${t('statusRunning')} · ${progress}%` : t('save')}</button>
           </div>
         </ActionBar>
 
@@ -293,7 +293,7 @@ export function CropScreen() {
           <span className="w-28 text-right text-xs text-zinc-400">{t('statusRunning')} · {progress}%</span>
         </div>}
 
-        {status === 'completed' && outputPath && <p className="mt-3 break-all rounded-lg border border-emerald-900/50 bg-emerald-950/30 px-3 py-2 text-xs text-emerald-300">{t('cropSaved')}: {outputPath}</p>}
+        {status === 'completed' && outputPath && <p className="mt-3 break-all rounded-lg border border-emerald-900/50 bg-emerald-950/30 px-3 py-2 text-xs text-emerald-300">{t('saved')}: {outputPath}</p>}
       </section> : <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-5">
         <div className="flex min-h-56 items-center justify-center rounded-xl border border-dashed border-zinc-800 text-sm text-zinc-500">
           {t('removeBackgroundEmptyPreview')}

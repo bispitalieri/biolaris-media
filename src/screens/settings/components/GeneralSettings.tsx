@@ -36,9 +36,9 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
 
   return (
     <div className="space-y-4">
-      {matchesSearch(searchQuery, t('language'), t('settingsLanguageDescription')) && <section className={settingsCardClass}>
+      {matchesSearch(searchQuery, t('language'), t('languageDescription')) && <section className={settingsCardClass}>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <CardHeading icon={faLanguage} title={t('language')} description={t('settingsLanguageDescription')} color="text-blue-400" compact />
+          <CardHeading icon={faLanguage} title={t('language')} description={t('languageDescription')} color="text-blue-400" compact />
           <div className="w-full sm:w-48">
             <SelectControl value={settings.general.language} onChange={(event) => onLanguageChange(event.target.value)} aria-label={t('language')}>
               {languageOptions.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
@@ -47,10 +47,10 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
         </div>
       </section>}
 
-      {matchesSearch(searchQuery, t('settingsTheme'), t('settingsThemeDescription'), t('themeSystem'), t('themeLight'), t('themeDark')) && <section className={settingsCardClass}>
+      {matchesSearch(searchQuery, t('theme'), t('themeDescription'), t('themeSystem'), t('themeLight'), t('themeDark')) && <section className={settingsCardClass}>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <CardHeading icon={faMoon} title={t('settingsTheme')} description={t('settingsThemeDescription')} color="text-indigo-400" compact />
-          <div role="group" aria-label={t('settingsTheme')} className="flex w-fit rounded-lg bg-zinc-800/80 p-1">
+          <CardHeading icon={faMoon} title={t('theme')} description={t('themeDescription')} color="text-indigo-400" compact />
+          <div role="group" aria-label={t('theme')} className="flex w-fit rounded-lg bg-zinc-800/80 p-1">
             {([
               ['system', t('themeSystem')],
               ['light', t('themeLight')],
@@ -64,16 +64,16 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
         </div>
       </section>}
 
-      {matchesSearch(searchQuery, t('settingsAccentColor'), t('settingsAccentColorDescription'), t('settingsAccentColorReset')) && <section className={settingsCardClass}>
+      {matchesSearch(searchQuery, t('accentColor'), t('accentColorDescription'), t('accentColorReset')) && <section className={settingsCardClass}>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <CardHeading icon={faPalette} title={t('settingsAccentColor')} description={t('settingsAccentColorDescription')} color="text-blue-400" compact />
+          <CardHeading icon={faPalette} title={t('accentColor')} description={t('accentColorDescription')} color="text-blue-400" compact />
           <div className="flex items-center gap-4">
-            <div role="group" aria-label={t('settingsAccentColor')} className="flex items-center gap-3">
+            <div role="group" aria-label={t('accentColor')} className="flex items-center gap-3">
               {accentPresets.map((color) => (
                 <button
                   key={color}
                   type="button"
-                  aria-label={t('settingsAccentColorPreset', {color})}
+                  aria-label={t('accentColorPreset', {color})}
                   aria-pressed={settings.general.accentColor === color}
                   onClick={() => onAccentColorChange(color)}
                   className={`h-6 w-6 rounded-full border border-white/20 transition hover:scale-110 ${settings.general.accentColor === color ? 'accent-color-selected ring-2 ring-white ring-offset-2 ring-offset-zinc-900' : ''}`}
@@ -85,7 +85,7 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
                 <input
                   type="color"
                   value={settings.general.accentColor}
-                  aria-label={t('settingsAccentColorCustom')}
+                  aria-label={t('accentColorCustom')}
                   onChange={(event) => onAccentColorChange(event.target.value)}
                   className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                 />
@@ -97,22 +97,22 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
               disabled={settings.general.accentColor === DEFAULT_ACCENT_COLOR}
               className="text-xs text-zinc-400 underline-offset-2 transition hover:text-zinc-200 hover:underline disabled:cursor-default disabled:no-underline disabled:opacity-40"
             >
-              {t('settingsAccentColorReset')}
+              {t('accentColorReset')}
             </button>
           </div>
         </div>
       </section>}
 
-      {matchesSearch(searchQuery, t('settingsAutoRenameOutputs'), t('settingsAutoRenameOutputsDescription')) && <section className={settingsCardClass}>
+      {matchesSearch(searchQuery, t('autoRenameOutputs'), t('autoRenameOutputsDescription')) && <section className={settingsCardClass}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <CardHeading icon={faGear} title={t('settingsAutoRenameOutputs')} description={t('settingsAutoRenameOutputsDescription')} color="text-blue-400" compact />
+            <CardHeading icon={faGear} title={t('autoRenameOutputs')} description={t('autoRenameOutputsDescription')} color="text-blue-400" compact />
           </div>
           <button
             type="button"
             role="switch"
             aria-checked={settings.general.autoRenameOutputs}
-            aria-label={t('settingsAutoRenameOutputs')}
+            aria-label={t('autoRenameOutputs')}
             onClick={() => onAutoRenameOutputsChange(!settings.general.autoRenameOutputs)}
             className={`relative h-7 w-12 rounded-full transition ${settings.general.autoRenameOutputs ? 'bg-blue-500' : 'bg-zinc-700'}`}
           >
@@ -121,14 +121,14 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
         </div>
       </section>}
 
-      {matchesSearch(searchQuery, t('settingsDesktopNotifications'), t('settingsDesktopNotificationsDescription')) && <section className={settingsCardClass}>
+      {matchesSearch(searchQuery, t('desktopNotifications'), t('desktopNotificationsDescription')) && <section className={settingsCardClass}>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <CardHeading icon={faBell} title={t('settingsDesktopNotifications')} description={t('settingsDesktopNotificationsDescription')} color="text-amber-400" compact />
+          <CardHeading icon={faBell} title={t('desktopNotifications')} description={t('desktopNotificationsDescription')} color="text-amber-400" compact />
           <button
             type="button"
             role="switch"
             aria-checked={settings.general.desktopNotifications}
-            aria-label={t('settingsDesktopNotifications')}
+            aria-label={t('desktopNotifications')}
             disabled={!isTauri()}
             onClick={() => onDesktopNotificationsChange(!settings.general.desktopNotifications)}
             className={`relative h-7 w-12 rounded-full transition ${settings.general.desktopNotifications ? 'bg-blue-500' : 'bg-zinc-700'} disabled:cursor-not-allowed disabled:opacity-50`}
@@ -136,20 +136,20 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
             <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${settings.general.desktopNotifications ? 'left-6' : 'left-1'}`} />
           </button>
         </div>
-        {!isTauri() && <p className="mt-3 text-xs text-amber-300">{t('settingsDesktopOnly')}</p>}
+        {!isTauri() && <p className="mt-3 text-xs text-amber-300">{t('desktopOnly')}</p>}
       </section>}
 
-      {matchesSearch(searchQuery, t('settingsLaunchAtStartup'), t('settingsLaunchAtStartupDescription')) && <section className={settingsCardClass}>
+      {matchesSearch(searchQuery, t('launchAtStartup'), t('launchAtStartupDescription')) && <section className={settingsCardClass}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-zinc-800 text-orange-400"><FontAwesomeIcon icon={faRocket} /></span>
-            <div><h3 className="text-sm font-semibold">{t('settingsLaunchAtStartup')}</h3><p className="mt-1 text-xs text-zinc-500">{t('settingsLaunchAtStartupDescription')}</p></div>
+            <div><h3 className="text-sm font-semibold">{t('launchAtStartup')}</h3><p className="mt-1 text-xs text-zinc-500">{t('launchAtStartupDescription')}</p></div>
           </div>
           <button
             type="button"
             role="switch"
             aria-checked={settings.general.launchAtStartup}
-            aria-label={t('settingsLaunchAtStartup')}
+            aria-label={t('launchAtStartup')}
             disabled={!autostartAvailable || autostartBusy}
             onClick={() => onAutostartChange(!settings.general.launchAtStartup)}
             className={`relative h-7 w-12 rounded-full transition ${settings.general.launchAtStartup ? 'bg-blue-500' : 'bg-zinc-700'} disabled:cursor-not-allowed disabled:opacity-50`}
@@ -157,49 +157,49 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
             <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${settings.general.launchAtStartup ? 'left-6' : 'left-1'}`} />
           </button>
         </div>
-        {!autostartAvailable && <p className="mt-3 text-xs text-amber-300">{t('settingsDesktopOnly')}</p>}
-        {autostartError && <p className="mt-3 text-xs text-red-400">{t('settingsAutostartError', {error: autostartError})}</p>}
+        {!autostartAvailable && <p className="mt-3 text-xs text-amber-300">{t('desktopOnly')}</p>}
+        {autostartError && <p className="mt-3 text-xs text-red-400">{t('autostartError', {error: autostartError})}</p>}
       </section>}
 
-      {matchesSearch(searchQuery, t('settingsOnboarding'), t('settingsOnboardingDescription'), t('settingsRestartOnboarding')) && <section className={settingsCardClass}>
+      {matchesSearch(searchQuery, t('onboarding'), t('onboardingDescription'), t('restartOnboarding')) && <section className={settingsCardClass}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-zinc-800 text-emerald-400"><FontAwesomeIcon icon={faPlayCircle} /></span>
-            <div><h3 className="text-sm font-semibold">{t('settingsOnboarding')}</h3><p className="text-xs text-zinc-500">{t('settingsOnboardingDescription')}</p></div>
+            <div><h3 className="text-sm font-semibold">{t('onboarding')}</h3><p className="text-xs text-zinc-500">{t('onboardingDescription')}</p></div>
           </div>
           <button
             type="button"
             onClick={() => void onRestartOnboarding()}
             className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800"
           >
-            {t('settingsRestartOnboarding')}
+            {t('restartOnboarding')}
           </button>
         </div>
-        {onboardingLaunchError && <p className="mt-3 text-xs text-red-400" role="alert">{t('settingsRestartOnboardingError')}</p>}
+        {onboardingLaunchError && <p className="mt-3 text-xs text-red-400" role="alert">{t('restartOnboardingError')}</p>}
       </section>}
 
-      {(matchesSearch(searchQuery, t('settingsUpdates'), t('settingsUpdatesDescription'), t('settingsCheckUpdates'), t('settingsCheckingUpdates'), t('settingsUpToDate')) || matchesSearch(searchQuery, t('settingsAutomaticUpdates'), t('settingsAutomaticUpdatesDescription'), t('settingsUpdateFrequency'), t('settingsEveryFiveMinutes'), t('settingsEveryDay'), t('settingsEveryWeek'))) && <section className={settingsCardClass}>
+      {(matchesSearch(searchQuery, t('updates'), t('updatesDescription'), t('checkUpdates'), t('checkingUpdates'), t('upToDate')) || matchesSearch(searchQuery, t('automaticUpdates'), t('automaticUpdatesDescription'), t('updateFrequency'), t('everyFiveMinutes'), t('everyDay'), t('everyWeek'))) && <section className={settingsCardClass}>
         <div className="flex flex-wrap items-start justify-between gap-4">
-          {matchesSearch(searchQuery, t('settingsUpdates'), t('settingsUpdatesDescription'), t('settingsCheckUpdates'), t('settingsCheckingUpdates'), t('settingsUpToDate')) && <div className="min-w-0 flex-1">
-            <CardHeading icon={faGear} title={t('settingsUpdates')} description={t('settingsUpdatesDescription')} color="text-blue-400" compact />
+          {matchesSearch(searchQuery, t('updates'), t('updatesDescription'), t('checkUpdates'), t('checkingUpdates'), t('upToDate')) && <div className="min-w-0 flex-1">
+            <CardHeading icon={faGear} title={t('updates')} description={t('updatesDescription')} color="text-blue-400" compact />
           </div>}
-          {matchesSearch(searchQuery, t('settingsUpdates'), t('settingsUpdatesDescription'), t('settingsCheckUpdates'), t('settingsCheckingUpdates'), t('settingsUpToDate')) && <button
+          {matchesSearch(searchQuery, t('updates'), t('updatesDescription'), t('checkUpdates'), t('checkingUpdates'), t('upToDate')) && <button
             type="button"
             onClick={() => void updater.checkForUpdates(true)}
             disabled={!isTauri() || updater.stage === 'checking'}
             className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {updater.stage === 'checking' ? t('settingsCheckingUpdates') : t('settingsCheckUpdates')}
+            {updater.stage === 'checking' ? t('checkingUpdates') : t('checkUpdates')}
           </button>}
         </div>
-        {matchesSearch(searchQuery, t('settingsAutomaticUpdates'), t('settingsAutomaticUpdatesDescription'), t('settingsUpdateFrequency'), t('settingsEveryFiveMinutes'), t('settingsEveryDay'), t('settingsEveryWeek')) && <>
+        {matchesSearch(searchQuery, t('automaticUpdates'), t('automaticUpdatesDescription'), t('updateFrequency'), t('everyFiveMinutes'), t('everyDay'), t('everyWeek')) && <>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-800 pt-4">
-            <CardHeading icon={faGear} title={t('settingsAutomaticUpdates')} description={t('settingsAutomaticUpdatesDescription')} color="text-blue-400" compact />
+            <CardHeading icon={faGear} title={t('automaticUpdates')} description={t('automaticUpdatesDescription')} color="text-blue-400" compact />
             <button
               type="button"
               role="switch"
               aria-checked={settings.general.automaticUpdates}
-              aria-label={t('settingsAutomaticUpdates')}
+              aria-label={t('automaticUpdates')}
               disabled={!isTauri()}
               onClick={() => onUpdateSettings({automaticUpdates: !settings.general.automaticUpdates})}
               className={`relative h-7 w-12 rounded-full transition ${settings.general.automaticUpdates ? 'bg-blue-500' : 'bg-zinc-700'} disabled:cursor-not-allowed disabled:opacity-50`}
@@ -208,20 +208,20 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
             </button>
           </div>
           <label className="mt-4 block max-w-sm text-sm font-medium" htmlFor="update-check-interval">
-            {t('settingsUpdateFrequency')}
+            {t('updateFrequency')}
             <SelectControl
               id="update-check-interval"
               value={settings.general.updateCheckInterval}
               onChange={(event) => onUpdateSettings({updateCheckInterval: event.target.value as AppSettings['general']['updateCheckInterval']})}
               disabled={!isTauri() || !settings.general.automaticUpdates}
             >
-              <option value="5m">{t('settingsEveryFiveMinutes')}</option>
-              <option value="daily">{t('settingsEveryDay')}</option>
-              <option value="weekly">{t('settingsEveryWeek')}</option>
+              <option value="5m">{t('everyFiveMinutes')}</option>
+              <option value="daily">{t('everyDay')}</option>
+              <option value="weekly">{t('everyWeek')}</option>
             </SelectControl>
           </label>
         </>}
-        {!isTauri() && <p className="mt-3 text-xs text-amber-300">{t('settingsDesktopOnly')}</p>}
+        {!isTauri() && <p className="mt-3 text-xs text-amber-300">{t('desktopOnly')}</p>}
         {updater.stage === 'downloading' && (
           <div className="mt-4 rounded-lg bg-zinc-800/70 p-3 text-xs text-zinc-300" role="status" aria-live="polite">
             <p>{t('updateBackgroundProgress', {
@@ -242,8 +242,8 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
             <button type="button" onClick={() => void updater.installUpdate(true)} className="rounded-lg bg-blue-500 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-400">{t('updateRelaunchInstall')}</button>
           </div>
         )}
-        {updater.result === 'up-to-date' && <p className="mt-3 text-xs text-emerald-300" role="status">{t('settingsUpToDate')}</p>}
-        {updater.error && <p className="mt-3 text-xs text-red-400" role="alert">{t('settingsUpdateCheckError', {error: updater.error})}</p>}
+        {updater.result === 'up-to-date' && <p className="mt-3 text-xs text-emerald-300" role="status">{t('upToDate')}</p>}
+        {updater.error && <p className="mt-3 text-xs text-red-400" role="alert">{t('updateCheckError', {error: updater.error})}</p>}
       </section>}
     </div>
   );

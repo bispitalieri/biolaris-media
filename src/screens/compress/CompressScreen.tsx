@@ -139,7 +139,7 @@ export function CompressScreen() {
     <>
       <header className="mb-8">
         <h1 className="text-xl font-bold tracking-tight">{t('compressTitle')}</h1>
-        <p className="text-sm text-zinc-500">{t('compressDescription')} <span aria-hidden="true"> · </span>{t('concurrentProcesses', {count: parallelism})}</p>
+        <p className="text-sm text-zinc-500">{t('description')} <span aria-hidden="true"> · </span>{t('concurrentProcesses', {count: parallelism})}</p>
       </header>
       <DropZone onFiles={addFilesCompress} multiple/>
       {openError && <p role="alert" className="mt-3 text-sm text-red-400">{t('openOutputError', {error: openError})}</p>}

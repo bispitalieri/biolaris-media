@@ -117,7 +117,7 @@ export function CombineVideosScreen() {
 
   return <>
     <header className="mb-8"><h1 className="text-xl font-bold tracking-tight">{t('combineVideosTitle')}</h1><p
-      className="text-sm text-zinc-500">{t('combineVideosDescription')}</p></header>
+      className="text-sm text-zinc-500">{t('description')}</p></header>
     <DropZone onFiles={addVideos} videoOnly multiple/>
     {(running || status === 'completed') &&
       <section className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4" aria-live="polite">
@@ -131,7 +131,7 @@ export function CombineVideosScreen() {
     {openError && <p role="alert" className="mt-3 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{openError}</p>}
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
     <section className="mt-6">
-      {videos.length === 0 ? <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('combineVideosEmpty')}</div> :
+      {videos.length === 0 ? <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('empty')}</div> :
         <div className="space-y-2">{videos.map((video, index) => <article key={video.path} className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-3">
           <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-zinc-800 text-zinc-400">
             <FontAwesomeIcon icon={faFilm}/></div>
@@ -139,11 +139,11 @@ export function CombineVideosScreen() {
             className="truncate text-xs text-zinc-500">{video.path}</TooltipText></div>
           <span className="hidden text-xs text-zinc-500 sm:inline">{index + 1}</span>
           <div className="flex shrink-0 items-center gap-1">
-            <button type="button" aria-label={t('combineVideosMoveUp', {name: video.name})}
+            <button type="button" aria-label={t('moveUp', {name: video.name})}
                     onClick={() => move(index, -1)} disabled={index === 0 || running}
                     className="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white disabled:opacity-30">
               <FontAwesomeIcon icon={faArrowUp} className="text-xs"/></button>
-            <button type="button" aria-label={t('combineVideosMoveDown', {name: video.name})}
+            <button type="button" aria-label={t('moveDown', {name: video.name})}
                     onClick={() => move(index, 1)} disabled={index === videos.length - 1 || running}
                     className="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white disabled:opacity-30">
               <FontAwesomeIcon icon={faArrowDown} className="text-xs"/></button>
@@ -158,7 +158,7 @@ export function CombineVideosScreen() {
     </section>
     <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0">
-        <p className="truncate text-sm text-zinc-400">{t('combineVideosCount', {count: videos.length})} · {outputFormat.toUpperCase()}</p>
+        <p className="truncate text-sm text-zinc-400">{t('count', {count: videos.length})} · {outputFormat.toUpperCase()}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <button ref={optionsTriggerRef} type="button" aria-expanded={optionsOpen} aria-controls="combine-videos-options"
@@ -181,7 +181,7 @@ export function CombineVideosScreen() {
         </button>
         <button type="button" disabled={videos.length < 2 || running} onClick={() => void combine()}
           className="accent-fill rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40">
-          {running ? t('combineVideosRunning') : t('combineVideosAction')}
+          {running ? t('running') : t('action')}
         </button>
       </div>
     </StickyActionBar>
@@ -189,14 +189,14 @@ export function CombineVideosScreen() {
       id="combine-videos-options" labelledBy="combine-videos-options-title">
       <h2 id="combine-videos-options-title" className="mb-4 text-sm font-semibold">{t('settings')}</h2>
       <div className="space-y-4">
-        <label className="flex flex-col gap-2 text-sm font-medium"><span>{t('combineVideosFormat')}</span><select
+        <label className="flex flex-col gap-2 text-sm font-medium"><span>{t('format')}</span><select
           value={format} disabled={running} onChange={(event) => {
           setFormat(event.target.value as Format);
           changed();
         }} className="accent-focus w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-zinc-100 disabled:opacity-50">
-          <option value="first">{t('combineVideosSameAsFirst', {format: outputFormat.toUpperCase()})}</option>
+          <option value="first">{t('sameAsFirst', {format: outputFormat.toUpperCase()})}</option>
           {formats.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}</select></label>
-        <label className="flex flex-col gap-2 text-sm font-medium"><span>{t('combineVideosOutputName')}</span><span
+        <label className="flex flex-col gap-2 text-sm font-medium"><span>{t('outputName')}</span><span
           className="flex"><input type="text" value={outputName} maxLength={240} disabled={running} placeholder={defaultName} onChange={(event) => {
           setOutputName(event.target.value.replace(new RegExp(`\\.${outputFormat}$`, 'i'), ''));
           changed();

@@ -1,11 +1,11 @@
 {
-  "cropDescription": "Selecciona un área de la imagen y guárdala como un nuevo archivo.",
-  "cropUnsupportedImage": "Elige una imagen JPG, PNG, WebP, AVIF, GIF, BMP o SVG.",
-  "cropRatio": "Relación de aspecto",
-  "cropRatioFree": "Libre",
-  "cropSelection": "Selección",
-  "cropDragHint": "Arrastra sobre la imagen para seleccionar el área a recortar.",
-  "cropReset": "Restablecer",
-  "cropSave": "Guardar recorte",
-  "cropSaved": "Imagen guardada"
+  "description": "Selecciona un área de la imagen y guárdala como un nuevo archivo.",
+  "unsupportedImage": "Elige una imagen JPG, PNG, WebP, AVIF, GIF, BMP o SVG.",
+  "ratio": "Relación de aspecto",
+  "ratioFree": "Libre",
+  "selection": "Selección",
+  "dragHint": "Arrastra sobre la imagen para seleccionar el área a recortar.",
+  "reset": "Restablecer",
+  "save": "Guardar recorte",
+  "saved": "Imagen guardada"
 }

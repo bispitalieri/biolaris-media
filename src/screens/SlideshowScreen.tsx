@@ -98,7 +98,7 @@ export function SlideshowScreen() {
   const videoDurationUnavailable = selectedFiles.some((file) => file.kind === 'video' && file.durationUnavailable);
   const videoDurationLoading = selectedFiles.some((file) => file.kind === 'video' && file.durationSeconds === undefined && !file.durationUnavailable);
   const formatNumber = (value: number) => new Intl.NumberFormat(i18n.language, {maximumFractionDigits: 1}).format(value);
-  const formatSeconds = (value: number) => t('slideshowSecondsShort', {value: formatNumber(value)});
+  const formatSeconds = (value: number) => t('secondsShort', {value: formatNumber(value)});
 
   const applyUpdate = useCallback((update: JobUpdate) => {
     setStatus(update.status);
@@ -227,25 +227,25 @@ export function SlideshowScreen() {
     <>
       <header className="mb-8">
         <h1 className="text-xl font-bold tracking-tight">{t('slideshowTitle')}</h1>
-        <p className="text-sm text-zinc-500">{t('slideshowDescription')}</p>
+        <p className="text-sm text-zinc-500">{t('description')}</p>
       </header>
 
       <DropZone
         onFiles={addFiles}
         allowedExtensions={slideshowExtensions}
         multiple
-        title={t('slideshowDropTitle')}
-        description={t('slideshowDropDescription')}
+        title={t('dropTitle')}
+        description={t('dropDescription')}
       />
 
-      <section className="mt-6" aria-label={t('slideshowFiles')}>
+      <section className="mt-6" aria-label={t('files')}>
         {files.length === 0 ? (
-          <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('slideshowEmpty')}</div>
+          <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('empty')}</div>
         ) : (
           <div className="space-y-2">
             {files.map((file, index) => (
               <article key={file.path} className={`flex items-center gap-3 rounded-xl border px-3 py-3 transition ${file.selected ? 'border-violet-700/50 bg-violet-950/20' : 'border-zinc-800 bg-zinc-900/60'}`}>
-                <input type="checkbox" aria-label={t('slideshowSelectFile', {name: file.name})} checked={file.selected} disabled={isRunning} onChange={(event) => updateSelection(file.path, event.target.checked)} className="h-4 w-4 disabled:opacity-50" style={{accentColor: 'var(--accent-color)'}}/>
+                <input type="checkbox" aria-label={t('selectFile', {name: file.name})} checked={file.selected} disabled={isRunning} onChange={(event) => updateSelection(file.path, event.target.checked)} className="h-4 w-4 disabled:opacity-50" style={{accentColor: 'var(--accent-color)'}}/>
                 <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-zinc-800">
                   {file.previewUnavailable ? (
                     <div className="grid h-full w-full place-items-center text-zinc-400" style={{color: file.selected ? 'var(--accent-color)' : undefined}}>
@@ -257,7 +257,7 @@ export function SlideshowScreen() {
                       preload="metadata"
                       muted
                       playsInline
-                      aria-label={t('slideshowPreview', {name: file.name})}
+                      aria-label={t('preview', {name: file.name})}
                       className="h-full w-full object-cover"
                       onLoadedMetadata={(event) => {
                         const video = event.currentTarget;
@@ -294,17 +294,17 @@ export function SlideshowScreen() {
                     <TooltipText as="p" className="truncate text-sm font-medium">{file.name}</TooltipText>
                   </div>
                   <p className="truncate text-xs text-zinc-500">
-                    {file.width && file.height ? `${file.width} × ${file.height}` : file.previewUnavailable ? t('slideshowDimensionsUnavailable') : t('slideshowInfoLoading')}
+                    {file.width && file.height ? `${file.width} × ${file.height}` : file.previewUnavailable ? t('dimensionsUnavailable') : t('infoLoading')}
                     <span aria-hidden="true"> · </span>
-                    {file.sizeBytes !== undefined ? formatSize(file.sizeBytes) : file.sizeUnavailable ? t('slideshowInfoUnavailable') : t('slideshowInfoLoading')}
+                    {file.sizeBytes !== undefined ? formatSize(file.sizeBytes) : file.sizeUnavailable ? t('infoUnavailable') : t('infoLoading')}
                     {file.kind === 'video' && file.durationSeconds !== undefined && ` · ${formatDuration(file.durationSeconds)}`}
                   </p>
                   <TooltipText as="p" className="truncate text-xs text-zinc-500">{file.path}</TooltipText>
                 </div>
                 <span className="hidden text-xs text-zinc-500 sm:inline">{index + 1}</span>
                 <div className="flex shrink-0 items-center gap-1">
-                  <button type="button" aria-label={t('slideshowMoveUp', {name: file.name})} onClick={() => moveFile(file.path, -1)} disabled={index === 0 || isRunning} className="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"><FontAwesomeIcon icon={faArrowUp} className="text-xs"/></button>
-                  <button type="button" aria-label={t('slideshowMoveDown', {name: file.name})} onClick={() => moveFile(file.path, 1)} disabled={index === files.length - 1 || isRunning} className="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"><FontAwesomeIcon icon={faArrowDown} className="text-xs"/></button>
+                  <button type="button" aria-label={t('moveUp', {name: file.name})} onClick={() => moveFile(file.path, -1)} disabled={index === 0 || isRunning} className="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"><FontAwesomeIcon icon={faArrowUp} className="text-xs"/></button>
+                  <button type="button" aria-label={t('moveDown', {name: file.name})} onClick={() => moveFile(file.path, 1)} disabled={index === files.length - 1 || isRunning} className="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"><FontAwesomeIcon icon={faArrowDown} className="text-xs"/></button>
                   <button type="button" aria-label={t('removeFile', {name: file.name})} onClick={() => removeFile(file.path)} disabled={isRunning} className="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-red-950/60 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-30"><FontAwesomeIcon icon={faTrash} className="text-xs"/></button>
                 </div>
               </article>
@@ -328,13 +328,13 @@ export function SlideshowScreen() {
       <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-sm text-zinc-400">
-            {t('slideshowSelectedCount', {selected: selectedFiles.length, total: files.length})}
+            {t('selectedCount', {selected: selectedFiles.length, total: files.length})}
             <span aria-hidden="true"> · </span>
             {videoDurationUnavailable
-              ? t('slideshowInfoUnavailable')
+              ? t('infoUnavailable')
               : videoDurationLoading
-                ? t('slideshowInfoLoading')
-                : t('slideshowDurationSummary', {total: formatNumber(totalSeconds)})}
+                ? t('infoLoading')
+                : t('durationSummary', {total: formatNumber(totalSeconds)})}
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
@@ -348,14 +348,14 @@ export function SlideshowScreen() {
             className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <FontAwesomeIcon icon={faSliders} aria-hidden="true"/>
-            {t('slideshowOptions')}
+            {t('options')}
           </button>
           <button type="button" onClick={clear} disabled={!files.length || isRunning} className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">
             <FontAwesomeIcon icon={faTrash} aria-hidden="true"/>
             {t('clear')}
           </button>
           <button type="button" onClick={() => void createSlideshow()} disabled={!selectedFiles.length || isRunning} className="rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40 accent-fill">
-            {isRunning ? t('slideshowCreating') : t('createSlideshow')}
+            {isRunning ? t('creating') : t('createSlideshow')}
           </button>
         </div>
       </StickyActionBar>
@@ -367,10 +367,10 @@ export function SlideshowScreen() {
         id="slideshow-options-popover"
         labelledBy="slideshow-options-title"
       >
-        <h2 id="slideshow-options-title" className="mb-4 text-sm font-semibold">{t('slideshowOptions')}</h2>
+        <h2 id="slideshow-options-title" className="mb-4 text-sm font-semibold">{t('options')}</h2>
 
             <label className="flex flex-col gap-2 text-sm font-medium">
-              <span>{t('slideshowResolution')}</span>
+              <span>{t('resolution')}</span>
               <span className="relative">
                 <select
                   value={resolution}
@@ -381,7 +381,7 @@ export function SlideshowScreen() {
                   <option value="720p">720p · 1280 × 720</option>
                   <option value="1080p">1080p · 1920 × 1080</option>
                   <option value="4k">4K · 3840 × 2160</option>
-                  <option value="match-image">{t('slideshowMatchImage')}</option>
+                  <option value="match-image">{t('matchImage')}</option>
                 </select>
                 <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[9px] leading-[7px] text-zinc-400">
                   <FontAwesomeIcon icon={faChevronUp} className="block"/>
@@ -392,11 +392,11 @@ export function SlideshowScreen() {
 
             <label className="mt-4 flex flex-col gap-2 text-sm font-medium">
               <span className="flex items-center justify-between gap-3">
-                <span>{t('slideshowSecondsPerImage')}</span>
+                <span>{t('secondsPerImage')}</span>
                 <span className="rounded-md bg-zinc-800 px-2 py-1 text-xs font-normal text-zinc-300">{formatSeconds(secondsPerSlide)}</span>
               </span>
               <input
-                aria-label={t('slideshowSecondsPerImage')}
+                aria-label={t('secondsPerImage')}
                 type="range"
                 min="1"
                 max="30"
@@ -411,7 +411,7 @@ export function SlideshowScreen() {
             </label>
 
             <div className="mt-4 flex flex-col gap-2 text-sm font-medium">
-              <label htmlFor="slideshow-output-name">{t('slideshowOutputName')}</label>
+              <label htmlFor="slideshow-output-name">{t('outputName')}</label>
               <span className="flex">
                 <input
                   id="slideshow-output-name"
@@ -426,7 +426,7 @@ export function SlideshowScreen() {
                 />
                 <span aria-hidden="true" className="inline-flex items-center rounded-r-lg border border-zinc-700 bg-zinc-700/70 px-3 text-sm text-zinc-300">.mp4</span>
               </span>
-              <p id="slideshow-output-name-note" className="text-xs font-normal leading-relaxed text-zinc-500">{t('slideshowOutputNameNote')}</p>
+              <p id="slideshow-output-name-note" className="text-xs font-normal leading-relaxed text-zinc-500">{t('outputNameNote')}</p>
             </div>
       </AnchoredPopover>
     </>

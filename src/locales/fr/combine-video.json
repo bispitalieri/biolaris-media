@@ -1,13 +1,13 @@
 {
-  "combineVideosDescription": "Combinez les vidéos sans perdre la qualité d'image des images ; les taux différents sont conservés comme taux d'images variable.",
-  "combineVideosFormat": "Format de sortie",
-  "combineVideosSameAsFirst": "Identique à la première vidéo ({{format}})",
-  "combineVideosOutputName": "Nom de la vidéo",
-  "combineVideosList": "Vidéos à combiner",
-  "combineVideosCount": "{{count}} vidéos ajoutées",
-  "combineVideosAction": "Combiner les vidéos",
-  "combineVideosRunning": "Combinaison…",
-  "combineVideosEmpty": "Ajoutez au moins deux vidéos pour commencer.",
-  "combineVideosMoveUp": "Déplacer {{name}} vers le haut",
-  "combineVideosMoveDown": "Déplacer {{name}} vers le bas"
+  "description": "Combinez les vidéos sans perdre la qualité d'image des images ; les taux différents sont conservés comme taux d'images variable.",
+  "format": "Format de sortie",
+  "sameAsFirst": "Identique à la première vidéo ({{format}})",
+  "outputName": "Nom de la vidéo",
+  "list": "Vidéos à combiner",
+  "count": "{{count}} vidéos ajoutées",
+  "action": "Combiner les vidéos",
+  "running": "Combinaison…",
+  "empty": "Ajoutez au moins deux vidéos pour commencer.",
+  "moveUp": "Déplacer {{name}} vers le haut",
+  "moveDown": "Déplacer {{name}} vers le bas"
 }

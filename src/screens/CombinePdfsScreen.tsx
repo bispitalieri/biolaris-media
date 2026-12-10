@@ -2,9 +2,9 @@ import {useCallback, useEffect, useRef, useState, type MouseEvent} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faFilePdf, faGripVertical, faLock, faTrash, faTriangleExclamation} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
-import {TooltipText} from '../components/TooltipText';
-import {DropZone} from '../components/DropZone';
-import {StickyActionBar} from '../components/StickyActionBar';
+import {TooltipText} from '@/components/TooltipText';
+import {DropZone} from '@/components/DropZone';
+import {StickyActionBar} from '@/components/StickyActionBar';
 import {
   enqueueCombinePdfs,
   openOutputDirectory,
@@ -14,7 +14,7 @@ import {
   subscribeToProgress,
   type JobUpdate,
   type PdfFileInfo,
-} from '../lib/media';
+} from '@/lib/media';
 
 type PdfStatus = 'checking' | 'ready' | 'locked' | 'invalid';
 type PdfFile = {
@@ -200,19 +200,19 @@ export function CombinePdfsScreen() {
   return <>
     <header className="mb-8">
       <h1 className="text-xl font-bold tracking-tight">{t('combinePdfsTitle')}</h1>
-      <p className="text-sm text-zinc-500">{t('combinePdfsDescription')}</p>
+      <p className="text-sm text-zinc-500">{t('description')}</p>
     </header>
     <DropZone
       onFiles={addPdfs}
       allowedExtensions={pdfExtensions}
       multiple
-      title={t('combinePdfsDropTitle')}
-      description={t('combinePdfsDropDescription')}
+      title={t('dropTitle')}
+      description={t('dropDescription')}
     />
 
     {(running || status === 'completed') && <section className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4" aria-live="polite">
       <div className="flex justify-between text-sm">
-        <span>{running ? t('combinePdfsRunning') : t('statusCompleted')}</span>
+        <span>{running ? t('running') : t('statusCompleted')}</span>
         <span className="text-zinc-400">{progress}%</span>
       </div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-800">
@@ -226,13 +226,13 @@ export function CombinePdfsScreen() {
     <section className="mt-6">
       {lockedFiles.length > 0 && <p role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-orange-700/50 bg-orange-950/30 px-4 py-3 text-sm text-orange-300">
         <FontAwesomeIcon icon={faLock} className="mt-0.5 shrink-0"/>
-        {t('combinePdfsLockedFiles', {count: lockedFiles.length})}
+        {t('lockedFiles', {count: lockedFiles.length})}
       </p>}
       {invalidFiles.length > 0 && <p role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-orange-700/50 bg-orange-950/30 px-4 py-3 text-sm text-orange-300">
         <FontAwesomeIcon icon={faTriangleExclamation} className="mt-0.5 shrink-0"/>
-        {t('combinePdfsInvalidFiles', {count: invalidFiles.length})}
+        {t('invalidFiles', {count: invalidFiles.length})}
       </p>}
-      {files.length === 0 ? <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('combinePdfsEmpty')}</div> :
+      {files.length === 0 ? <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('empty')}</div> :
         <div className="space-y-2" onContextMenu={(event) => event.preventDefault()}>
           {files.map((file, index) => <article key={file.path} draggable={!running}
             onDragStart={() => { draggedIndex.current = index; }}
@@ -245,7 +245,7 @@ export function CombinePdfsScreen() {
             onDragEnd={() => { draggedIndex.current = null; }}
             onContextMenu={(event) => openMenu(event, file.path)}
             className={`flex items-center gap-3 rounded-xl border px-3 py-3 ${selectedPaths.includes(file.path) ? 'border-violet-600/70 bg-violet-950/20' : 'border-zinc-800 bg-zinc-900/60'}`}>
-            <input type="checkbox" aria-label={t('combinePdfsSelect', {name: file.name})} checked={selectedPaths.includes(file.path)}
+            <input type="checkbox" aria-label={t('select', {name: file.name})} checked={selectedPaths.includes(file.path)}
                    disabled={running} onChange={() => setSelectedPaths((current) => current.includes(file.path)
                      ? current.filter((path) => path !== file.path)
                      : [...current, file.path])} className="accent-violet-500"/>
@@ -256,14 +256,14 @@ export function CombinePdfsScreen() {
             <div className="min-w-0 flex-1">
               <TooltipText as="p" className="truncate text-sm font-medium">{file.name}</TooltipText>
               <TooltipText as="p" className="truncate text-xs text-zinc-500">{file.path}</TooltipText>
-              {file.status === 'checking' && <p className="mt-1 text-xs text-zinc-400">{t('combinePdfsChecking')}</p>}
+              {file.status === 'checking' && <p className="mt-1 text-xs text-zinc-400">{t('checking')}</p>}
               {file.info && <p className="mt-1 text-xs text-zinc-400">
                 {file.info.pageCount === null
-                  ? t('combinePdfsFileSizeOnly', {size: formatSize(file.info.sizeBytes)})
-                  : t('combinePdfsFileInfo', {pages: file.info.pageCount, size: formatSize(file.info.sizeBytes)})}
+                  ? t('fileSizeOnly', {size: formatSize(file.info.sizeBytes)})
+                  : t('fileInfo', {pages: file.info.pageCount, size: formatSize(file.info.sizeBytes)})}
               </p>}
-              {file.status === 'locked' && <p className="mt-1 text-xs text-orange-300">{t('combinePdfsUnlock')}</p>}
-              {file.status === 'invalid' && <p className="mt-1 text-xs text-orange-300">{t('combinePdfsUnreadable', {error: file.error})}</p>}
+              {file.status === 'locked' && <p className="mt-1 text-xs text-orange-300">{t('unlock')}</p>}
+              {file.status === 'invalid' && <p className="mt-1 text-xs text-orange-300">{t('unreadable', {error: file.error})}</p>}
             </div>
             {file.status === 'locked' && <span className="shrink-0 rounded-full border border-orange-700/60 px-2 py-1 text-xs text-orange-300">{t('combinePdfsLockedBadge')}</span>}
             <span className="shrink-0 text-xs text-zinc-500">{index + 1}</span>
@@ -276,15 +276,15 @@ export function CombinePdfsScreen() {
     </section>
     <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0">
-        <p className="truncate text-sm text-zinc-400">{t('combinePdfsCount', {count: files.length})}</p>
-        <p className="truncate text-xs text-zinc-500">{t('combinePdfsListHint')}</p>
+        <p className="truncate text-sm text-zinc-400">{t('count', {count: files.length})}</p>
+        <p className="truncate text-xs text-zinc-500">{t('listHint')}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {selectedPaths.length > 0 && <>
-          <span className="text-sm text-zinc-400">{t('combinePdfsSelectedCount', {count: selectedPaths.length})}</span>
+          <span className="text-sm text-zinc-400">{t('selectedCount', {count: selectedPaths.length})}</span>
           <button type="button" disabled={running} onClick={() => removePaths(selectedPaths)}
             className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">
-            {t('combinePdfsRemove')}
+            {t('remove')}
           </button>
         </>}
         {outputPath && <>
@@ -300,7 +300,7 @@ export function CombinePdfsScreen() {
         }} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40">{t('clear')}</button>
         <button type="button" disabled={!canCombine} onClick={() => void combine()}
           className="accent-fill rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40">
-          {running ? t('combinePdfsRunning') : t('combinePdfsAction')}
+          {running ? t('running') : t('action')}
         </button>
       </div>
     </StickyActionBar>
@@ -309,14 +309,14 @@ export function CombinePdfsScreen() {
       className="fixed z-50 min-w-44 rounded-lg border border-zinc-700 bg-zinc-900 p-1 shadow-xl">
       <button type="button" role="menuitem" disabled={running} onClick={() => removePaths(selectedPaths.includes(contextMenu.path) ? selectedPaths : [contextMenu.path])}
               className="block w-full rounded px-3 py-2 text-left text-sm text-zinc-200 hover:bg-zinc-800 disabled:opacity-40">
-        {t('combinePdfsRemove')}
+        {t('remove')}
       </button>
       <button type="button" role="menuitem" onClick={() => {
         const path = contextMenu.path;
         setContextMenu(null);
         void showInFinder(path).catch((reason) => setOpenError(String(reason)));
       }} className="block w-full rounded px-3 py-2 text-left text-sm text-zinc-200 hover:bg-zinc-800">
-        {t('combinePdfsShowInFinder')}
+        {t('showInFinder')}
       </button>
     </div>}
   </>;

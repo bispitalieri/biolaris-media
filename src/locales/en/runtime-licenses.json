@@ -1,11 +1,11 @@
 {
-  "runtimeLicensesName": "Name",
-  "runtimeLicensesAuthor": "Author",
-  "runtimeLicensesLicense": "License",
-  "runtimeLicensesLoading": "Loading license information…",
-  "runtimeLicensesLoadError": "Runtime license information is not available.",
-  "runtimeLicensesEmpty": "No license entries are available for this platform.",
-  "runtimeLicensesClose": "Close license information",
-  "runtimeLicensesShowDependencies": "Show dependencies",
-  "runtimeLicensesHideDependencies": "Hide dependencies"
+  "name": "Name",
+  "author": "Author",
+  "license": "License",
+  "loading": "Loading license information…",
+  "loadError": "Runtime license information is not available.",
+  "empty": "No license entries are available for this platform.",
+  "close": "Close license information",
+  "showDependencies": "Show dependencies",
+  "hideDependencies": "Hide dependencies"
 }

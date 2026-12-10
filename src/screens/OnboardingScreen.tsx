@@ -40,9 +40,9 @@ export function resetOnboarding() {
 
 type Step = {
   icon: typeof faRocket;
-  titleKey: `onboarding.${OnboardingSection}.title`;
-  descriptionKey: `onboarding.${OnboardingSection}.description`;
-  features: `onboarding.${OnboardingSection}.feature${1 | 2 | 3}`[];
+  titleKey: `${OnboardingSection}.title`;
+  descriptionKey: `${OnboardingSection}.description`;
+  features: `${OnboardingSection}.feature${1 | 2 | 3}`[];
 };
 
 type OnboardingSection = 'welcome' | 'convert' | 'audio' | 'video' | 'ready';
@@ -54,52 +54,52 @@ export function OnboardingScreen({onComplete}: {onComplete: () => void}) {
   const steps: Step[] = [
     {
       icon: faRocket,
-      titleKey: 'onboarding.welcome.title',
-      descriptionKey: 'onboarding.welcome.description',
+      titleKey: 'welcome.title',
+      descriptionKey: 'welcome.description',
       features: [
-        'onboarding.welcome.feature1',
-        'onboarding.welcome.feature2',
-        'onboarding.welcome.feature3',
+        'welcome.feature1',
+        'welcome.feature2',
+        'welcome.feature3',
       ],
     },
     {
       icon: faFileImage,
-      titleKey: 'onboarding.convert.title',
-      descriptionKey: 'onboarding.convert.description',
+      titleKey: 'convert.title',
+      descriptionKey: 'convert.description',
       features: [
-        'onboarding.convert.feature1',
-        'onboarding.convert.feature2',
-        'onboarding.convert.feature3',
+        'convert.feature1',
+        'convert.feature2',
+        'convert.feature3',
       ],
     },
     {
       icon: faMusic,
-      titleKey: 'onboarding.audio.title',
-      descriptionKey: 'onboarding.audio.description',
+      titleKey: 'audio.title',
+      descriptionKey: 'audio.description',
       features: [
-        'onboarding.audio.feature1',
-        'onboarding.audio.feature2',
-        'onboarding.audio.feature3',
+        'audio.feature1',
+        'audio.feature2',
+        'audio.feature3',
       ],
     },
     {
       icon: faVideo,
-      titleKey: 'onboarding.video.title',
-      descriptionKey: 'onboarding.video.description',
+      titleKey: 'video.title',
+      descriptionKey: 'video.description',
       features: [
-        'onboarding.video.feature1',
-        'onboarding.video.feature2',
-        'onboarding.video.feature3',
+        'video.feature1',
+        'video.feature2',
+        'video.feature3',
       ],
     },
     {
       icon: faBolt,
-      titleKey: 'onboarding.ready.title',
-      descriptionKey: 'onboarding.ready.description',
+      titleKey: 'ready.title',
+      descriptionKey: 'ready.description',
       features: [
-        'onboarding.ready.feature1',
-        'onboarding.ready.feature2',
-        'onboarding.ready.feature3',
+        'ready.feature1',
+        'ready.feature2',
+        'ready.feature3',
       ],
     },
   ];
@@ -128,16 +128,16 @@ export function OnboardingScreen({onComplete}: {onComplete: () => void}) {
         {/* Progress bar */}
         <div className="mb-8">
           <div className="mb-2 flex items-center justify-between text-xs text-zinc-500">
-            <span>{t('onboarding.step', {current: currentStep + 1, total: steps.length})}</span>
+            <span>{t('step', {current: currentStep + 1, total: steps.length})}</span>
             <button
               onClick={() => {
                 markOnboardingComplete();
                 onComplete();
               }}
               className="text-violet-400 transition hover:text-violet-300"
-              title={t('onboarding.skip')}
+              title={t('skip')}
             >
-              {t('onboarding.skip')}
+              {t('skip')}
             </button>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-zinc-800">
@@ -188,14 +188,14 @@ export function OnboardingScreen({onComplete}: {onComplete: () => void}) {
             className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium text-zinc-400 transition disabled:opacity-30 disabled:hover:text-zinc-400 hover:text-zinc-200"
           >
             <FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />
-            {t('onboarding.back')}
+            {t('back')}
           </button>
 
           <button
             onClick={nextStep}
             className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-violet-500 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-500/20 transition hover:from-violet-500 hover:to-violet-400"
           >
-            {isLastStep ? t('onboarding.getStarted') : t('onboarding.next')}
+            {isLastStep ? t('getStarted') : t('next')}
             <FontAwesomeIcon icon={isLastStep ? faRocket : faArrowRight} className="h-4 w-4" />
           </button>
         </div>

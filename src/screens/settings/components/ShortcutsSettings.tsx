@@ -24,13 +24,13 @@ export function ShortcutsSettings({searchQuery}: Readonly<{ searchQuery: string 
 
   return (
     <div>
-      {matchesSearch(searchQuery, t('settingsShortcutsMedia'), ...SHORTCUT_LIST.slice(0, 9).map((item) => t(item.label))) && <section className={settingsCardClass}>
+      {matchesSearch(searchQuery, t('shortcutsMedia'), ...SHORTCUT_LIST.slice(0, 9).map((item) => t(item.label))) && <section className={settingsCardClass}>
         <div className="mb-4">
-          <CardHeading icon={faKeyboard} title={t('settingsShortcutsMedia')} description={t('settingsShortcutsDescription')} color="text-amber-400" />
+          <CardHeading icon={faKeyboard} title={t('shortcutsMedia')} description={t('shortcutsDescription')} color="text-amber-400" />
         </div>
         <div className="space-y-2">
           {SHORTCUT_LIST.slice(0, 9).map((item) => (
-            !matchesSearch(searchQuery, t('settingsShortcutsMedia'), t(item.label)) ? null :
+            !matchesSearch(searchQuery, t('shortcutsMedia'), t(item.label)) ? null :
             <div key={item.key} className="flex items-center justify-between rounded-lg bg-zinc-800/50 px-4 py-2.5">
               <span className="text-sm text-zinc-200">{t(item.label)}</span>
               <kbd className="rounded-lg border border-zinc-600 bg-zinc-700 px-2.5 py-1 text-xs font-mono text-zinc-200">
@@ -41,13 +41,13 @@ export function ShortcutsSettings({searchQuery}: Readonly<{ searchQuery: string 
         </div>
       </section>}
 
-      {matchesSearch(searchQuery, t('settingsShortcutsAudio'), ...SHORTCUT_LIST.slice(9, 11).map((item) => t(item.label))) && <section className={settingsCardClass}>
+      {matchesSearch(searchQuery, t('shortcutsAudio'), ...SHORTCUT_LIST.slice(9, 11).map((item) => t(item.label))) && <section className={settingsCardClass}>
         <div className="mb-4">
-          <CardHeading icon={faMusic} title={t('settingsShortcutsAudio')} description={t('settingsShortcutsDescription')} color="text-pink-400" />
+          <CardHeading icon={faMusic} title={t('shortcutsAudio')} description={t('shortcutsDescription')} color="text-pink-400" />
         </div>
         <div className="space-y-2">
           {SHORTCUT_LIST.slice(9, 11).map((item) => (
-            !matchesSearch(searchQuery, t('settingsShortcutsAudio'), t(item.label)) ? null :
+            !matchesSearch(searchQuery, t('shortcutsAudio'), t(item.label)) ? null :
             <div key={item.key} className="flex items-center justify-between rounded-lg bg-zinc-800/50 px-4 py-2.5">
               <span className="text-sm text-zinc-200">{t(item.label)}</span>
               <kbd className="rounded-lg border border-zinc-600 bg-zinc-700 px-2.5 py-1 text-xs font-mono text-zinc-200">
@@ -58,9 +58,9 @@ export function ShortcutsSettings({searchQuery}: Readonly<{ searchQuery: string 
         </div>
       </section>}
 
-      {matchesSearch(searchQuery, t('settingsShortcutsSettings'), t('settings')) && <section className={settingsCardClass}>
+      {matchesSearch(searchQuery, t('shortcutsSettings'), t('settings')) && <section className={settingsCardClass}>
         <div className="mb-4">
-          <CardHeading icon={faGear} title={t('settingsShortcutsSettings')} description={t('settingsShortcutsDescription')} color="text-blue-400" />
+          <CardHeading icon={faGear} title={t('shortcutsSettings')} description={t('shortcutsDescription')} color="text-blue-400" />
         </div>
         <div className="space-y-2">
           <div className="flex items-center justify-between rounded-lg bg-zinc-800/50 px-4 py-2.5">
@@ -73,7 +73,7 @@ export function ShortcutsSettings({searchQuery}: Readonly<{ searchQuery: string 
       </section>}
 
       {!isTauri() && (
-        <p className="mt-4 text-xs text-amber-300">{t('settingsShortcutsNote')}</p>
+        <p className="mt-4 text-xs text-amber-300">{t('shortcutsNote')}</p>
       )}
     </div>
   );

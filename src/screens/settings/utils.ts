@@ -15,21 +15,21 @@ export const tabIcons = {
 
 export const mediaCategories: MediaCategory[] = ['images', 'audio', 'videos', 'pdf'];
 
-export const tabTranslationKeys: Record<SettingsTab, 'settingsTabGeneral' | 'settingsTabShortcuts' | 'settingsTabAbout' | 'settingsTabImages' | 'settingsTabAudio' | 'settingsTabVideos' | 'settingsTabPdf'> = {
-  general: 'settingsTabGeneral',
-  shortcuts: 'settingsTabShortcuts',
-  about: 'settingsTabAbout',
-  images: 'settingsTabImages',
-  audio: 'settingsTabAudio',
-  videos: 'settingsTabVideos',
-  pdf: 'settingsTabPdf',
+export const tabTranslationKeys: Record<SettingsTab, 'tabGeneral' | 'tabShortcuts' | 'tabAbout' | 'tabImages' | 'tabAudio' | 'tabVideos' | 'tabPdf'> = {
+  general: 'tabGeneral',
+  shortcuts: 'tabShortcuts',
+  about: 'tabAbout',
+  images: 'tabImages',
+  audio: 'tabAudio',
+  videos: 'tabVideos',
+  pdf: 'tabPdf',
 };
 
-export const mediaDescriptionKeys: Record<MediaCategory, 'settingsImagesDescription' | 'settingsAudioDescription' | 'settingsVideosDescription' | 'settingsPdfDescription'> = {
-  images: 'settingsImagesDescription',
-  audio: 'settingsAudioDescription',
-  videos: 'settingsVideosDescription',
-  pdf: 'settingsPdfDescription',
+export const mediaDescriptionKeys: Record<MediaCategory, 'imagesDescription' | 'audioDescription' | 'videosDescription' | 'pdfDescription'> = {
+  images: 'imagesDescription',
+  audio: 'audioDescription',
+  videos: 'videosDescription',
+  pdf: 'pdfDescription',
 };
 
 export const settingsTabs: SettingsTab[] = ['general', 'shortcuts', ...mediaCategories, 'about'];

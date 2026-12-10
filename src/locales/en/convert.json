@@ -1,5 +1,5 @@
 {
-  "convertDescription": "Convert files to different formats",
-  "convertSelected": "Convert selected ({{count}})",
-  "convertFile": "Convert"
+  "description": "Convert files to different formats",
+  "selected": "Convert selected ({{count}})",
+  "file": "Convert"
 }

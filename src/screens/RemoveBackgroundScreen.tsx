@@ -143,7 +143,7 @@ export function RemoveBackgroundScreen() {
     try {
       const ext = extension(path);
       if (detectFileType(path) !== 'image' || !supported.has(ext)) {
-        setError(t('removeBackgroundUnsupported'));
+        setError(t('unsupported'));
         return;
       }
       const bytes = await readFile(path);
@@ -157,7 +157,7 @@ export function RemoveBackgroundScreen() {
     if (busy || loading) return;
     const path = paths[0];
     if (!path) return;
-    if (detectFileType(path) !== 'image' || !supported.has(extension(path))) { setError(t('removeBackgroundUnsupported')); return; }
+    if (detectFileType(path) !== 'image' || !supported.has(extension(path))) { setError(t('unsupported')); return; }
     await loadImage(path);
   }, [busy, loadImage, loading, t]);
 
@@ -169,13 +169,13 @@ export function RemoveBackgroundScreen() {
       const hasNetwork = await checkNetwork();
       const hasCache = await checkModelCache();
       if (!hasNetwork && !hasCache) {
-        throw new Error(t('removeBackgroundNoNetwork'));
+        throw new Error(t('noNetwork'));
       }
       const updateLoadProgress = (info: ProgressInfo) => {
         if (typeof info.progress === 'number') setProgress(Math.max(0, Math.min(99, Math.round(info.progress))));
       };
       const source = await fetch(image.url).then(response => {
-        if (!response.ok) throw new Error(t('removeBackgroundReadError'));
+        if (!response.ok) throw new Error(t('readError'));
         return response.blob();
       });
       const output = await runBackgroundRemoval(source, updateLoadProgress, () => {
@@ -183,7 +183,7 @@ export function RemoveBackgroundScreen() {
         setProgress(0);
       });
       if (output.width !== image.width || output.height !== image.height) {
-        throw new Error(t('removeBackgroundDimensionError'));
+        throw new Error(t('dimensionError'));
       }
       setProgress(95);
       const png = await output.toBlob('image/png');
@@ -197,16 +197,16 @@ export function RemoveBackgroundScreen() {
         autoRenameOutputs:settings.general.autoRenameOutputs,
       });
       setOutputPath(savedPath); setStatus('completed'); setProgress(100);
-      void notifySystem('success', t('removeBackgroundSaved'));
+      void notifySystem('success', t('saved'));
     } catch (reason) {
       const message = String(reason);
       segmenterPromise = null;
       setStatus('failed');
       // Provide user-friendly error messages for known failure modes
       if (message === 'onnxRuntimeUnavailable') {
-        setError(t('removeBackgroundOnnxUnavailable'));
+        setError(t('onnxUnavailable'));
       } else if (message.includes('fetch') || message.includes('network') || message.includes('Failed to fetch')) {
-        setError(t('removeBackgroundNetworkError'));
+        setError(t('networkError'));
       } else {
         setError(message);
       }
@@ -218,14 +218,14 @@ export function RemoveBackgroundScreen() {
     if (!outputPath) return;
     setOpenError('');
     try { await openOutputFile(outputPath); }
-    catch (reason) { setOpenError(t('removeBackgroundOpenOutputError', {error:String(reason)})); }
+    catch (reason) { setOpenError(t('openOutputError', {error:String(reason)})); }
   };
 
   const openSavedDirectory = async () => {
     if (!outputPath) return;
     setOpenError('');
     try { await openOutputDirectory(outputPath); }
-    catch (reason) { setOpenError(t('removeBackgroundOpenOutputError', {error:String(reason)})); }
+    catch (reason) { setOpenError(t('openOutputError', {error:String(reason)})); }
   };
 
   const currentPreview = resultUrl || image?.url;
@@ -233,13 +233,13 @@ export function RemoveBackgroundScreen() {
   return <section className="space-y-6">
     <header>
       <h1 className="text-3xl font-bold">{t('removeBackgroundTitle')}</h1>
-      <p className="mt-2 text-zinc-400">{t('removeBackgroundDescription')}</p>
-      <p className="mt-2 text-xs text-zinc-500">{t('removeBackgroundModelNote')}</p>
+      <p className="mt-2 text-zinc-400">{t('description')}</p>
+      <p className="mt-2 text-xs text-zinc-500">{t('modelNote')}</p>
     </header>
     <DropZone onFiles={paths => void addFiles(paths)} imageOnly />
     {loading && <p className="text-sm text-zinc-400">{t('cropLoading')}</p>}
     {busy && <div role="status" aria-live="polite" className="rounded-lg border border-violet-900/60 bg-violet-950/30 p-3 text-sm text-violet-200">
-      <div className="flex justify-between gap-3"><span>{t(status === 'loading-model' ? 'removeBackgroundLoadingModel' : status === 'processing' ? 'removeBackgroundProcessing' : 'removeBackgroundSaving')}</span><span>{progress}%</span></div>
+      <div className="flex justify-between gap-3"><span>{t(status === 'loading-model' ? 'loadingModel' : status === 'processing' ? 'processing' : 'saving')}</span><span>{progress}%</span></div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-zinc-800"><div className="h-full bg-violet-500 transition-all" style={{width:`${Math.max(progress, status === 'processing' ? 5 : 0)}%`}}/></div>
     </div>}
     {error && <p role="alert" className="rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
@@ -252,20 +252,20 @@ export function RemoveBackgroundScreen() {
           onError={() => setError(t('cropImageDecodeError'))} className="block max-h-[55vh] max-w-full rounded-lg object-contain" />
       </div>
       <ActionBar className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-zinc-400">{resultUrl ? t('removeBackgroundPreview') : t('removeBackgroundHint')}</p>
+        <p className="text-sm text-zinc-400">{resultUrl ? t('preview') : t('hint')}</p>
         {status !== 'completed' && <button type="button" onClick={() => void removeBackground()} disabled={busy || loading || image.width === 0}
           className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
-          {busy ? t(status === 'loading-model' ? 'removeBackgroundLoadingModel' : status === 'processing' ? 'removeBackgroundProcessing' : 'removeBackgroundSaving') : t('removeBackgroundAction')}
+          {busy ? t(status === 'loading-model' ? 'loadingModel' : status === 'processing' ? 'processing' : 'saving') : t('action')}
         </button>}
       </ActionBar>
       </> : <div className="flex min-h-56 items-center justify-center rounded-xl border border-dashed border-zinc-800 text-sm text-zinc-500">
         {t('removeBackgroundEmptyPreview')}
       </div>}
       {status === 'completed' && outputPath && <>
-        <p className="mt-4 break-all rounded-lg border border-emerald-900/50 bg-emerald-950/30 px-3 py-2 text-xs text-emerald-300">{t('removeBackgroundSaved')}: {outputPath}</p>
+        <p className="mt-4 break-all rounded-lg border border-emerald-900/50 bg-emerald-950/30 px-3 py-2 text-xs text-emerald-300">{t('saved')}: {outputPath}</p>
         <div className="mt-3 flex flex-wrap gap-3">
-          <button type="button" onClick={() => void openSavedFile()} className="rounded-lg border border-emerald-800/70 px-4 py-2 text-sm text-emerald-200 hover:bg-emerald-950/50">{t('removeBackgroundOpenOutputFile')}</button>
-          <button type="button" onClick={() => void openSavedDirectory()} className="rounded-lg border border-emerald-800/70 px-4 py-2 text-sm text-emerald-200 hover:bg-emerald-950/50">{t('removeBackgroundOpenOutputDirectory')}</button>
+          <button type="button" onClick={() => void openSavedFile()} className="rounded-lg border border-emerald-800/70 px-4 py-2 text-sm text-emerald-200 hover:bg-emerald-950/50">{t('openOutputFile')}</button>
+          <button type="button" onClick={() => void openSavedDirectory()} className="rounded-lg border border-emerald-800/70 px-4 py-2 text-sm text-emerald-200 hover:bg-emerald-950/50">{t('openOutputDirectory')}</button>
         </div>
         {openError && <p role="alert" className="mt-2 text-sm text-red-400">{openError}</p>}
       </>}

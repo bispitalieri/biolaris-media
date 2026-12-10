@@ -1,14 +1,14 @@
 {
-  "appIconDescription": "Erstellen Sie Symbole für Desktop, Apple-Geräte, Android und das Web.",
-  "appIconUnsupported": "Wählen Sie eine SVG-, PNG-, JPG- oder WebP-Datei aus.",
-  "appIconSquareError": "Das Bild muss quadratisch sein (Seitenverhältnis 1:1).",
-  "appIconResolutionError": "Auflösung zu niedrig: mindestens 512×512 px sind erforderlich.",
-  "appIconRasterError": "Die SVG konnte nicht in PNG umgewandelt werden.",
-  "appIconProcessing": "Symbole werden erstellt…",
-  "appIconVector": "Vektor-SVG · skalierbar",
-  "appIconIdealWarning": "Auflösung ist gültig; 1024×1024 px oder höher wird für beste Qualität empfohlen.",
-  "appIconPlatforms": "Exportplattformen",
-  "appIconChooseOutput": "Ausgabeverzeichnis auswählen",
-  "appIconCreate": "AppIcon erstellen",
-  "appIconComplete": "Pakete erstellt"
+  "description": "Erstellen Sie Symbole für Desktop, Apple-Geräte, Android und das Web.",
+  "unsupported": "Wählen Sie eine SVG-, PNG-, JPG- oder WebP-Datei aus.",
+  "squareError": "Das Bild muss quadratisch sein (Seitenverhältnis 1:1).",
+  "resolutionError": "Auflösung zu niedrig: mindestens 512×512 px sind erforderlich.",
+  "rasterError": "Die SVG konnte nicht in PNG umgewandelt werden.",
+  "processing": "Symbole werden erstellt…",
+  "vector": "Vektor-SVG · skalierbar",
+  "idealWarning": "Auflösung ist gültig; 1024×1024 px oder höher wird für beste Qualität empfohlen.",
+  "platforms": "Exportplattformen",
+  "chooseOutput": "Ausgabeverzeichnis auswählen",
+  "create": "AppIcon erstellen",
+  "complete": "Pakete erstellt"
 }

@@ -43,15 +43,15 @@ describe('SlideshowScreen options popover', () => {
   it('opens and closes the options popover with outside click and Escape', async () => {
     render(<SlideshowScreen/>);
 
-    const trigger = screen.getByRole('button', {name: 'slideshowOptions'});
+    const trigger = screen.getByRole('button', {name: 'options'});
     fireEvent.click(trigger);
-    expect(await screen.findByRole('dialog', {name: 'slideshowOptions'})).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', {name: 'options'})).toBeInTheDocument();
 
     fireEvent.keyDown(document, {key: 'Escape'});
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
     fireEvent.click(trigger);
-    await screen.findByRole('dialog', {name: 'slideshowOptions'});
+    await screen.findByRole('dialog', {name: 'options'});
     fireEvent.pointerDown(document.body);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
@@ -59,13 +59,13 @@ describe('SlideshowScreen options popover', () => {
   it('uses the live popover settings when creating a slideshow', async () => {
     render(<SlideshowScreen/>);
     fireEvent.click(screen.getByRole('button', {name: 'Pick media'}));
-    fireEvent.click(screen.getByRole('button', {name: 'slideshowOptions'}));
-    await screen.findByRole('dialog', {name: 'slideshowOptions'});
-    fireEvent.change(screen.getByRole('combobox', {name: 'slideshowResolution'}), {target: {value: '4k'}});
-    fireEvent.change(screen.getByRole('slider', {name: 'slideshowSecondsPerImage'}), {target: {value: '5'}});
-    fireEvent.change(screen.getByRole('textbox', {name: 'slideshowOutputName'}), {target: {value: 'trip'}});
+    fireEvent.click(screen.getByRole('button', {name: 'options'}));
+    await screen.findByRole('dialog', {name: 'options'});
+    fireEvent.change(screen.getByRole('combobox', {name: 'resolution'}), {target: {value: '4k'}});
+    fireEvent.change(screen.getByRole('slider', {name: 'secondsPerImage'}), {target: {value: '5'}});
+    fireEvent.change(screen.getByRole('textbox', {name: 'outputName'}), {target: {value: 'trip'}});
 
-    const preview = screen.getByLabelText('slideshowPreview:clip.mp4');
+    const preview = screen.getByLabelText('preview:clip.mp4');
     Object.defineProperties(preview, {
       videoWidth: {value: 1920},
       videoHeight: {value: 1080},

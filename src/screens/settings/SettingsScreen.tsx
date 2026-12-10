@@ -125,32 +125,32 @@ export function SettingsScreen() {
   const tabSearchDetails = (tab: SettingsTab) => {
     if (tab === 'general') {
       return [
-        t('settingsGeneralDescription'), t('language'), t('settingsLanguageDescription'),
-        t('settingsTheme'), t('settingsThemeDescription'), t('themeSystem'), t('themeLight'), t('themeDark'),
-        t('settingsAccentColor'), t('settingsAccentColorDescription'), t('settingsAccentColorReset'),
-        t('settingsAutoRenameOutputs'), t('settingsAutoRenameOutputsDescription'),
-        t('settingsLaunchAtStartup'), t('settingsLaunchAtStartupDescription'),
-        t('settingsOnboarding'), t('settingsOnboardingDescription'),
-        t('settingsUpdates'), t('settingsUpdatesDescription'), t('settingsCheckUpdates'),
-        t('settingsAutomaticUpdates'), t('settingsAutomaticUpdatesDescription'), t('settingsUpdateFrequency'),
+        t('generalDescription'), t('language'), t('languageDescription'),
+        t('theme'), t('themeDescription'), t('themeSystem'), t('themeLight'), t('themeDark'),
+        t('accentColor'), t('accentColorDescription'), t('accentColorReset'),
+        t('autoRenameOutputs'), t('autoRenameOutputsDescription'),
+        t('launchAtStartup'), t('launchAtStartupDescription'),
+        t('onboarding'), t('onboardingDescription'),
+        t('updates'), t('updatesDescription'), t('checkUpdates'),
+        t('automaticUpdates'), t('automaticUpdatesDescription'), t('updateFrequency'),
       ].join(' ');
     }
     if (tab === 'shortcuts') {
-      return [t('settingsShortcutsDescription'), t('settingsShortcutsMedia'), t('settingsShortcutsAudio'), t('settingsShortcutsSettings'), ...SHORTCUT_LIST.map((item) => t(item.label))].join(' ');
+      return [t('shortcutsDescription'), t('shortcutsMedia'), t('shortcutsAudio'), t('shortcutsSettings'), ...SHORTCUT_LIST.map((item) => t(item.label))].join(' ');
     }
     if (tab === 'about') {
       return getAboutSearchDetails((key) => t(key)).join(' ');
     }
     return [
-      mediaTitle(tab), mediaDescription(tab), t('settingsDefaultOutputFormat'),
-      t('settingsDefaultOutputFormatDescription', {category: mediaTitle(tab).toLowerCase()}),
-      t('settingsQualityByFormat'), t('settingsQualityByFormatDescription'),
+      mediaTitle(tab), mediaDescription(tab), t('defaultOutputFormat'),
+      t('defaultOutputFormatDescription', {category: mediaTitle(tab).toLowerCase()}),
+      t('qualityByFormat'), t('qualityByFormatDescription'),
       ...MEDIA_FORMATS[tab].map((format) => format.toUpperCase()),
     ].join(' ');
   };
   const visibleTabs = settingsTabs.filter((tab) => matchesSearch(searchQuery, tabName(tab), tabSearchDetails(tab)));
   const selectedTab = visibleTabs.includes(activeTab) ? activeTab : visibleTabs[0];
-  const tabOnlySearch = selectedTab !== undefined && matchesSearch(searchQuery, tabName(selectedTab), selectedTab === 'general' ? t('settingsGeneralDescription') : selectedTab === 'shortcuts' ? t('settingsShortcutsDescription') : selectedTab === 'about' ? t('settingsAboutDescription') : mediaDescription(selectedTab));
+  const tabOnlySearch = selectedTab !== undefined && matchesSearch(searchQuery, tabName(selectedTab), selectedTab === 'general' ? t('generalDescription') : selectedTab === 'shortcuts' ? t('shortcutsDescription') : selectedTab === 'about' ? t('aboutDescription') : mediaDescription(selectedTab));
 
   return (
     <div className="flex h-full min-h-0 overflow-hidden text-zinc-100">
@@ -161,8 +161,8 @@ export function SettingsScreen() {
             type="text"
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder={t('settingsSearchPlaceholder')}
-            aria-label={t('settingsSearchPlaceholder')}
+            placeholder={t('searchPlaceholder')}
+            aria-label={t('searchPlaceholder')}
             className="w-full rounded-lg border border-zinc-700/70 bg-zinc-800/70 py-2 pl-9 pr-8 text-xs text-zinc-100 outline-none placeholder:text-zinc-500 accent-focus"
           />
           {searchQuery && (
@@ -171,7 +171,7 @@ export function SettingsScreen() {
             </button>
           )}
         </label>
-        <nav aria-label={t('settingsCategories')} role="tablist" className="min-h-0 flex-1 space-y-1 overflow-y-auto">
+        <nav aria-label={t('categories')} role="tablist" className="min-h-0 flex-1 space-y-1 overflow-y-auto">
           {visibleTabs.map((tab) => (
             <button
               key={tab}
@@ -184,7 +184,7 @@ export function SettingsScreen() {
               {tabName(tab)}
             </button>
           ))}
-          {visibleTabs.length === 0 && <p className="px-2 py-3 text-xs leading-relaxed text-zinc-500">{t('settingsNoSearchResults')}</p>}
+          {visibleTabs.length === 0 && <p className="px-2 py-3 text-xs leading-relaxed text-zinc-500">{t('noSearchResults')}</p>}
         </nav>
       </aside>
 
@@ -195,7 +195,7 @@ export function SettingsScreen() {
               <header className="mb-6">
                 <p className="text-xs font-medium text-zinc-500">Biolaris Media</p>
                 <h1 className="mt-1 text-2xl font-bold tracking-tight">{tabName(selectedTab)}</h1>
-                <p className="mt-1 text-sm text-zinc-400">{selectedTab === 'general' ? t('settingsGeneralDescription') : selectedTab === 'shortcuts' ? t('settingsShortcutsDescription') : selectedTab === 'about' ? t('settingsAboutDescription') : mediaDescription(selectedTab)}</p>
+                <p className="mt-1 text-sm text-zinc-400">{selectedTab === 'general' ? t('generalDescription') : selectedTab === 'shortcuts' ? t('shortcutsDescription') : selectedTab === 'about' ? t('aboutDescription') : mediaDescription(selectedTab)}</p>
                 {selectedTab === 'about' && (appVersion || appVersionLoadError) && <p className="mt-1 text-xs text-zinc-500">{appVersion ? `${t('aboutVersionLabel')}: ${appVersion}` : t('aboutVersionUnavailable')}</p>}
               </header>
               <section role="tabpanel" aria-label={tabName(selectedTab)}>
@@ -240,7 +240,7 @@ export function SettingsScreen() {
               {selectedTab !== 'about' && (
                 <div className="mt-6 flex items-center gap-2 text-xs text-zinc-500" role="status" aria-live="polite">
                   <FontAwesomeIcon icon={faCheck} className="text-emerald-400" />
-                  {t('settingsSavedAutomatically')}
+                  {t('savedAutomatically')}
                 </div>
               )}
 
@@ -258,7 +258,7 @@ export function SettingsScreen() {
               </footer>
             </>
           ) : (
-            <p className="mt-8 text-sm text-zinc-400">{t('settingsNoSearchResults')}</p>
+            <p className="mt-8 text-sm text-zinc-400">{t('noSearchResults')}</p>
           )}
         </div>
       </main>

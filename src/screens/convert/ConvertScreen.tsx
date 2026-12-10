@@ -151,7 +151,7 @@ export function ConvertScreen() {
     <>
       <header className="mb-8">
         <h1 className="text-xl font-bold tracking-tight">{t('convertTitle')}</h1>
-        <p className="text-sm text-zinc-500">{t('convertDescription')} <span aria-hidden="true"> · </span>{t('concurrentProcesses', {count: parallelism})}</p>
+        <p className="text-sm text-zinc-500">{t('description')} <span aria-hidden="true"> · </span>{t('concurrentProcesses', {count: parallelism})}</p>
       </header>
       <DropZone onFiles={addFilesConvert} multiple/>
       {openError && <p role="alert" className="mt-3 text-sm text-red-400">{t('openOutputError', {error: openError})}</p>}

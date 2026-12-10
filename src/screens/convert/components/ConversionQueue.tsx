@@ -113,9 +113,9 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
                 disabled={item.status === 'running'}
                 onChange={(e) => onChange(item.path, {quality: Number(e.target.value)})}
                 className="w-24 accent-violet-500 disabled:cursor-not-allowed disabled:opacity-40"/></label>}
-              {selected.length === 0 && item.status !== 'completed' && <button type="button" disabled={item.status === 'running'} onClick={() => onConvert(item)} aria-label={t('convertFile')} title={t('convertFile')} className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium hover:bg-violet-500 text-white! disabled:cursor-not-allowed disabled:opacity-40">
+              {selected.length === 0 && item.status !== 'completed' && <button type="button" disabled={item.status === 'running'} onClick={() => onConvert(item)} aria-label={t('file')} title={t('file')} className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium hover:bg-violet-500 text-white! disabled:cursor-not-allowed disabled:opacity-40">
                 <FontAwesomeIcon icon={faPlay} aria-hidden="true"/>
-                {t('convertFile')}
+                {t('file')}
               </button>
               }
               {item.status === 'completed' && item.outputPath && <>
@@ -185,10 +185,10 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
           {readySelected.length > 0 && <button type="button" onClick={() => {
             setOptionsOpen(false);
             onConvertMany(readySelected);
-          }} aria-label={t('convertSelected', {count: readySelected.length})} title={t('convertSelected', {count: readySelected.length})}
+          }} aria-label={t('selected', {count: readySelected.length})} title={t('selected', {count: readySelected.length})}
             className="inline-flex items-center gap-2 rounded-lg accent-fill px-4 py-2 text-sm font-medium transition hover:brightness-110">
             <FontAwesomeIcon icon={faPlay} aria-hidden="true"/>
-            {t('convertSelected', {count: readySelected.length})}
+            {t('selected', {count: readySelected.length})}
           </button>}
           </>}
           {hasCompleted && <div className="flex flex-wrap items-center justify-end gap-3">

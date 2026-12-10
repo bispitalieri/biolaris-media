@@ -31,24 +31,24 @@ const aboutTechnicalRows = [
 ] as const;
 
 export type AboutTextKey =
-  | 'settingsAboutDescription'
+  | 'aboutDescription'
   | 'aboutVersionLabel' | 'aboutVersionUnavailable'
   | 'aboutResourcesTitle' | 'aboutResourcesDescription'
   | 'aboutPrivacyTitle' | 'aboutPrivacyDescription'
   | 'aboutTechnicalTitle' | 'aboutTechnicalDescription'
-  | 'settingsRuntimeLicenses' | 'settingsRuntimeLicensesDescription' | 'settingsShowRuntimeLicenses'
-  | 'settingsDesktopOnly' | 'settingsRuntimeLicensesOpenError' | 'aboutLinkOpenError'
+  | 'runtimeLicenses' | 'runtimeLicensesDescription' | 'showRuntimeLicenses'
+  | 'desktopOnly' | 'runtimeLicensesOpenError' | 'aboutLinkOpenError'
   | (typeof aboutResourceRows)[number]['title' | 'description']
   | (typeof aboutPrivacyRows)[number]['title' | 'description']
   | (typeof aboutTechnicalRows)[number]['title' | 'description'];
 
 export function getAboutSearchDetails(t: (key: AboutTextKey) => string) {
   return [
-    t('settingsAboutDescription'),
+    t('aboutDescription'),
     t('aboutVersionLabel'), t('aboutVersionUnavailable'),
     t('aboutResourcesTitle'), t('aboutResourcesDescription'),
     ...aboutResourceRows.flatMap((row) => [t(row.title), t(row.description), row.url]),
-    t('settingsRuntimeLicenses'), t('settingsRuntimeLicensesDescription'), t('settingsShowRuntimeLicenses'),
+    t('runtimeLicenses'), t('runtimeLicensesDescription'), t('showRuntimeLicenses'),
     t('aboutPrivacyTitle'), t('aboutPrivacyDescription'),
     ...aboutPrivacyRows.flatMap((row) => [t(row.title), t(row.description)]),
     t('aboutTechnicalTitle'), t('aboutTechnicalDescription'),
@@ -74,7 +74,7 @@ export function AboutSettings({searchQuery, runtimeLicensesOpenError, externalLi
   const visibleTechnicalRows = sectionMatches('aboutTechnicalTitle', 'aboutTechnicalDescription')
     ? aboutTechnicalRows
     : aboutTechnicalRows.filter((row) => matchesSearch(searchQuery, t(row.title), t(row.description)));
-  const showLicenses = matchesSearch(searchQuery, t('settingsRuntimeLicenses'), t('settingsRuntimeLicensesDescription'), t('settingsShowRuntimeLicenses'));
+  const showLicenses = matchesSearch(searchQuery, t('runtimeLicenses'), t('runtimeLicensesDescription'), t('showRuntimeLicenses'));
 
   return (
     <div className="space-y-4">
@@ -93,14 +93,14 @@ export function AboutSettings({searchQuery, runtimeLicensesOpenError, externalLi
           ))}
           {showLicenses && <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
             <div className="min-w-0">
-              <h3 className="text-[13px] font-semibold text-zinc-100">{t('settingsRuntimeLicenses')}</h3>
-              <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">{t('settingsRuntimeLicensesDescription')}</p>
+              <h3 className="text-[13px] font-semibold text-zinc-100">{t('runtimeLicenses')}</h3>
+              <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">{t('runtimeLicensesDescription')}</p>
             </div>
             <button type="button" onClick={() => void onShowRuntimeLicenses()} disabled={!isTauri()} className="rounded-lg border border-zinc-700 px-3 py-2 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50">
-              {t('settingsShowRuntimeLicenses')}
+              {t('showRuntimeLicenses')}
             </button>
-            {!isTauri() && <p className="w-full text-xs text-amber-300">{t('settingsDesktopOnly')}</p>}
-            {runtimeLicensesOpenError && <p className="w-full text-xs text-red-400" role="alert">{t('settingsRuntimeLicensesOpenError')}</p>}
+            {!isTauri() && <p className="w-full text-xs text-amber-300">{t('desktopOnly')}</p>}
+            {runtimeLicensesOpenError && <p className="w-full text-xs text-red-400" role="alert">{t('runtimeLicensesOpenError')}</p>}
           </div>}
         </div>
         {externalLinkOpenError && <p className="mt-3 text-xs text-red-400" role="alert">{t('aboutLinkOpenError')}</p>}

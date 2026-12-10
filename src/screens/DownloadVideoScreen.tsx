@@ -37,7 +37,7 @@ export function DownloadVideoScreen() {
   }, [applyUpdate]);
 
   const chooseDirectory = async () => {
-    const selected = await open({directory: true, multiple: false, title: t('downloadVideoChooseFolder')});
+    const selected = await open({directory: true, multiple: false, title: t('chooseFolder')});
     if (typeof selected === 'string') setOutputDirectory(selected);
   };
 
@@ -52,21 +52,21 @@ export function DownloadVideoScreen() {
   };
 
   return <>
-    <header className="mb-8"><h1 className="text-xl font-bold tracking-tight">{t('downloadVideoTitle')}</h1><p className="text-sm text-zinc-500">{t('downloadVideoDescription')}</p></header>
+    <header className="mb-8"><h1 className="text-xl font-bold tracking-tight">{t('downloadVideoTitle')}</h1><p className="text-sm text-zinc-500">{t('description')}</p></header>
     <section className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4 sm:p-5">
-      <label className="flex flex-col gap-2 text-sm font-medium" htmlFor="video-links">{t('downloadVideoLinks')}</label>
-      <textarea id="video-links" value={links} disabled={running} onChange={(event) => { setLinks(event.target.value); setStatus('ready'); setError(null); }} placeholder={t('downloadVideoPlaceholder')} rows={7} spellCheck={false} className="mt-2 w-full resize-y rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 font-mono text-sm text-zinc-100 placeholder:font-sans placeholder:text-zinc-500 disabled:opacity-50" />
-      <p className="mt-2 text-xs text-zinc-500">{t('downloadVideoLinkCount', {count: urls.length})}</p>
+      <label className="flex flex-col gap-2 text-sm font-medium" htmlFor="video-links">{t('links')}</label>
+      <textarea id="video-links" value={links} disabled={running} onChange={(event) => { setLinks(event.target.value); setStatus('ready'); setError(null); }} placeholder={t('placeholder')} rows={7} spellCheck={false} className="mt-2 w-full resize-y rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 font-mono text-sm text-zinc-100 placeholder:font-sans placeholder:text-zinc-500 disabled:opacity-50" />
+      <p className="mt-2 text-xs text-zinc-500">{t('linkCount', {count: urls.length})}</p>
       <ActionBar className="mt-5 flex flex-wrap items-center gap-3">
-        <TooltipText as="button" type="button" disabled={running} onClick={() => void chooseDirectory()} className="max-w-full truncate rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 disabled:opacity-50">{outputDirectory || t('downloadVideoDefaultFolder')}</TooltipText>
-        {outputDirectory && <button type="button" disabled={running} onClick={() => setOutputDirectory(null)} className="rounded-lg px-2 py-2 text-sm text-zinc-400 hover:text-white disabled:opacity-50">{t('downloadVideoUseDefault')}</button>}
-        <button type="button" disabled={!urls.length || running} onClick={() => void start()} className="ml-auto rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">{running ? t('downloadVideoRunning') : t('downloadVideoAction', {count: urls.length})}</button>
+        <TooltipText as="button" type="button" disabled={running} onClick={() => void chooseDirectory()} className="max-w-full truncate rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 disabled:opacity-50">{outputDirectory || t('defaultFolder')}</TooltipText>
+        {outputDirectory && <button type="button" disabled={running} onClick={() => setOutputDirectory(null)} className="rounded-lg px-2 py-2 text-sm text-zinc-400 hover:text-white disabled:opacity-50">{t('useDefault')}</button>}
+        <button type="button" disabled={!urls.length || running} onClick={() => void start()} className="ml-auto rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">{running ? t('running') : t('action', {count: urls.length})}</button>
       </ActionBar>
     </section>
     {(running || status === 'completed') && <section className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4" aria-live="polite">
       <div className="flex justify-between text-sm"><span>{running ? t('statusRunning') : t('statusCompleted')}</span><span className="text-zinc-400">{progress}%</span></div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-800"><div className="h-full rounded-full bg-violet-500 transition-all" style={{width: `${progress}%`}}/></div>
-      {completedDirectory && <button type="button" onClick={() => { setOpenError(null); void openOutputDirectory(completedDirectory).catch((reason) => setOpenError(String(reason))); }} className="mt-3 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800">{t('downloadVideoOpenFolder')}</button>}
+      {completedDirectory && <button type="button" onClick={() => { setOpenError(null); void openOutputDirectory(completedDirectory).catch((reason) => setOpenError(String(reason))); }} className="mt-3 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800">{t('openFolder')}</button>}
     </section>}
     {openError && <p role="alert" className="mt-3 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{openError}</p>}
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}

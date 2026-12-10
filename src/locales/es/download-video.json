@@ -1,12 +1,12 @@
 {
-  "downloadVideoDescription": "Pega uno o más enlaces de video, uno por línea. Las descargas se ejecutan a través de yt-dlp.",
-  "downloadVideoLinks": "Enlaces de video",
-  "downloadVideoPlaceholder": "https://…\nhttps://…",
-  "downloadVideoLinkCount": "{{count}} enlaces listos",
-  "downloadVideoChooseFolder": "Elegir carpeta de destino",
-  "downloadVideoDefaultFolder": "Carpeta Descargas (predeterminada)",
-  "downloadVideoUseDefault": "Usar Descargas",
-  "downloadVideoAction": "Descargar {{count}} video(s)",
-  "downloadVideoRunning": "Descargando…",
-  "downloadVideoOpenFolder": "Abrir carpeta de descargas"
+  "description": "Pega uno o más enlaces de video, uno por línea. Las descargas se ejecutan a través de yt-dlp.",
+  "links": "Enlaces de video",
+  "placeholder": "https://…\nhttps://…",
+  "linkCount": "{{count}} enlaces listos",
+  "chooseFolder": "Elegir carpeta de destino",
+  "defaultFolder": "Carpeta Descargas (predeterminada)",
+  "useDefault": "Usar Descargas",
+  "action": "Descargar {{count}} video(s)",
+  "running": "Descargando…",
+  "openFolder": "Abrir carpeta de descargas"
 }

@@ -1,13 +1,13 @@
 {
-  "combineVideosDescription": "Combina videos sin perder calidad de imagen de fotogramas; las tasas diferentes se mantienen como tasa de fotogramas variable.",
-  "combineVideosFormat": "Formato de salida",
-  "combineVideosSameAsFirst": "Igual que el primer video ({{format}})",
-  "combineVideosOutputName": "Nombre del video",
-  "combineVideosList": "Videos a combinar",
-  "combineVideosCount": "{{count}} videos añadidos",
-  "combineVideosAction": "Combinar videos",
-  "combineVideosRunning": "Combinando…",
-  "combineVideosEmpty": "Añade al menos dos videos para comenzar.",
-  "combineVideosMoveUp": "Mover {{name}} arriba",
-  "combineVideosMoveDown": "Mover {{name}} abajo"
+  "description": "Combina videos sin perder calidad de imagen de fotogramas; las tasas diferentes se mantienen como tasa de fotogramas variable.",
+  "format": "Formato de salida",
+  "sameAsFirst": "Igual que el primer video ({{format}})",
+  "outputName": "Nombre del video",
+  "list": "Videos a combinar",
+  "count": "{{count}} videos añadidos",
+  "action": "Combinar videos",
+  "running": "Combinando…",
+  "empty": "Añade al menos dos videos para comenzar.",
+  "moveUp": "Mover {{name}} arriba",
+  "moveDown": "Mover {{name}} abajo"
 }

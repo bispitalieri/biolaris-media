@@ -1,5 +1,5 @@
 {
-  "convertDescription": "Convierte archivos a diferentes formatos",
-  "convertSelected": "Convertir seleccionados ({{count}})",
-  "convertFile": "Convertir"
+  "description": "Convierte archivos a diferentes formatos",
+  "selected": "Convertir seleccionados ({{count}})",
+  "file": "Convertir"
 }

@@ -1,13 +1,13 @@
 {
-  "combineVideosDescription": "Kombinieren Sie Videos ohne Qualitätsverlust der Bildframes; unterschiedliche Raten werden als variable Framerate beibehalten.",
-  "combineVideosFormat": "Ausgabeformat",
-  "combineVideosSameAsFirst": "Wie das erste Video ({{format}})",
-  "combineVideosOutputName": "Videoname",
-  "combineVideosList": "Zu kombinierende Videos",
-  "combineVideosCount": "{{count}} Videos hinzugefügt",
-  "combineVideosAction": "Videos kombinieren",
-  "combineVideosRunning": "Wird kombiniert…",
-  "combineVideosEmpty": "Fügen Sie mindestens zwei Videos hinzu, um zu beginnen.",
-  "combineVideosMoveUp": "{{name}} nach oben bewegen",
-  "combineVideosMoveDown": "{{name}} nach unten bewegen"
+  "description": "Kombinieren Sie Videos ohne Qualitätsverlust der Bildframes; unterschiedliche Raten werden als variable Framerate beibehalten.",
+  "format": "Ausgabeformat",
+  "sameAsFirst": "Wie das erste Video ({{format}})",
+  "outputName": "Videoname",
+  "list": "Zu kombinierende Videos",
+  "count": "{{count}} Videos hinzugefügt",
+  "action": "Videos kombinieren",
+  "running": "Wird kombiniert…",
+  "empty": "Fügen Sie mindestens zwei Videos hinzu, um zu beginnen.",
+  "moveUp": "{{name}} nach oben bewegen",
+  "moveDown": "{{name}} nach unten bewegen"
 }

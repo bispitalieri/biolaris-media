@@ -64,9 +64,9 @@ export function CompressionQueue({items, onChange, onCompress, onOpenOutput, onO
               {qualityOptions.map((q) => <option key={q} value={q}>{q}%</option>)}
             </select>
           </label>}
-          {selected.length === 0 && <button type="button" disabled={item.status === 'running' || item.status === 'completed'} onClick={() => onCompress(item)} aria-label={t('compressFile')} title={t('compressFile')} className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium hover:bg-violet-500 text-white! disabled:cursor-not-allowed disabled:opacity-40">
+          {selected.length === 0 && <button type="button" disabled={item.status === 'running' || item.status === 'completed'} onClick={() => onCompress(item)} aria-label={t('file')} title={t('file')} className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium hover:bg-violet-500 text-white! disabled:cursor-not-allowed disabled:opacity-40">
             <FontAwesomeIcon icon={faCompress} aria-hidden="true"/>
-            {t('compressFile')}
+            {t('file')}
           </button>
           }
           {item.status === 'completed' && item.outputPath && <>
@@ -114,10 +114,10 @@ export function CompressionQueue({items, onChange, onCompress, onOpenOutput, onO
             <button type="button" onClick={() => {
               setOptionsOpen(false);
               readySelected.forEach((item) => onCompress(item));
-            }} aria-label={t('compressSelected', {count: readySelected.length})} title={t('compressSelected', {count: readySelected.length})}
+            }} aria-label={t('selected', {count: readySelected.length})} title={t('selected', {count: readySelected.length})}
               className="inline-flex items-center gap-2 rounded-lg accent-fill px-4 py-2 text-sm font-medium transition hover:brightness-110">
               <FontAwesomeIcon icon={faCompress} aria-hidden="true"/>
-              {t('compressSelected', {count: readySelected.length})}
+              {t('selected', {count: readySelected.length})}
             </button>
           </>}
           </>}

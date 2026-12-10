@@ -1,12 +1,12 @@
 {
-  "downloadVideoDescription": "Fügen Sie einen oder mehrere Videolinks ein, einen pro Zeile. Downloads werden über yt-dlp ausgeführt.",
-  "downloadVideoLinks": "Videolinks",
-  "downloadVideoPlaceholder": "https://…\nhttps://…",
-  "downloadVideoLinkCount": "{{count}} Links bereit",
-  "downloadVideoChooseFolder": "Zielordner auswählen",
-  "downloadVideoDefaultFolder": "Downloads-Ordner (Standard)",
-  "downloadVideoUseDefault": "Downloads verwenden",
-  "downloadVideoAction": "{{count}} Video(s) herunterladen",
-  "downloadVideoRunning": "Wird heruntergeladen…",
-  "downloadVideoOpenFolder": "Download-Ordner öffnen"
+  "description": "Fügen Sie einen oder mehrere Videolinks ein, einen pro Zeile. Downloads werden über yt-dlp ausgeführt.",
+  "links": "Videolinks",
+  "placeholder": "https://…\nhttps://…",
+  "linkCount": "{{count}} Links bereit",
+  "chooseFolder": "Zielordner auswählen",
+  "defaultFolder": "Downloads-Ordner (Standard)",
+  "useDefault": "Downloads verwenden",
+  "action": "{{count}} Video(s) herunterladen",
+  "running": "Wird heruntergeladen…",
+  "openFolder": "Download-Ordner öffnen"
 }

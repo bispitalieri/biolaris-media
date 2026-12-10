@@ -54,7 +54,7 @@ describe('MergeAudioScreen track reordering', () => {
       expect(screen.getByText('second.mp3')).toBeInTheDocument();
     });
 
-    const firstHandle = screen.getByRole('button', {name: 'mergeAudioReorder:first.mp3'});
+    const firstHandle = screen.getByRole('button', {name: 'reorder:first.mp3'});
     const secondRow = container.querySelector<HTMLElement>('[data-audio-track-path="/music/second.mp3"]');
     if (!secondRow) throw new Error('Second audio row was not rendered');
     Object.defineProperty(firstHandle, 'setPointerCapture', {value: vi.fn()});

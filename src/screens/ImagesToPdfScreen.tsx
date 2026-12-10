@@ -249,26 +249,26 @@ export function ImagesToPdfScreen() {
     }
   };
 
-  const statusLabel = status === 'running' ? t('imagesToPdfRunning')
+  const statusLabel = status === 'running' ? t('running')
     : status === 'completed' ? t('statusCompleted')
       : status === 'failed' ? t('statusFailed') : t('statusReady');
 
   return <>
     <header className="mb-8">
       <h1 className="text-xl font-bold tracking-tight">{t('imagesToPdfTitle')}</h1>
-      <p className="text-sm text-zinc-500">{t('imagesToPdfDescription')}</p>
+      <p className="text-sm text-zinc-500">{t('description')}</p>
     </header>
 
     <DropZone
       onFiles={addImages}
       allowedExtensions={imageExtensions}
       multiple
-      title={t('imagesToPdfDropTitle')}
-      description={t('imagesToPdfDropDescription')}
+      title={t('dropTitle')}
+      description={t('dropDescription')}
     />
 
     <section className="mt-6">
-      {images.length === 0 ? <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('imagesToPdfEmpty')}</div>
+      {images.length === 0 ? <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('empty')}</div>
         : <div className="space-y-2" onContextMenu={(event) => event.preventDefault()}>
           {images.map((image, index) => {
             const page = pageDimensions(pageSize, customWidth, customHeight, image);
@@ -290,7 +290,7 @@ export function ImagesToPdfScreen() {
                   setDraggedImagePath(image.path);
                   event.currentTarget.setPointerCapture(event.pointerId);
                 }}
-                title={t('imagesToPdfListHint')}
+                title={t('listHint')}
                 className={`grid h-8 w-8 shrink-0 place-items-center rounded-md touch-none text-zinc-600 ${
                   running ? 'cursor-not-allowed' : 'cursor-grab hover:bg-zinc-800 active:cursor-grabbing'
                 }`}>
@@ -306,18 +306,18 @@ export function ImagesToPdfScreen() {
               <div className="min-w-0 flex-1">
                 <TooltipText as="p" className="truncate text-sm font-medium">{image.name}</TooltipText>
                 <TooltipText as="p" className="truncate text-xs text-zinc-500">{image.path}</TooltipText>
-                {!image.preview && !image.error && <p className="mt-1 text-xs text-zinc-400">{t('imagesToPdfPreviewLoading')}</p>}
-                {image.error && <p className="mt-1 break-words text-xs text-red-300">{t('imagesToPdfPreviewError', {error: image.error})}</p>}
+                {!image.preview && !image.error && <p className="mt-1 text-xs text-zinc-400">{t('previewLoading')}</p>}
+                {image.error && <p className="mt-1 break-words text-xs text-red-300">{t('previewError', {error: image.error})}</p>}
                 {image.preview && <p className="mt-1 text-xs text-zinc-500">{image.preview.width} × {image.preview.height} px</p>}
               </div>
               <span className="hidden text-xs text-zinc-500 sm:inline">{index + 1}</span>
               <div className="flex shrink-0 items-center gap-1">
-                <button type="button" aria-label={t('imagesToPdfMoveUp', {name: image.name})}
+                <button type="button" aria-label={t('moveUp', {name: image.name})}
                   onClick={() => moveImage(index, index - 1)} disabled={index === 0 || running}
                   className="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-30">
                   <FontAwesomeIcon icon={faArrowUp} className="text-xs"/>
                 </button>
-                <button type="button" aria-label={t('imagesToPdfMoveDown', {name: image.name})}
+                <button type="button" aria-label={t('moveDown', {name: image.name})}
                   onClick={() => moveImage(index, index + 1)} disabled={index === images.length - 1 || running}
                   className="grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-30">
                   <FontAwesomeIcon icon={faArrowDown} className="text-xs"/>
@@ -340,14 +340,14 @@ export function ImagesToPdfScreen() {
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-800">
         <div className="h-full rounded-full bg-violet-500 transition-all" style={{width: `${progress}%`}}/>
       </div>
-      {outputPath && <p className="mt-3 break-all text-xs text-zinc-400">{t('imagesToPdfOutput')}: {outputPath}</p>}
+      {outputPath && <p className="mt-3 break-all text-xs text-zinc-400">{t('output')}: {outputPath}</p>}
     </section>}
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
 
     <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <p className="text-sm text-zinc-400">{t('imagesToPdfCount', {count: images.length})}</p>
-        <p className="text-xs text-zinc-500">{t('imagesToPdfListHint')}</p>
+        <p className="text-sm text-zinc-400">{t('count', {count: images.length})}</p>
+        <p className="text-xs text-zinc-500">{t('listHint')}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <button
@@ -355,13 +355,13 @@ export function ImagesToPdfScreen() {
           type="button"
           aria-expanded={optionsOpen}
           aria-controls="images-to-pdf-options-popover"
-          aria-label={t('imagesToPdfOptions')}
-          title={t('imagesToPdfOptions')}
+          aria-label={t('options')}
+          title={t('options')}
           onClick={() => setOptionsOpen((open) => !open)}
           className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-100 hover:bg-zinc-800"
         >
           <FontAwesomeIcon icon={faSliders} aria-hidden="true"/>
-          <span>{t('imagesToPdfOptions')}</span>
+          <span>{t('options')}</span>
         </button>
         <AnchoredPopover
           open={optionsOpen}
@@ -371,53 +371,53 @@ export function ImagesToPdfScreen() {
           labelledBy="images-to-pdf-options-title"
         >
           <div className="space-y-4">
-            <h2 id="images-to-pdf-options-title" className="text-sm font-semibold">{t('imagesToPdfOptions')}</h2>
+            <h2 id="images-to-pdf-options-title" className="text-sm font-semibold">{t('options')}</h2>
             <label className="flex flex-col gap-2 text-sm font-medium">
-              <span>{t('imagesToPdfPageSize')}</span>
+              <span>{t('pageSize')}</span>
               <select value={pageSize} disabled={running}
                 onChange={(event) => {
                   setPageSize(event.target.value as ImagesToPdfPageSize);
                   resetResult();
                 }}
                 className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 disabled:opacity-50">
-                <option value="fit-to-image">{t('imagesToPdfFitImage')}</option>
-                <option value="a4">{t('imagesToPdfA4')}</option>
-                <option value="letter">{t('imagesToPdfLetter')}</option>
-                <option value="custom">{t('imagesToPdfCustom')}</option>
+                <option value="fit-to-image">{t('fitImage')}</option>
+                <option value="a4">{t('a4')}</option>
+                <option value="letter">{t('letter')}</option>
+                <option value="custom">{t('custom')}</option>
               </select>
             </label>
             {pageSize === 'custom' && <div className="grid grid-cols-2 gap-3">
               <label className="flex flex-col gap-2 text-sm">
-                <span>{t('imagesToPdfWidthMm')}</span>
+                <span>{t('widthMm')}</span>
                 <input type="number" min="10" max="2000" step="1" value={customWidth} disabled={running}
                   onChange={(event) => { setCustomWidth(Number(event.target.value)); resetResult(); }}
                   className="min-w-0 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 disabled:opacity-50"/>
               </label>
               <label className="flex flex-col gap-2 text-sm">
-                <span>{t('imagesToPdfHeightMm')}</span>
+                <span>{t('heightMm')}</span>
                 <input type="number" min="10" max="2000" step="1" value={customHeight} disabled={running}
                   onChange={(event) => { setCustomHeight(Number(event.target.value)); resetResult(); }}
                   className="min-w-0 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 disabled:opacity-50"/>
               </label>
-              {invalidCustomSize && <p className="col-span-2 text-xs text-red-300">{t('imagesToPdfCustomLimit')}</p>}
+              {invalidCustomSize && <p className="col-span-2 text-xs text-red-300">{t('customLimit')}</p>}
             </div>}
             <label className="flex flex-col gap-2 text-sm">
               <span className="flex items-center justify-between gap-3">
-                <span>{t('imagesToPdfQuality')}</span>
+                <span>{t('quality')}</span>
                 <span className="rounded-md bg-zinc-800 px-2 py-1 text-xs font-normal text-zinc-300">{quality}%</span>
               </span>
               <input type="range" min="40" max="100" step="1" value={quality} disabled={running}
                 onChange={(event) => { setQuality(Number(event.target.value)); resetResult(); }}
                 className="w-full accent-violet-500 disabled:opacity-50"/>
-              <span className="text-xs font-normal text-zinc-500">{t('imagesToPdfQualityHint')}</span>
+              <span className="text-xs font-normal text-zinc-500">{t('qualityHint')}</span>
             </label>
             <label className="flex flex-col gap-2 text-sm font-medium">
-              <span className="flex items-center gap-2"><FontAwesomeIcon icon={faLock}/>{t('imagesToPdfPassword')}</span>
+              <span className="flex items-center gap-2"><FontAwesomeIcon icon={faLock}/>{t('password')}</span>
               <input type="password" maxLength={32} autoComplete="new-password" value={password} disabled={running}
                 onChange={(event) => { setPassword(event.target.value); resetResult(); }}
-                placeholder={t('imagesToPdfPasswordPlaceholder')}
+                placeholder={t('passwordPlaceholder')}
                 className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 disabled:opacity-50"/>
-              <span className="text-xs font-normal text-zinc-500">{t('imagesToPdfPasswordHint')}</span>
+              <span className="text-xs font-normal text-zinc-500">{t('passwordHint')}</span>
             </label>
           </div>
         </AnchoredPopover>
@@ -434,7 +434,7 @@ export function ImagesToPdfScreen() {
           disabled={!canCreate || invalidCustomSize}
           className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40">
           <FontAwesomeIcon icon={faFilePdf} aria-hidden="true"/>
-          {running ? t('imagesToPdfRunning') : t('imagesToPdfAction')}
+          {running ? t('running') : t('action')}
         </button>
       </div>
     </StickyActionBar>

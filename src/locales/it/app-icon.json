@@ -1,14 +1,14 @@
 {
-  "appIconDescription": "Genera icone pronte per desktop, dispositivi Apple, Android e web.",
-  "appIconUnsupported": "Scegli un file SVG, PNG, JPG o WebP.",
-  "appIconSquareError": "L’immagine deve essere quadrata (rapporto 1:1).",
-  "appIconResolutionError": "Risoluzione insufficiente: servono almeno 512×512 px.",
-  "appIconRasterError": "Impossibile convertire l’SVG in immagine PNG.",
-  "appIconProcessing": "Elaborazione delle icone…",
-  "appIconVector": "SVG vettoriale · scalabile",
-  "appIconIdealWarning": "Risoluzione valida; per una qualità ottimale è consigliato almeno 1024×1024 px.",
-  "appIconPlatforms": "Piattaforme di esportazione",
-  "appIconChooseOutput": "Scegli cartella di destinazione",
-  "appIconCreate": "Crea AppIcon",
-  "appIconComplete": "Pacchetti creati"
+  "description": "Genera icone pronte per desktop, dispositivi Apple, Android e web.",
+  "unsupported": "Scegli un file SVG, PNG, JPG o WebP.",
+  "squareError": "L’immagine deve essere quadrata (rapporto 1:1).",
+  "resolutionError": "Risoluzione insufficiente: servono almeno 512×512 px.",
+  "rasterError": "Impossibile convertire l’SVG in immagine PNG.",
+  "processing": "Elaborazione delle icone…",
+  "vector": "SVG vettoriale · scalabile",
+  "idealWarning": "Risoluzione valida; per una qualità ottimale è consigliato almeno 1024×1024 px.",
+  "platforms": "Piattaforme di esportazione",
+  "chooseOutput": "Scegli cartella di destinazione",
+  "create": "Crea AppIcon",
+  "complete": "Pacchetti creati"
 }

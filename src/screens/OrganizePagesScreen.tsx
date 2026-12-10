@@ -83,7 +83,7 @@ export function OrganizePagesScreen() {
     const removing = new Set(pageNumbers);
     const remaining = pages.filter(({originalPage}) => !removing.has(originalPage));
     if (!remaining.length && pages.length) {
-      setError(t('organizePagesKeepOne'));
+      setError(t('keepOne'));
       setContextMenu(null);
       return;
     }
@@ -249,13 +249,13 @@ export function OrganizePagesScreen() {
   return <>
     <header className="mb-8">
       <h1 className="text-xl font-bold tracking-tight">{t('organizePagesTitle')}</h1>
-      <p className="text-sm text-zinc-500">{t('organizePagesDescription')}</p>
+      <p className="text-sm text-zinc-500">{t('description')}</p>
     </header>
     <DropZone
       onFiles={addPdfs}
       allowedExtensions={pdfExtensions}
-      title={t('organizePagesDropTitle')}
-      description={t('organizePagesDropDescription')}
+      title={t('dropTitle')}
+      description={t('dropDescription')}
     />
 
     {pdfPath && <section className="mt-6">
@@ -263,22 +263,22 @@ export function OrganizePagesScreen() {
         <div className="min-w-0">
           <TooltipText as="p" className="truncate text-sm text-zinc-400">{basename(pdfPath)}</TooltipText>
           {!loading && pages.length > 0 && <p className="text-xs text-zinc-500">
-            {t('organizePagesCount', {count: pages.length})}
+            {t('count', {count: pages.length})}
           </p>}
-          <p className="text-xs text-zinc-500">{t('organizePagesHint')}</p>
+          <p className="text-xs text-zinc-500">{t('hint')}</p>
         </div>
         <div className="flex gap-2">
           <button type="button" disabled={!selectedPages.length || busy} onClick={() => removePages(selectedPages)}
             className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 disabled:opacity-40">
-            {t('organizePagesRemove')}
+            {t('remove')}
           </button>
           <button type="button" disabled={!pages.length || busy} onClick={() => void save()}
             className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40 text-white!">
-            {saving ? t('organizePagesSaving') : t('organizePagesSave')}
+            {saving ? t('saving') : t('save')}
           </button>
         </div>
       </ActionBar>
-      {loading && <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-400">{t('organizePagesLoading')}</div>}
+      {loading && <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-400">{t('loading')}</div>}
       {!loading && pages.length > 0 && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {pages.map((page, index) => <article key={page.originalPage}
           data-page-index={index}
@@ -293,31 +293,31 @@ export function OrganizePagesScreen() {
           className={`relative overflow-hidden rounded-xl border select-none transition duration-150 ${draggingPage === page.originalPage ? 'opacity-40 scale-[0.98]' : ''} ${dropPosition === index && draggingPage !== page.originalPage ? 'z-10 scale-[1.02] border-violet-300 ring-2 ring-violet-500 shadow-lg shadow-violet-500/20' : selectedPages.includes(page.originalPage) ? 'border-violet-500 bg-violet-950/30' : 'border-zinc-800 bg-zinc-900/60'}`}>
           {dropPosition === index && draggingPage !== page.originalPage && <div
             className="pointer-events-none absolute inset-x-2 top-2 z-10 rounded-md border border-violet-300/60 bg-violet-950/95 px-2 py-1 text-center text-xs font-semibold text-violet-100 shadow">
-            {t('organizePagesMoveToPosition', {position: index + 1})}
+            {t('moveToPosition', {position: index + 1})}
           </div>}
           <button type="button" data-page-preview onClick={() => void openPreview(page)} disabled={busy}
             className="block w-full cursor-zoom-in bg-zinc-800 p-2 disabled:cursor-wait"
-            aria-label={t('organizePagesPreview', {page: page.originalPage})}>
-            <img src={page.dataUrl} alt={t('organizePagesPageAlt', {page: page.originalPage})} draggable={false}
+            aria-label={t('preview', {page: page.originalPage})}>
+            <img src={page.dataUrl} alt={t('pageAlt', {page: page.originalPage})} draggable={false}
               className="mx-auto h-40 w-full object-contain"/>
           </button>
           <div className="flex items-center gap-2 p-2">
-            <input type="checkbox" aria-label={t('organizePagesSelect', {page: page.originalPage})}
+            <input type="checkbox" aria-label={t('select', {page: page.originalPage})}
               checked={selectedPages.includes(page.originalPage)} disabled={busy}
               onChange={() => setSelectedPages((current) => current.includes(page.originalPage)
                 ? current.filter((value) => value !== page.originalPage)
                 : [...current, page.originalPage])}
               className="accent-violet-500"/>
-            <button type="button" data-page-drag-handle aria-label={t('organizePagesDragPage', {page: page.originalPage})}
+            <button type="button" data-page-drag-handle aria-label={t('dragPage', {page: page.originalPage})}
               disabled={busy}
               className="cursor-grab touch-none text-zinc-500 active:cursor-grabbing disabled:cursor-not-allowed"
-              title={t('organizePagesDragPage', {page: page.originalPage})}>
+              title={t('dragPage', {page: page.originalPage})}>
               <FontAwesomeIcon icon={faGripVertical}/>
             </button>
             <TooltipText as="span" className="min-w-0 flex-1 truncate text-sm text-zinc-300">
-              {t('organizePagesPageNumber', {page: index + 1, original: page.originalPage})}
+              {t('pageNumber', {page: index + 1, original: page.originalPage})}
             </TooltipText>
-            <button type="button" aria-label={t('organizePagesRemovePage', {page: page.originalPage})}
+            <button type="button" aria-label={t('removePage', {page: page.originalPage})}
               disabled={busy || pages.length === 1}
               onClick={() => removePages([page.originalPage])}
               className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-red-950/60 hover:text-red-300 disabled:opacity-30">
@@ -329,7 +329,7 @@ export function OrganizePagesScreen() {
     </section>}
 
     {(saving || outputPath) && <section className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4" aria-live="polite">
-      <p className="text-sm">{saving ? t('organizePagesSaving') : t('organizePagesSaved')}</p>
+      <p className="text-sm">{saving ? t('saving') : t('saved')}</p>
       {outputPath && <>
         <p className="mt-2 break-all text-xs text-zinc-400">{outputPath}</p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -349,13 +349,13 @@ export function OrganizePagesScreen() {
       <button type="button" role="menuitem" disabled={busy || pages.length === 1}
         onClick={() => removePages(selectedPages.includes(contextMenu.page) ? selectedPages : [contextMenu.page])}
         className="block w-full rounded px-3 py-2 text-left text-sm text-zinc-200 hover:bg-zinc-800 disabled:opacity-40">
-        {t('organizePagesRemove')}
+        {t('remove')}
       </button>
     </div>}
 
     {preview && <div role="presentation" onClick={() => setPreview(null)}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6">
-      <section role="dialog" aria-modal="true" aria-label={t('organizePagesPreview', {page: preview.page.originalPage})}
+      <section role="dialog" aria-modal="true" aria-label={t('preview', {page: preview.page.originalPage})}
         onClick={(event) => event.stopPropagation()}
         className="relative flex max-h-full max-w-full flex-col items-center rounded-xl border border-zinc-700 bg-zinc-900 p-4">
         <button type="button" onClick={() => setPreview(null)} aria-label={t('close')}
@@ -363,14 +363,14 @@ export function OrganizePagesScreen() {
           <FontAwesomeIcon icon={faXmark}/>
         </button>
         <p className="mb-3 pr-10 text-sm text-zinc-300">
-          {t('organizePagesPageNumber', {page: pages.findIndex(({originalPage}) => originalPage === preview.page.originalPage) + 1, original: preview.page.originalPage})}
+          {t('pageNumber', {page: pages.findIndex(({originalPage}) => originalPage === preview.page.originalPage) + 1, original: preview.page.originalPage})}
         </p>
         {preview.dataUrl
-          ? <img src={preview.dataUrl} alt={t('organizePagesPageAlt', {page: preview.page.originalPage})}
+          ? <img src={preview.dataUrl} alt={t('pageAlt', {page: preview.page.originalPage})}
             className="max-h-[calc(100vh-9rem)] max-w-full object-contain"/>
           : preview.error
             ? <p role="alert" className="p-8 text-sm text-red-300">{preview.error}</p>
-            : <p className="p-8 text-sm text-zinc-400">{t('organizePagesPreviewLoading')}</p>}
+            : <p className="p-8 text-sm text-zinc-400">{t('previewLoading')}</p>}
       </section>
     </div>}
   </>;

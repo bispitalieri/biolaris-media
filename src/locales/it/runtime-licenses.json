@@ -1,11 +1,11 @@
 {
-  "runtimeLicensesName": "Nome",
-  "runtimeLicensesAuthor": "Autore",
-  "runtimeLicensesLicense": "Licenza",
-  "runtimeLicensesLoading": "Caricamento delle informazioni sulle licenze…",
-  "runtimeLicensesLoadError": "Le informazioni sulle licenze runtime non sono disponibili.",
-  "runtimeLicensesEmpty": "Nessuna licenza disponibile per questa piattaforma.",
-  "runtimeLicensesClose": "Chiudi le informazioni sulle licenze",
-  "runtimeLicensesShowDependencies": "Mostra dipendenze",
-  "runtimeLicensesHideDependencies": "Nascondi dipendenze"
+  "name": "Nome",
+  "author": "Autore",
+  "license": "Licenza",
+  "loading": "Caricamento delle informazioni sulle licenze…",
+  "loadError": "Le informazioni sulle licenze runtime non sono disponibili.",
+  "empty": "Nessuna licenza disponibile per questa piattaforma.",
+  "close": "Chiudi le informazioni sulle licenze",
+  "showDependencies": "Mostra dipendenze",
+  "hideDependencies": "Nascondi dipendenze"
 }

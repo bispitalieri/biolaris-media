@@ -77,18 +77,18 @@ export function RuntimeLicensesScreen() {
       <main className="min-h-0 flex-1 overflow-auto">
         <div className="px-5 pb-5">
           {loading ? (
-            <p className="py-8 pt-5 text-center text-sm text-zinc-400" role="status">{t('runtimeLicensesLoading')}</p>
+            <p className="py-8 pt-5 text-center text-sm text-zinc-400" role="status">{t('loading')}</p>
           ) : loadError ? (
-            <p className="py-8 pt-5 text-center text-sm text-red-300" role="alert">{t('runtimeLicensesLoadError')}</p>
+            <p className="py-8 pt-5 text-center text-sm text-red-300" role="alert">{t('loadError')}</p>
           ) : entries.length === 0 ? (
-            <p className="py-8 pt-5 text-center text-sm text-zinc-400">{t('runtimeLicensesEmpty')}</p>
+            <p className="py-8 pt-5 text-center text-sm text-zinc-400">{t('empty')}</p>
           ) : (
             <table className="w-full min-w-[640px] border-separate border-spacing-0 text-left text-sm">
               <thead className="text-xs uppercase tracking-wide text-zinc-400">
                 <tr>
-                  <th scope="col" className="sticky top-0 z-10 border-b border-zinc-700 bg-zinc-950 px-3 py-3">{t('runtimeLicensesName')}</th>
-                  <th scope="col" className="sticky top-0 z-10 border-b border-zinc-700 bg-zinc-950 px-3 py-3">{t('runtimeLicensesAuthor')}</th>
-                  <th scope="col" className="sticky top-0 z-10 border-b border-zinc-700 bg-zinc-950 px-3 py-3">{t('runtimeLicensesLicense')}</th>
+                  <th scope="col" className="sticky top-0 z-10 border-b border-zinc-700 bg-zinc-950 px-3 py-3">{t('name')}</th>
+                  <th scope="col" className="sticky top-0 z-10 border-b border-zinc-700 bg-zinc-950 px-3 py-3">{t('author')}</th>
+                  <th scope="col" className="sticky top-0 z-10 border-b border-zinc-700 bg-zinc-950 px-3 py-3">{t('license')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -105,7 +105,7 @@ export function RuntimeLicensesScreen() {
                           <button
                             type="button"
                             aria-expanded={expandedDependencies.has(entry)}
-                            aria-label={`${t(expandedDependencies.has(entry) ? 'runtimeLicensesHideDependencies' : 'runtimeLicensesShowDependencies')}: ${entry.name}`}
+                            aria-label={`${t(expandedDependencies.has(entry) ? 'hideDependencies' : 'showDependencies')}: ${entry.name}`}
                             onClick={() => setExpandedDependencies((previous) => {
                               const next = new Set(previous);
                               if (next.has(entry)) next.delete(entry);

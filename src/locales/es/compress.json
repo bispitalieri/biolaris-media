@@ -1,6 +1,6 @@
 {
-  "compressDescription": "Comprime archivos para reducir su tamaño",
-  "compressFile": "Comprimir",
-  "compressSelected": "Comprimir seleccionados ({{count}})",
+  "description": "Comprime archivos para reducir su tamaño",
+  "file": "Comprimir",
+  "selected": "Comprimir seleccionados ({{count}})",
   "compressionQualityFor": "Calidad de compresión para {{name}}"
 }

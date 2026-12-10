@@ -1,11 +1,11 @@
 {
-  "cropDescription": "Seleziona un'area dell'immagine e salvala come nuovo file.",
-  "cropUnsupportedImage": "Scegli un'immagine JPG, PNG, WebP, AVIF, GIF, BMP o SVG.",
-  "cropRatio": "Proporzioni",
-  "cropRatioFree": "Libere",
-  "cropSelection": "Selezione",
-  "cropDragHint": "Trascina sull'immagine per selezionare l'area da ritagliare.",
-  "cropReset": "Azzera",
-  "cropSave": "Salva ritaglio",
-  "cropSaved": "Immagine salvata"
+  "description": "Seleziona un'area dell'immagine e salvala come nuovo file.",
+  "unsupportedImage": "Scegli un'immagine JPG, PNG, WebP, AVIF, GIF, BMP o SVG.",
+  "ratio": "Proporzioni",
+  "ratioFree": "Libere",
+  "selection": "Selezione",
+  "dragHint": "Trascina sull'immagine per selezionare l'area da ritagliare.",
+  "reset": "Azzera",
+  "save": "Salva ritaglio",
+  "saved": "Immagine salvata"
 }

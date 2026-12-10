@@ -45,7 +45,7 @@ describe('ConvertScreen and CompressScreen', () => {
   it('adds every selected file to the conversion queue', () => {
     render(<ConvertScreen/>);
 
-    expect(screen.getByText(/convertDescription/)).toHaveTextContent(/concurrentProcesses/);
+    expect(screen.getByText(/description/)).toHaveTextContent(/concurrentProcesses/);
     fireEvent.click(screen.getByRole('button', {name: 'Select files'}));
 
     expect(screen.getByText('first.jpg')).toBeInTheDocument();
@@ -55,7 +55,7 @@ describe('ConvertScreen and CompressScreen', () => {
   it('adds every selected file to the compression queue', () => {
     render(<CompressScreen/>);
 
-    expect(screen.getByText(/compressDescription/)).toHaveTextContent(/concurrentProcesses/);
+    expect(screen.getByText(/description/)).toHaveTextContent(/concurrentProcesses/);
     fireEvent.click(screen.getByRole('button', {name: 'Select files'}));
 
     expect(screen.getByText('first.jpg')).toBeInTheDocument();

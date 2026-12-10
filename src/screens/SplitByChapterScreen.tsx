@@ -89,7 +89,7 @@ export function SplitByChapterScreen() {
           await audio.play();
           setPlayingChapter(chapter.index);
         } catch (reason) {
-          setPreviewError(t('splitByChapterPreviewError', {error: String(reason)}));
+          setPreviewError(t('previewError', {error: String(reason)}));
         }
       } else {
         audio.pause();
@@ -119,7 +119,7 @@ export function SplitByChapterScreen() {
           };
           const onError = () => {
             cleanup();
-            reject(new Error(t('splitByChapterPreviewUnsupported')));
+            reject(new Error(t('previewUnsupported')));
           };
           audio.addEventListener('loadedmetadata', onLoaded);
           audio.addEventListener('error', onError);
@@ -136,7 +136,7 @@ export function SplitByChapterScreen() {
       if (request === previewRequest.current) {
         previewRange.current = null;
         setPlayingChapter(null);
-        setPreviewError(t('splitByChapterPreviewError', {error: String(reason)}));
+        setPreviewError(t('previewError', {error: String(reason)}));
       }
     } finally {
       if (request === previewRequest.current) setLoadingChapter(null);
@@ -209,7 +209,7 @@ export function SplitByChapterScreen() {
       if (currentRequest !== requestId.current) return;
       const message = String(reason);
       setError(message.toLowerCase().includes('nessun capitolo')
-        ? t('splitByChapterNoChapters')
+        ? t('noChapters')
         : message);
       setLoading(false);
       setStatus('failed');
@@ -245,13 +245,13 @@ export function SplitByChapterScreen() {
   return <>
     <header className="mb-8">
       <h1 className="text-xl font-bold tracking-tight">{t('splitByChapterTitle')}</h1>
-      <p className="text-sm text-zinc-500">{t('splitByChapterDescription')}</p>
+      <p className="text-sm text-zinc-500">{t('description')}</p>
     </header>
     <DropZone
       onFiles={selectFiles}
       allowedExtensions={supportedExtensions}
-      title={t('splitByChapterDropTitle')}
-      description={t('splitByChapterDropDescription')}
+      title={t('dropTitle')}
+      description={t('dropDescription')}
     />
 
     {selection && <section className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4">
@@ -266,17 +266,17 @@ export function SplitByChapterScreen() {
       </div>
     </section>}
 
-    {loading && <p className="mt-5 rounded-lg border border-zinc-800 bg-zinc-900/50 px-4 py-3 text-sm text-zinc-300" aria-live="polite">{t('splitByChapterLoading')}</p>}
+    {loading && <p className="mt-5 rounded-lg border border-zinc-800 bg-zinc-900/50 px-4 py-3 text-sm text-zinc-300" aria-live="polite">{t('loading')}</p>}
 
     {(running || status === 'completed') && <section className="mt-5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4" aria-live="polite">
       <div className="flex justify-between text-sm">
-        <span>{running ? t('splitByChapterRunning') : t('statusCompleted')}</span>
+        <span>{running ? t('running') : t('statusCompleted')}</span>
         <span className="text-zinc-400">{progress}%</span>
       </div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-800">
         <div className="h-full rounded-full bg-violet-500 transition-all" style={{width: `${progress}%`}}/>
       </div>
-      {outputDirectory && <p className="mt-3 break-all text-xs text-zinc-400">{t('splitByChapterOutput')}: {outputDirectory}</p>}
+      {outputDirectory && <p className="mt-3 break-all text-xs text-zinc-400">{t('output')}: {outputDirectory}</p>}
     </section>}
     {openError && <p role="alert" className="mt-3 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{openError}</p>}
     {error && <p role="alert" className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>}
@@ -287,8 +287,8 @@ export function SplitByChapterScreen() {
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-zinc-800 text-sm text-zinc-400">{index + 1}</span>
           <div className="min-w-0 flex-1"><TooltipText as="p" className="truncate text-sm font-medium">{chapter.title}</TooltipText><p className="text-xs text-zinc-500">{timestamp(chapter.start)} – {timestamp(chapter.end)}</p></div>
           <button type="button"
-                  aria-label={t(playingChapter === index ? 'splitByChapterPause' : 'splitByChapterPlay', {name: chapter.title})}
-                  title={t(playingChapter === index ? 'splitByChapterPause' : 'splitByChapterPlay', {name: chapter.title})}
+                  aria-label={t(playingChapter === index ? 'pause' : 'play', {name: chapter.title})}
+                  title={t(playingChapter === index ? 'pause' : 'play', {name: chapter.title})}
                   disabled={running || loading || loadingChapter === index}
                   onClick={() => void toggleChapterPreview({...chapter, index})}
                   className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-violet-300 transition hover:bg-violet-950/60 hover:text-violet-200 disabled:opacity-40">
@@ -317,8 +317,8 @@ export function SplitByChapterScreen() {
       <div className="min-w-0">
         <p className="truncate text-sm text-zinc-400">
           {selection?.name}
-          {info ? <span> · {t('splitByChapterCount', {count: info.chapters.length})}</span> : null}
-          {loading ? <span> · {t('splitByChapterLoading')}</span> : null}
+          {info ? <span> · {t('count', {count: info.chapters.length})}</span> : null}
+          {loading ? <span> · {t('loading')}</span> : null}
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -337,7 +337,7 @@ export function SplitByChapterScreen() {
         </button>
         <button type="button" disabled={!info?.chapters.length || running || loading} onClick={() => void split()}
           className="accent-fill rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40">
-          {running ? t('splitByChapterRunning') : t('splitByChapterAction')}
+          {running ? t('running') : t('action')}
         </button>
       </div>
     </StickyActionBar>
@@ -345,10 +345,10 @@ export function SplitByChapterScreen() {
       id="split-chapter-options" labelledBy="split-chapter-options-title">
       <h2 id="split-chapter-options-title" className="mb-4 text-sm font-semibold">{t('settings')}</h2>
       {info && <label className="flex flex-col gap-2 text-sm font-medium">
-        <span>{t('splitByChapterFormat')}</span>
+        <span>{t('format')}</span>
         <select value={format} disabled={running} onChange={(event) => setFormat(event.target.value as ChapterOutputFormat)}
           className="accent-focus w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-zinc-100 disabled:opacity-50">
-          <option value="original">{t('splitByChapterOriginal', {format: info.originalFormat.toUpperCase()})}</option>
+          <option value="original">{t('original', {format: info.originalFormat.toUpperCase()})}</option>
           {availableFormats.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}
         </select>
       </label>}
