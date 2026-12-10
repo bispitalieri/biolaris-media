@@ -37,6 +37,12 @@ const FILE_MENU_PDF: &[(&str, Option<&str>, &str, &str)] = &[
     ("app.menu.organize_pages", None, "nav-organize-pages", "/organize-pages"),
 ];
 
+const SUPPORTED_LOCALES: &[&str] = &["de", "en", "es", "fr", "it"];
+
+fn is_supported_locale(locale: &str) -> bool {
+  SUPPORTED_LOCALES.contains(&locale)
+}
+
 fn menu_label(id: &str) -> String {
   match id {
     "nav-convert" => crate::t!("app.menu.convert"),
@@ -61,6 +67,8 @@ fn menu_label(id: &str) -> String {
 fn build_native_menu<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> tauri::Result<Menu<R>> {
   let file_label = crate::t!("app.menu.file");
   let edit_label = crate::t!("app.menu.edit");
+  let view_label = crate::t!("app.menu.view");
+  let refresh_label = crate::t!("app.menu.refresh");
   let settings_label = crate::t!("app.menu.settings");
 
   // --- App menu (macOS: About, Services, Hide, Quit) ---
@@ -138,8 +146,8 @@ fn build_native_menu<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> tauri::Res
       .build()?;
 
   // --- Menu View ---
-  let view_menu = SubmenuBuilder::new(app, "View")
-      .item(&MenuItemBuilder::new("Refresh")
+  let view_menu = SubmenuBuilder::new(app, &view_label)
+      .item(&MenuItemBuilder::new(&refresh_label)
           .id("refresh")
           .accelerator("CmdOrCtrl+R")
           .build(app)?)
@@ -181,7 +189,7 @@ fn show_settings_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
 
   if let Err(error) =
     WebviewWindowBuilder::new(app, "settings", WebviewUrl::App("/?window=settings".into()))
-      .title("Biolaris Media — Settings")
+      .title(crate::t!("app.window.settings"))
       .inner_size(940.0, 780.0)
       .min_inner_size(800.0, 620.0)
       .decorations(false)
@@ -196,6 +204,21 @@ fn show_settings_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
 #[tauri::command]
 fn open_settings_window(app: tauri::AppHandle) {
   show_settings_window(&app);
+}
+
+#[tauri::command]
+fn set_backend_locale(app: tauri::AppHandle, locale: String) -> Result<(), String> {
+  if !is_supported_locale(&locale) {
+    return Err(crate::t!("app.error.unsupported_locale", locale = locale.as_str()));
+  }
+
+  rust_i18n::set_locale(&locale);
+  let menu = build_native_menu(&app)
+    .map_err(|error| crate::t!("app.error.menu_update", error = error.to_string()))?;
+  app
+    .set_menu(menu)
+    .map_err(|error| crate::t!("app.error.menu_update", error = error.to_string()))?;
+  Ok(())
 }
 
 #[tauri::command]
@@ -229,7 +252,7 @@ fn show_runtime_licenses_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) ->
   }
 
   WebviewWindowBuilder::new(app, "licenses", WebviewUrl::App("/licenses?window=licenses".into()))
-    .title("Biolaris Media — Runtime licenses")
+    .title(crate::t!("app.window.runtime_licenses"))
     .inner_size(900.0, 480.0)
     .min_inner_size(640.0, 380.0)
     .decorations(false)
@@ -336,6 +359,7 @@ pub fn run() {
       commands::runtime_licenses::get_runtime_licenses,
       available_parallelism,
       open_settings_window,
+      set_backend_locale,
       start_onboarding,
       open_runtime_licenses_window
     ])
@@ -384,5 +408,27 @@ pub fn run() {
       }
       std::process::exit(1);
     });
+}
+
+#[cfg(test)]
+mod tests {
+  use super::is_supported_locale;
+
+  #[test]
+  fn backend_accepts_the_frontend_locales_only() {
+    for locale in ["de", "en", "es", "fr", "it"] {
+      assert!(is_supported_locale(locale));
+    }
+    for locale in ["", "pt", "en-US"] {
+      assert!(!is_supported_locale(locale));
+    }
+  }
+
+  #[test]
+  fn native_menu_labels_are_translated_for_new_locales() {
+    assert_eq!(rust_i18n::t!("app.menu.convert", locale = "de").to_string(), "Konvertieren");
+    assert_eq!(rust_i18n::t!("app.menu.convert", locale = "es").to_string(), "Convertir");
+    assert_eq!(rust_i18n::t!("app.menu.convert", locale = "fr").to_string(), "Convertir");
+  }
 }
 

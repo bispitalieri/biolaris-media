@@ -40,7 +40,7 @@ tauri-plugin-os = "2"
 tauri-plugin-notification = "2"
 
 [package.metadata.i18n]
-available-locales = ["it", "en"]
+available-locales = ["de", "en", "es", "fr", "it"]
 default-locale = "en"
 load-path = "locales"
 

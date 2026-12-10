@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import i18n from 'i18next';
 import {initReactI18next} from 'react-i18next';
+import {invoke, isTauri} from '@tauri-apps/api/core';
 
 export type Language = string;
 
@@ -68,6 +69,13 @@ function getInitialLanguage(): Language {
   return 'en';
 }
 
+function syncBackendLocale(language: Language) {
+  if (!isTauri()) return;
+  void invoke('set_backend_locale', {locale: language}).catch((error: unknown) => {
+    console.error('Unable to synchronize the backend language:', error);
+  });
+}
+
 i18n.use(initReactI18next);
 const initialLanguage = getInitialLanguage();
 document.documentElement.lang = initialLanguage;
@@ -80,10 +88,12 @@ void i18n.init({
   interpolation: {escapeValue: false},
 }).then(() => {
   document.documentElement.lang = i18n.resolvedLanguage ?? 'en';
+  syncBackendLocale(i18n.resolvedLanguage ?? 'en');
 });
 
 i18n.on('languageChanged', (language) => {
   document.documentElement.lang = language;
+  syncBackendLocale(language);
   try {
     window.localStorage.setItem('biolaris-language', language);
   } catch {

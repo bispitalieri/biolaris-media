@@ -4,6 +4,8 @@ app:
     focus_settings: "Unable to focus Settings window: %{error}"
     open_settings: "Unable to open Settings window: %{error}"
     startup: "error starting Biolaris: %{error}"
+    unsupported_locale: "Unsupported language: %{locale}"
+    menu_update: "Unable to update the application menu: %{error}"
   crash:
     title: "Biolaris Media has crashed"
     message: "An unexpected error occurred.\n\nDetails:\n%{details}"
@@ -28,6 +30,11 @@ app:
     split_pdfs: "Split PDFs"
     organize_pages: "Organize Pages"
     settings: "Settings…"
+    view: "View"
+    refresh: "Refresh"
+  window:
+    settings: "Biolaris Media — Settings"
+    runtime_licenses: "Biolaris Media — Runtime licenses"
 
 paths:
   invalid_input: "Invalid input path: %{error}"

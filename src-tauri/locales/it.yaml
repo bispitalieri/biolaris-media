@@ -4,6 +4,8 @@ app:
     focus_settings: "Impossibile attivare la finestra Impostazioni: %{error}"
     open_settings: "Impossibile aprire la finestra Impostazioni: %{error}"
     startup: "errore durante l'avvio di Biolaris: %{error}"
+    unsupported_locale: "Lingua non supportata: %{locale}"
+    menu_update: "Impossibile aggiornare il menu dell'applicazione: %{error}"
   crash:
     title: "Biolaris Media è crashato"
     message: "Si è verificato un errore imprevisto.\n\nDettagli:\n%{details}"
@@ -28,6 +30,11 @@ app:
     split_pdfs: "Dividi PDF"
     organize_pages: "Organizza Pagine"
     settings: "Impostazioni…"
+    view: "Vista"
+    refresh: "Aggiorna"
+  window:
+    settings: "Biolaris Media — Impostazioni"
+    runtime_licenses: "Biolaris Media — Licenze runtime"
 
 paths:
   invalid_input: "Percorso input non valido: %{error}"
