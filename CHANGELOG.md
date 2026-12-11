@@ -1,14 +1,22 @@
-## [Unreleased]
+## [1.1.9] - 2026-12-11
 
 ### 🚀 Features
 
+- *(notifications)* Add notification inbox with toast history and job context
 - *(notifications)* Aggregate multi-file job progress into a single notification
 
+### ⚙️ Miscellaneous Tasks
+
+- *(release)* Bump version to 1.1.8
 ## [1.1.6] - 2026-12-10
 
 ### 🚀 Features
 
 - *(i18n)* Add German, Spanish, and French backend locales
+
+### ⚙️ Miscellaneous Tasks
+
+- Release v1.1.6
 ## [1.1.5] - 2026-12-10
 
 ### 🚜 Refactor
