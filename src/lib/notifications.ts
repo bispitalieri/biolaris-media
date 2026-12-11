@@ -17,19 +17,47 @@ export type AppNotification = {
 
 export const APP_NOTIFICATION_EVENT = 'biolaris:notification';
 export const APP_JOB_PROGRESS_EVENT = 'biolaris:job-progress';
+export const APP_NOTIFICATION_TARGET_EVENT = 'biolaris:notification-target';
+export const APP_NOTIFICATION_BATCH_SIZE_EVENT = 'biolaris:notification-batch-size';
 export const APP_NOTIFICATION_NAVIGATE_EVENT = 'biolaris:notification-navigate';
 let nextNotificationId = 0;
 export const createAppNotificationId = () => ++nextNotificationId;
+let nextNotificationBatchId = 0;
 
 export type NotificationTarget = {
   route: string;
   sourcePath?: string;
+  batchId?: string;
+  batchSize?: number;
 };
+
+export type NotificationBatch = {
+  id: string;
+  size: number;
+};
+
+export function createNotificationBatch(size: number): NotificationBatch {
+  return {id: `notification-batch-${++nextNotificationBatchId}`, size};
+}
+
+export function skipNotificationBatchJob(batch: NotificationBatch) {
+  batch.size = Math.max(0, batch.size - 1);
+  window.dispatchEvent(new CustomEvent(APP_NOTIFICATION_BATCH_SIZE_EVENT, {
+    detail: {batchId: batch.id, size: batch.size},
+  }));
+}
 
 const jobNotificationTargets = new Map<string, NotificationTarget>();
 
 export function registerJobNotificationTarget(jobId: string, target: NotificationTarget) {
-  jobNotificationTargets.set(jobId, {...jobNotificationTargets.get(jobId), ...target});
+  const previous = jobNotificationTargets.get(jobId);
+  const updated = {...previous, ...target};
+  jobNotificationTargets.set(jobId, updated);
+  if (previous?.batchId !== updated.batchId || previous?.batchSize !== updated.batchSize) {
+    window.dispatchEvent(new CustomEvent(APP_NOTIFICATION_TARGET_EVENT, {
+      detail: {jobId, target: updated},
+    }));
+  }
 }
 
 export function getJobNotificationTarget(jobId: string) {

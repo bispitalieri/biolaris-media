@@ -12,6 +12,7 @@
   "notificationInfoBody": "Biolaris Media dispose d'une nouvelle mise à jour.",
   "notificationPendingTitle": "Opération en cours",
   "notificationPendingBody": "Une opération multimédia est en cours.",
+  "notificationPendingProgress": "Progression totale : {{progress}} % ({{completed}}/{{total}})",
   "notificationBell": "Notifications",
   "notificationInboxTitle": "Notifications",
   "notificationEmpty": "Aucune notification",

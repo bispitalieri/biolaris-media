@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### 🚀 Features
+
+- *(notifications)* Aggregate multi-file job progress into a single notification
+
 ## [1.1.6] - 2026-12-10
 
 ### 🚀 Features

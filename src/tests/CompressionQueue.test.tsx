@@ -43,6 +43,7 @@ vi.mock('react-i18next', () => ({
 describe('CompressionQueue', () => {
   const onChange = vi.fn();
   const onCompress = vi.fn();
+  const onCompressMany = vi.fn();
   const onOpenOutput = vi.fn();
   const onOpenOutputDirectory = vi.fn();
   const onRemove = vi.fn();
@@ -65,6 +66,7 @@ describe('CompressionQueue', () => {
         items={items}
         onChange={onChange}
         onCompress={onCompress}
+        onCompressMany={onCompressMany}
         onOpenOutput={onOpenOutput}
         onOpenOutputDirectory={onOpenOutputDirectory}
         onRemove={onRemove}
@@ -98,9 +100,9 @@ describe('CompressionQueue', () => {
     const compressSelectedButton = screen.getByRole('button', {name: 'Compress selected (2)'});
     expect(compressSelectedButton).toHaveTextContent('Compress selected (2)');
     fireEvent.click(compressSelectedButton);
-    expect(onCompress).toHaveBeenCalledTimes(2);
-    expect(onCompress).toHaveBeenCalledWith(items[0]);
-    expect(onCompress).toHaveBeenCalledWith(items[1]);
+    expect(onCompressMany).toHaveBeenCalledOnce();
+    expect(onCompressMany).toHaveBeenCalledWith([items[0], items[1]]);
+    expect(onCompress).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('checkbox', {name: 'Deselect all'}));
     expect(screen.queryByText('3 selected')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', {name: 'Deselect all'})).not.toBeInTheDocument();

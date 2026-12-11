@@ -1,8 +1,9 @@
-import {createContext, useContext, useEffect, useRef, useState, type ReactNode} from 'react';
+import {createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faBell, faCheck, faCircleExclamation, faInfoCircle, faSpinner, faTriangleExclamation, faXmark} from '@fortawesome/free-solid-svg-icons';
+import {createPortal} from 'react-dom';
 import {useTranslation} from 'react-i18next';
-import {APP_JOB_PROGRESS_EVENT, APP_NOTIFICATION_EVENT, APP_NOTIFICATION_NAVIGATE_EVENT, clearJobNotificationTarget, createAppNotificationId, type AppNotification, type NotificationTarget} from '@/lib/notifications';
+import {APP_JOB_PROGRESS_EVENT, APP_NOTIFICATION_BATCH_SIZE_EVENT, APP_NOTIFICATION_EVENT, APP_NOTIFICATION_NAVIGATE_EVENT, APP_NOTIFICATION_TARGET_EVENT, clearJobNotificationTarget, createAppNotificationId, getJobNotificationTarget, type AppNotification, type NotificationTarget} from '@/lib/notifications';
 import type {JobUpdate} from '@/lib/media';
 
 const appearance = {
@@ -12,6 +13,13 @@ const appearance = {
   info: {icon: faInfoCircle, color: 'text-blue-300', border: 'border-blue-700/60'},
 } as const;
 const TOAST_DURATION = 1_500;
+
+type PendingBatch = {
+  id: string;
+  total: number;
+  jobs: Record<string, JobUpdate>;
+  notificationId: number;
+};
 
 type NotificationContextValue = {
   notifications: AppNotification[];
@@ -33,9 +41,12 @@ export function NotificationCenterProvider({children, route}: Readonly<{children
   const {t} = useTranslation('notification');
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [toasts, setToasts] = useState<AppNotification[]>([]);
+  const [pendingBatches, setPendingBatches] = useState<Record<string, PendingBatch>>({});
   const [unreadCount, setUnreadCount] = useState(0);
   const timers = useRef(new Map<number, number>());
   const notificationsRef = useRef(notifications);
+  const progressUpdates = useRef(new Map<string, JobUpdate>());
+  const batchSizes = useRef(new Map<string, number>());
   const translate = useRef(t);
   notificationsRef.current = notifications;
   translate.current = t;
@@ -46,12 +57,53 @@ export function NotificationCenterProvider({children, route}: Readonly<{children
     });
     setNotifications([]);
     setToasts([]);
+    setPendingBatches({});
     setUnreadCount(0);
+    progressUpdates.current.clear();
+    batchSizes.current.clear();
     timers.current.forEach((timeoutId) => window.clearTimeout(timeoutId));
     timers.current.clear();
   }, [route]);
 
   useEffect(() => {
+    const updatePendingBatch = (update: JobUpdate, target = getJobNotificationTarget(update.id)) => {
+      const batchId = target?.batchId ?? update.id;
+      const targetSize = target?.batchId
+        ? batchSizes.current.get(target.batchId) ?? target.batchSize ?? 1
+        : target?.batchSize ?? 1;
+      const total = Math.max(0, targetSize);
+      setPendingBatches((current) => {
+        const next = {...current};
+        const previousBatchId = Object.keys(next).find((key) => next[key]?.jobs[update.id]);
+        if (previousBatchId && previousBatchId !== batchId) {
+          const previousBatch = next[previousBatchId];
+          if (previousBatch) {
+            const previousJobs = {...previousBatch.jobs};
+            delete previousJobs[update.id];
+            if (Object.keys(previousJobs).length === 0) delete next[previousBatchId];
+            else next[previousBatchId] = {...previousBatch, jobs: previousJobs};
+          }
+        }
+
+        const batch = next[batchId];
+        if (!batch && update.status !== 'running' && total <= 1) return next;
+        const jobs = {...batch?.jobs, [update.id]: update};
+        const completedJobs = Object.values(jobs).filter((job) => job.status !== 'running').length;
+        const batchTotal = total || batch?.total || 0;
+        if (batchTotal === 0 || completedJobs >= batchTotal) {
+          delete next[batchId];
+          return next;
+        }
+        next[batchId] = {
+          id: batchId,
+          total: batchTotal,
+          jobs,
+          notificationId: batch?.notificationId ?? createAppNotificationId(),
+        };
+        return next;
+      });
+    };
+
     const dismissToast = (id: number) => {
       const timeoutId = timers.current.get(id);
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
@@ -85,33 +137,53 @@ export function NotificationCenterProvider({children, route}: Readonly<{children
 
     const handleJobProgress = (event: Event) => {
       const {detail: update} = event as CustomEvent<JobUpdate>;
-      if (update.status === 'running') {
-        setToasts((current) => {
-          const existing = current.find((notification) => notification.jobId === update.id);
-          if (existing) {
-            return current.map((notification) => notification.id === existing.id
-              ? {...notification, progress: update.progress}
-              : notification);
-          }
-          return [...current, {
-            id: createAppNotificationId(),
-            jobId: update.id,
-            kind: 'pending',
-            title: translate.current('notificationPendingTitle'),
-            body: translate.current('notificationPendingBody'),
-            progress: update.progress,
-          }];
-        });
-      } else {
-        setToasts((current) => current.filter((notification) => notification.jobId !== update.id));
+      const target = getJobNotificationTarget(update.id);
+      progressUpdates.current.set(update.id, update);
+      updatePendingBatch(update, target);
+      if (update.status !== 'running' && target?.batchId) {
+        progressUpdates.current.delete(update.id);
       }
+    };
+
+    const handleNotificationTarget = (event: Event) => {
+      const {detail} = event as CustomEvent<{jobId: string; target: NotificationTarget}>;
+      if (detail.target.batchId && detail.target.batchSize !== undefined) {
+        batchSizes.current.set(detail.target.batchId, detail.target.batchSize);
+      }
+      const update = progressUpdates.current.get(detail.jobId);
+      if (update) {
+        updatePendingBatch(update, detail.target);
+        if (update.status !== 'running' && detail.target.batchId) {
+          progressUpdates.current.delete(detail.jobId);
+        }
+      }
+    };
+
+    const handleBatchSize = (event: Event) => {
+      const {detail} = event as CustomEvent<{batchId: string; size: number}>;
+      batchSizes.current.set(detail.batchId, detail.size);
+      setPendingBatches((current) => {
+        const batch = current[detail.batchId];
+        if (!batch) return current;
+        const completedJobs = Object.values(batch.jobs).filter((job) => job.status !== 'running').length;
+        if (detail.size === 0 || completedJobs >= detail.size) {
+          const next = {...current};
+          delete next[detail.batchId];
+          return next;
+        }
+        return {...current, [detail.batchId]: {...batch, total: detail.size}};
+      });
     };
 
     window.addEventListener(APP_NOTIFICATION_EVENT, handleNotification);
     window.addEventListener(APP_JOB_PROGRESS_EVENT, handleJobProgress);
+    window.addEventListener(APP_NOTIFICATION_TARGET_EVENT, handleNotificationTarget);
+    window.addEventListener(APP_NOTIFICATION_BATCH_SIZE_EVENT, handleBatchSize);
     return () => {
       window.removeEventListener(APP_NOTIFICATION_EVENT, handleNotification);
       window.removeEventListener(APP_JOB_PROGRESS_EVENT, handleJobProgress);
+      window.removeEventListener(APP_NOTIFICATION_TARGET_EVENT, handleNotificationTarget);
+      window.removeEventListener(APP_NOTIFICATION_BATCH_SIZE_EVENT, handleBatchSize);
       timers.current.forEach((timeoutId) => window.clearTimeout(timeoutId));
       timers.current.clear();
     };
@@ -130,12 +202,28 @@ export function NotificationCenterProvider({children, route}: Readonly<{children
     setNotifications([]);
   };
   const markAsRead = () => setUnreadCount(0);
+  const pendingNotifications: AppNotification[] = Object.values(pendingBatches).map((batch) => {
+    const jobs = Object.values(batch.jobs);
+    const completed = jobs.filter((job) => job.status !== 'running').length;
+    const progress = Math.floor(jobs.reduce((sum, job) => {
+      return sum + (job.status === 'running' ? Math.min(job.progress, 100) : 100);
+    }, 0) / batch.total);
+    return {
+      id: batch.notificationId,
+      jobId: batch.id,
+      kind: 'pending',
+      title: t('notificationPendingTitle'),
+      body: t('notificationPendingProgress', {progress, completed, total: batch.total}),
+      progress,
+    };
+  });
+  const visibleToasts = [...pendingNotifications, ...toasts].sort((first, second) => first.id - second.id);
 
   return (
     <NotificationContext.Provider value={{notifications, unreadCount, markAsRead, dismissNotification, clearNotifications}}>
       {children}
-      <div className="pointer-events-none fixed right-2 bottom-20 z-50 flex w-[min(24rem,calc(100vw-2.5rem))] flex-col gap-3">
-        {toasts.map((notification) => {
+      <div className="pointer-events-none fixed top-12 right-5 z-50 flex w-[min(24rem,calc(100vw-2.5rem))] flex-col gap-3">
+        {visibleToasts.map((notification) => {
           const isPending = notification.kind === 'pending';
           const style = notification.kind === 'pending'
             ? {icon: faSpinner, color: 'text-blue-300', border: 'border-blue-700/60'}
@@ -149,20 +237,33 @@ export function NotificationCenterProvider({children, route}: Readonly<{children
               className={`pointer-events-auto flex min-w-0 items-center gap-3 rounded-xl border ${style.border} bg-zinc-900/95 px-3 py-2 text-zinc-100 shadow-xl backdrop-blur`}
             >
               <FontAwesomeIcon icon={style.icon} className={`${style.color} ${isPending ? 'animate-spin' : ''}`} aria-hidden="true" />
-              <p className="min-w-0 flex-1 truncate text-sm">
-                {isPending && notification.progress !== undefined && (
-                  <span className="font-semibold tabular-nums">{notification.progress}% · </span>
-                )}
-                <span className="font-semibold">{notification.title}</span>
-                {notification.body && ` · ${notification.body}`}
-              </p>
+              {isPending ? (
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold">{notification.title}</p>
+                  <p className="truncate text-xs text-zinc-300">{notification.body}</p>
+                </div>
+              ) : (
+                <p className="min-w-0 flex-1 truncate text-sm">
+                  <span className="font-semibold">{notification.title}</span>
+                  {notification.body && ` · ${notification.body}`}
+                </p>
+              )}
               <button
                 type="button"
                 onClick={() => {
                   const timeoutId = timers.current.get(notification.id);
                   if (timeoutId !== undefined) window.clearTimeout(timeoutId);
                   timers.current.delete(notification.id);
-                  setToasts((current) => current.filter((item) => item.id !== notification.id));
+                  const pendingBatchId = notification.kind === 'pending' ? notification.jobId : undefined;
+                  if (pendingBatchId) {
+                    setPendingBatches((current) => {
+                      const next = {...current};
+                      delete next[pendingBatchId];
+                      return next;
+                    });
+                  } else {
+                    setToasts((current) => current.filter((item) => item.id !== notification.id));
+                  }
                 }}
                 aria-label={t('notificationDismiss')}
                 className="shrink-0 rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
@@ -181,6 +282,54 @@ export function NotificationBell() {
   const {t} = useTranslation('notification');
   const {notifications, unreadCount, markAsRead, dismissNotification, clearNotifications} = useNotifications();
   const [isOpen, setIsOpen] = useState(false);
+  const [inboxPosition, setInboxPosition] = useState<{top: number; right: number} | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const bellRef = useRef<HTMLButtonElement>(null);
+  const inboxRef = useRef<HTMLElement>(null);
+
+  const updateInboxPosition = useCallback(() => {
+    const bounds = bellRef.current?.getBoundingClientRect();
+    if (!bounds) return;
+    setInboxPosition({
+      top: bounds.bottom + 4,
+      right: Math.max(8, window.innerWidth - bounds.right),
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!isOpen) {
+      setInboxPosition(null);
+      return;
+    }
+
+    updateInboxPosition();
+    window.addEventListener('resize', updateInboxPosition);
+    window.addEventListener('scroll', updateInboxPosition, true);
+    return () => {
+      window.removeEventListener('resize', updateInboxPosition);
+      window.removeEventListener('scroll', updateInboxPosition, true);
+    };
+  }, [isOpen, updateInboxPosition]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!(event.target instanceof Node)) return;
+      if (rootRef.current?.contains(event.target) || inboxRef.current?.contains(event.target)) return;
+      setIsOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
 
   const toggleOpen = () => {
     if (!isOpen) markAsRead();
@@ -196,8 +345,9 @@ export function NotificationBell() {
   };
 
   return (
-    <div className="relative flex h-full items-center">
+    <div ref={rootRef} className="relative flex h-full items-center">
       <button
+        ref={bellRef}
         type="button"
         aria-label={t('notificationBell')}
         aria-expanded={isOpen}
@@ -213,11 +363,13 @@ export function NotificationBell() {
           </span>
         )}
       </button>
-      {isOpen && (
+      {isOpen && inboxPosition && createPortal(
         <section
+          ref={inboxRef}
           id="notification-inbox"
           aria-label={t('notificationInboxTitle')}
-          className="absolute top-full right-0 z-50 mt-1 w-[min(22rem,calc(100vw-1rem))] rounded-xl border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 shadow-2xl"
+          style={{top: inboxPosition.top, right: inboxPosition.right}}
+          className="fixed z-[9999] right-0 max-h-[calc(100vh-3.5rem)] w-[min(22rem,calc(100vw-1rem))] overflow-y-auto rounded-xl border border-zinc-700 bg-zinc-900 p-3 text-zinc-100 shadow-2xl"
         >
           <header className="mb-2 flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold">{t('notificationInboxTitle')}</h2>
@@ -267,7 +419,8 @@ export function NotificationBell() {
               })}
             </ul>
           )}
-        </section>
+        </section>,
+        document.body,
       )}
     </div>
   );

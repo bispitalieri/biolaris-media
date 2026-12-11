@@ -21,6 +21,7 @@ type Props = {
   items: CompressionQueueItem[];
   onChange: (path: string, patch: Partial<CompressionQueueItem>) => void;
   onCompress: (item: CompressionQueueItem) => void;
+  onCompressMany: (items: CompressionQueueItem[]) => void;
   onOpenOutput: (path: string) => void;
   onOpenOutputDirectory: (path: string) => void;
   onRemove: (path: string) => void;
@@ -30,7 +31,7 @@ type Props = {
 
 const qualityOptions: CompressionQuality[] = [30, 40, 50, 60, 70];
 
-export function CompressionQueue({items, onChange, onCompress, onOpenOutput, onOpenOutputDirectory, onRemove, onRemoveCompleted, onClear}: Readonly<Props>) {
+export function CompressionQueue({items, onChange, onCompress, onCompressMany, onOpenOutput, onOpenOutputDirectory, onRemove, onRemoveCompleted, onClear}: Readonly<Props>) {
   const [selectedPaths, setSelectedPaths] = useState<string[]>([]);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
@@ -113,7 +114,7 @@ export function CompressionQueue({items, onChange, onCompress, onOpenOutput, onO
             </button>
             <button type="button" onClick={() => {
               setOptionsOpen(false);
-              readySelected.forEach((item) => onCompress(item));
+              onCompressMany(readySelected);
             }} aria-label={t('selected', {count: readySelected.length})} title={t('selected', {count: readySelected.length})}
               className="inline-flex items-center gap-2 rounded-lg accent-fill px-4 py-2 text-sm font-medium transition hover:brightness-110">
               <FontAwesomeIcon icon={faCompress} aria-hidden="true"/>

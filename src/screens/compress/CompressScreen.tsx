@@ -4,7 +4,7 @@ import {CompressionQueue, type CompressionQueueItem} from './components/Compress
 import {enqueueCompression, getParallelism, openOutputDirectory as openOutputDirectoryCommand, openOutputFile, type JobUpdate, subscribeToProgress} from '@/lib/media.ts';
 import {useTranslation} from 'react-i18next';
 import {useAppSettings} from '@/lib/settings.tsx';
-import {registerJobNotificationTarget} from '@/lib/notifications';
+import {createNotificationBatch, registerJobNotificationTarget, skipNotificationBatchJob, type NotificationBatch} from '@/lib/notifications';
 
 function basename(path: string) {
   return path.split(/[\\/]/).pop() || path;
@@ -80,7 +80,7 @@ export function CompressScreen() {
 
   const changeCompress = useCallback((path: string, patch: Partial<CompressionQueueItem>) => setCompressItems((all) => all.map((item) => item.path === path ? {...item, ...patch} : item)), []);
 
-  const compress = useCallback(async (item: CompressionQueueItem) => {
+  const compress = useCallback(async (item: CompressionQueueItem, batch?: NotificationBatch) => {
     try {
       const outputPath = outputForCompress(item.path);
       const id = await enqueueCompression({
@@ -91,7 +91,11 @@ export function CompressScreen() {
         autoRenameOutputs: settings.general.autoRenameOutputs
       });
 
-      registerJobNotificationTarget(id, {route: '/compress', sourcePath: item.path});
+      registerJobNotificationTarget(id, {
+        route: '/compress',
+        sourcePath: item.path,
+        ...(batch && {batchId: batch.id, batchSize: batch.size}),
+      });
       jobPathsRef.current = {...jobPathsRef.current, [id]: item.path};
       setJobPaths(jobPathsRef.current);
 
@@ -101,9 +105,17 @@ export function CompressScreen() {
         changeCompress(item.path, {status: early.status, progress: early.progress, error: early.error ?? undefined});
       } else changeCompress(item.path, {status: 'running', progress: 0, error: undefined});
     } catch (error) {
+      if (batch) skipNotificationBatchJob(batch);
       changeCompress(item.path, {status: 'failed', error: String(error)});
     }
   }, [changeCompress, settings.general.autoRenameOutputs]);
+
+  const compressMany = useCallback((batch: CompressionQueueItem[]) => {
+    const notificationBatch = createNotificationBatch(batch.length);
+    for (const item of batch) {
+      void compress(item, notificationBatch);
+    }
+  }, [compress]);
 
   const openOutput = useCallback(async (path: string) => {
     setOpenError(null);
@@ -147,6 +159,7 @@ export function CompressScreen() {
         items={compressItems}
         onChange={changeCompress}
         onCompress={compress}
+        onCompressMany={compressMany}
         onOpenOutput={(path) => void openOutput(path)}
         onOpenOutputDirectory={(path) => void openOutputDirectory(path)}
         onRemove={removeItemCompress}

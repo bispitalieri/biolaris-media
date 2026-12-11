@@ -3,7 +3,7 @@ import {DropZone} from '@/components/DropZone';
 import {ConversionQueue, type QueueItem} from '@/screens/convert/components/ConversionQueue';
 import {enqueueConversion, getParallelism, openOutputDirectory as openOutputDirectoryCommand, openOutputFile, type JobUpdate, type OutputFormat, subscribeToProgress, detectFileType} from '@/lib/media';
 import {getConfiguredFormat, getConfiguredQuality, useAppSettings} from '@/lib/settings';
-import {registerJobNotificationTarget} from '@/lib/notifications';
+import {createNotificationBatch, registerJobNotificationTarget, skipNotificationBatchJob, type NotificationBatch} from '@/lib/notifications';
 import {useTranslation} from 'react-i18next';
 
 function basename(path: string) {
@@ -85,7 +85,7 @@ export function ConvertScreen() {
 
   const changeConvert = useCallback((path: string, patch: Partial<QueueItem>) => setItems((all) => all.map((item) => item.path === path ? {...item, ...patch} : item)), []);
 
-  const convert = useCallback(async (item: QueueItem) => {
+  const convert = useCallback(async (item: QueueItem, batch?: NotificationBatch) => {
     try {
       const outputPath = outputForConvert(item.path, item.format);
       const id = await enqueueConversion({
@@ -97,7 +97,11 @@ export function ConvertScreen() {
         autoRenameOutputs: settings.general.autoRenameOutputs
       });
 
-      registerJobNotificationTarget(id, {route: '/convert', sourcePath: item.path});
+      registerJobNotificationTarget(id, {
+        route: '/convert',
+        sourcePath: item.path,
+        ...(batch && {batchId: batch.id, batchSize: batch.size}),
+      });
       jobPathsRef.current = {...jobPathsRef.current, [id]: item.path};
       setJobPaths(jobPathsRef.current);
 
@@ -107,15 +111,17 @@ export function ConvertScreen() {
         changeConvert(item.path, {status: early.status, progress: early.progress, error: early.error ?? undefined});
       } else changeConvert(item.path, {status: 'running', progress: 0, error: undefined});
     } catch (error) {
+      if (batch) skipNotificationBatchJob(batch);
       changeConvert(item.path, {status: 'failed', error: String(error)});
     }
   }, [changeConvert, settings.general.autoRenameOutputs]);
 
   const convertMany = useCallback((batch: QueueItem[]) => {
+    const notificationBatch = createNotificationBatch(batch.length);
     for (const item of batch) {
-      void convert(item);
+      void convert(item, notificationBatch);
     }
-  }, [changeConvert, convert]);
+  }, [convert]);
 
   const openOutput = useCallback(async (path: string) => {
     setOpenError(null);

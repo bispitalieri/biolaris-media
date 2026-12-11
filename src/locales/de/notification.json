@@ -12,6 +12,7 @@
   "notificationInfoBody": "Biolaris Media hat ein neues Update.",
   "notificationPendingTitle": "Vorgang läuft",
   "notificationPendingBody": "Ein Medienvorgang wird ausgeführt.",
+  "notificationPendingProgress": "Gesamtfortschritt: {{progress}} % ({{completed}}/{{total}})",
   "notificationBell": "Benachrichtigungen",
   "notificationInboxTitle": "Benachrichtigungen",
   "notificationEmpty": "Keine Benachrichtigungen",

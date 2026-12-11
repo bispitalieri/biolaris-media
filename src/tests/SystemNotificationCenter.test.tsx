@@ -83,6 +83,21 @@ describe('system notification center', () => {
     window.removeEventListener('biolaris:notification-navigate', navigateListener);
   });
 
+  it('keeps the inbox above scrolling content and closes it on outside pointer input', () => {
+    renderNotificationCenter();
+    const bell = screen.getByRole('button', {name: i18n.t('notification:notificationBell')});
+    fireEvent.click(bell);
+
+    const inbox = screen.getByRole('region', {name: i18n.t('notification:notificationInboxTitle')});
+    expect(inbox.parentElement).toBe(document.body);
+    expect(inbox).toHaveClass('fixed', 'z-[9999]');
+
+    fireEvent.pointerDown(inbox);
+    expect(bell).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.pointerDown(document.body);
+    expect(bell).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('shows a spinner and local time for running jobs until they finish', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 11, 10, 11, 47));
@@ -102,6 +117,68 @@ describe('system notification center', () => {
       }));
     });
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('shows one two-line pending toast with the weighted progress of a batch', () => {
+    renderNotificationCenter();
+    const batchId = 'multi-file-batch';
+    for (const id of ['job-a', 'job-b', 'job-c']) {
+      registerJobNotificationTarget(id, {route: '/convert', batchId, batchSize: 3});
+    }
+
+    const emitProgress = (id: string, status: 'running' | 'completed' | 'failed', progress: number) => {
+      window.dispatchEvent(new CustomEvent(APP_JOB_PROGRESS_EVENT, {
+        detail: {id, status, progress, outputPath: null, error: null},
+      }));
+    };
+
+    act(() => {
+      emitProgress('job-a', 'running', 40);
+      emitProgress('job-b', 'running', 80);
+    });
+
+    let pending = screen.getByRole('status');
+    expect(screen.getAllByRole('status')).toHaveLength(1);
+    expect(pending).toHaveTextContent('40%');
+    expect(pending.querySelectorAll('p')).toHaveLength(2);
+
+    act(() => {
+      emitProgress('job-a', 'completed', 100);
+      emitProgress('job-c', 'running', 60);
+    });
+    pending = screen.getByRole('status');
+    expect(screen.getAllByRole('status')).toHaveLength(1);
+    expect(pending).toHaveTextContent('80%');
+    expect(pending).toHaveTextContent('1/3');
+
+    act(() => {
+      emitProgress('job-b', 'completed', 100);
+      emitProgress('job-c', 'failed', 0);
+    });
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('stacks notifications top to bottom with the newest toast at the bottom', () => {
+    const {container} = renderNotificationCenter();
+    registerJobNotificationTarget('job-bottom', {
+      route: '/convert',
+      batchId: 'bottom-anchored-batch',
+      batchSize: 2,
+    });
+    act(() => {
+      window.dispatchEvent(new CustomEvent(APP_JOB_PROGRESS_EVENT, {
+        detail: {id: 'job-bottom', status: 'running', progress: 35, outputPath: null, error: null},
+      }));
+      emitNotification('success', 31, 'completed');
+    });
+
+    const stack = container.querySelector('.pointer-events-none.fixed');
+    const pendingToast = screen.getByRole('status', {name: /Overall progress/});
+    const successToast = screen.getByRole('status', {name: /success title/});
+    expect(stack).toHaveClass('top-12');
+    expect(stack).not.toHaveClass('bottom-20');
+    expect(stack?.firstElementChild).toBe(pendingToast);
+    expect(stack?.lastElementChild).toBe(successToast);
   });
 
   it('clears toast and inbox notifications when the route changes', () => {
