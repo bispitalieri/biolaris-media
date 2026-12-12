@@ -10,10 +10,11 @@ import {
   enqueueSplitPdfs,
   openOutputDirectory,
   probePdfFile,
-  subscribeToProgress,
   type JobUpdate,
   type PdfFileInfo,
 } from '../lib/media';
+import {getBasename} from '@/lib/fileUtils';
+import {useJobProgress} from '@/hooks/useJobProgress';
 
 type PdfStatus = 'checking' | 'ready' | 'locked' | 'invalid';
 type PdfFile = {
@@ -25,7 +26,6 @@ type PdfFile = {
 };
 type JobStatus = 'ready' | 'running' | 'completed' | 'failed';
 const pdfExtensions = ['pdf'];
-const basename = (path: string) => path.split(/[\\/]/).pop() || path;
 
 export function SplitPdfsScreen() {
   const {t} = useTranslation('split-pdfs');
@@ -37,9 +37,8 @@ export function SplitPdfsScreen() {
   const [outputDirectory, setOutputDirectory] = useState<string | null>(null);
   const [openError, setOpenError] = useState<string | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
-  const jobId = useRef<string | null>(null);
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
-  const pending = useRef<Record<string, JobUpdate>>({});
+  const {registerJob, clearJobs} = useJobProgress();
   const running = status === 'running';
   const lockedFiles = files.filter((file) => file.status === 'locked');
   const invalidFiles = files.filter((file) => file.status === 'invalid');
@@ -59,31 +58,13 @@ export function SplitPdfsScreen() {
     if (update.outputPath) setOutputDirectory(update.outputPath);
   }, []);
 
-  useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    let active = true;
-    subscribeToProgress((update) => {
-      if (update.id !== jobId.current) {
-        pending.current[update.id] = update;
-        return;
-      }
-      applyUpdate(update);
-    }).then((fn) => {
-      if (active) unlisten = fn;
-      else fn();
-    }).catch(console.error);
-    return () => {
-      active = false;
-      unlisten?.();
-    };
-  }, [applyUpdate]);
 
   const addPdfs = useCallback((paths: string[]) => {
     const existing = new Set(files.map(({path}) => path));
     const additions = paths.flatMap((path) => {
       if (existing.has(path)) return [];
       existing.add(path);
-      return [{path, name: basename(path), status: 'checking' as const}];
+      return [{path, name: getBasename(path), status: 'checking' as const}];
     });
     if (!additions.length) return;
     setFiles((current) => [...current, ...additions.filter(({path}) => !current.some((file) => file.path === path))]);
@@ -112,15 +93,10 @@ export function SplitPdfsScreen() {
     setProgress(0);
     setError(null);
     setOutputDirectory(null);
-    jobId.current = null;
+    clearJobs();
     try {
       const id = await enqueueSplitPdfs(files.map(({path}) => path), pageRanges);
-      jobId.current = id;
-      if (pending.current[id]) {
-        const early = pending.current[id];
-        delete pending.current[id];
-        applyUpdate(early);
-      }
+      registerJob(id, applyUpdate);
     } catch (reason) {
       setStatus('failed');
       setError(String(reason));

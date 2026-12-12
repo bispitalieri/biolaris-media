@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {getCurrentWebview} from '@tauri-apps/api/webview';
 import {open} from '@tauri-apps/plugin-dialog'
 import {useTranslation} from 'react-i18next';
+import {getFileExtension} from '@/lib/fileUtils';
 
 type Props = {
   onFiles: (paths: string[]) => void;
@@ -25,12 +26,14 @@ const audioExtensionSet = new Set(audioExtensions);
 
 function pathsForDrop(paths: string[], imageOnly: boolean, videoOnly: boolean, audioOnly: boolean, multiple: boolean, allowedExtensions?: string[]) {
   const allowedSet = allowedExtensions ? new Set(allowedExtensions.map(e => e.toLowerCase())) : null;
-  const filteredPaths = allowedSet
-    ? paths.filter((path) => allowedSet.has(path.split('.').pop()?.toLowerCase() || ''))
-    : imageOnly
-    ? paths.filter((path) => imageExtensionSet.has(path.split('.').pop()?.toLowerCase() || ''))
-    : videoOnly ? paths.filter((path) => videoExtensionSet.has(path.split('.').pop()?.toLowerCase() || ''))
-      : audioOnly ? paths.filter((path) => audioExtensionSet.has(path.split('.').pop()?.toLowerCase() || '')) : paths;
+  const filteredPaths = paths.filter((path) => {
+    const extension = getFileExtension(path);
+    if (allowedSet) return allowedSet.has(extension);
+    if (imageOnly) return imageExtensionSet.has(extension);
+    if (videoOnly) return videoExtensionSet.has(extension);
+    if (audioOnly) return audioExtensionSet.has(extension);
+    return true;
+  });
   return multiple ? filteredPaths : filteredPaths.slice(0, 1);
 }
 

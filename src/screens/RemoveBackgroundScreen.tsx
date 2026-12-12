@@ -6,6 +6,7 @@ import {DropZone} from '../components/DropZone';
 import {ActionBar} from '../components/ActionBar';
 import {detectFileType, openOutputDirectory, openOutputFile, saveBackgroundRemovedPng} from '../lib/media';
 import {notifySystem} from '../lib/notifications';
+import {getBasename, getFileExtension, removeFileExtension} from '@/lib/fileUtils';
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import wasmFactoryUrl from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
 
@@ -17,9 +18,7 @@ const modelId = 'studioludens/birefnet-lite-512';
 const modelRevision = '962e67969ec6acec9c19fab76acee4f5e22e990c';
 let segmenterPromise: ReturnType<typeof createSegmenter> | null = null;
 const supported = new Set(['jpg', 'jpeg', 'png', 'webp']);
-const extension = (path: string) => path.match(/\.([^./\\]+)$/)?.[1]?.toLowerCase() || '';
-const basename = (path: string) => path.split(/[\\/]/).pop() || path;
-const outputFor = (path: string) => `${path.replace(/\.[^./\\]*$/, '')}-no-background.png`;
+const outputFor = (path: string) => `${removeFileExtension(path)}-no-background.png`;
 const mimeFor = (ext: string) => ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : `image/${ext}`;
 
 async function checkNetwork(): Promise<boolean> {
@@ -141,14 +140,14 @@ export function RemoveBackgroundScreen() {
   const loadImage = useCallback(async (path: string) => {
     setLoading(true); setError(''); setOpenError(''); setOutputPath(''); setResultUrl(''); setStatus('ready'); setProgress(0);
     try {
-      const ext = extension(path);
+      const ext = getFileExtension(path);
       if (detectFileType(path) !== 'image' || !supported.has(ext)) {
         setError(t('unsupported'));
         return;
       }
       const bytes = await readFile(path);
       const url = URL.createObjectURL(new Blob([bytes as BlobPart], {type:mimeFor(ext)}));
-      setImage({path, name:basename(path), url, width:0, height:0});
+      setImage({path, name:getBasename(path), url, width:0, height:0});
     } catch (reason) { setError(t('cropPreviewError', {error:String(reason)})); }
     finally { setLoading(false); }
   }, [t]);
@@ -157,7 +156,7 @@ export function RemoveBackgroundScreen() {
     if (busy || loading) return;
     const path = paths[0];
     if (!path) return;
-    if (detectFileType(path) !== 'image' || !supported.has(extension(path))) { setError(t('unsupported')); return; }
+    if (detectFileType(path) !== 'image' || !supported.has(getFileExtension(path))) { setError(t('unsupported')); return; }
     await loadImage(path);
   }, [busy, loadImage, loading, t]);
 

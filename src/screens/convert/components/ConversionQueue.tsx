@@ -9,6 +9,7 @@ import {getConfiguredQuality} from '@/lib/settings';
 import {AnchoredPopover} from '@/components/AnchoredPopover';
 import {StickyActionBar} from '@/components/StickyActionBar';
 import {TooltipText} from '@/components/TooltipText';
+import {useQueueSelection} from '@/hooks/useQueueSelection';
 
 const selectionTypeIcons: Record<string, IconDefinition> = {
   image: faImage,
@@ -55,7 +56,7 @@ function getAvailableFormats(fileType: FileType): OutputFormat[] {
 }
 
 export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOpenOutput, onOpenOutputDirectory, onRemove, onRemoveCompleted, onClear}: Readonly<Props>) {
-  const [selectedPaths, setSelectedPaths] = useState<string[]>([]);
+  const {selectedPaths, setSelectedPaths, selected, readySelected, allSelected, togglePath, toggleAll} = useQueueSelection(items);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
   const {t} = useTranslation('convert');
@@ -72,9 +73,6 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
     const typeKey = detected === 'raw' ? 'image' : detected;
     groups.set(typeKey, [...(groups.get(typeKey) ?? []), item]);
   }
-  const selected = items.filter((item) => selectedPaths.includes(item.path));
-  const readySelected = selected.filter((item) => item.status === 'ready' || item.status === 'failed');
-  const allSelected = items.length > 0 && selected.length === items.length;
   const selectedFormats = selected.length ? getAvailableFormats(detectFileType(selected[0].path)).filter((format) => selected.every((item) => getAvailableFormats(detectFileType(item.path)).includes(format))) : [];
   const selectedFormat = selectedFormats.includes(selected[0]?.format) ? selected[0].format : selectedFormats[0];
   const selectedQuality = selected[0]?.quality ?? 23;
@@ -94,7 +92,7 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
         return (
           <article key={item.path} data-notification-path={item.path} tabIndex={-1} className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400">
             <div className="flex flex-wrap items-center gap-3">
-              <input type="checkbox" aria-label={t('selectFile', {name: item.name})} checked={selectedPaths.includes(item.path)} onChange={() => setSelectedPaths((current) => current.includes(item.path) ? current.filter((path) => path !== item.path) : [...current, item.path])} />
+              <input type="checkbox" aria-label={t('selectFile', {name: item.name})} checked={selectedPaths.includes(item.path)} onChange={() => togglePath(item.path)} />
               <div className="min-w-0 flex-1">
                 <div className="flex min-w-0 items-center gap-2">
                   {isVideo && <span title={t('videos')} className="shrink-0 text-zinc-400" style={{color: selectedPaths.includes(item.path) ? 'var(--accent-color)' : undefined}}><FontAwesomeIcon icon={faVideo} aria-hidden="true"/></span>}
@@ -155,7 +153,7 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
               title={t(allSelected ? 'deselectAll' : 'selectAll')}
               name={t(allSelected ? 'deselectAll' : 'selectAll')}
               aria-pressed={allSelected}
-              onClick={() => setSelectedPaths(allSelected ? [] : items.map((item) => item.path))}
+              onClick={toggleAll}
               className="grid h-8 w-8 place-items-center rounded-lg text-zinc-400 transition hover:bg-zinc-800"
               style={{color: allSelected ? 'var(--accent-color)' : undefined}}>
               <FontAwesomeIcon icon={faListCheck} aria-hidden="true"/>

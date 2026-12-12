@@ -6,6 +6,7 @@ import {AnchoredPopover} from '@/components/AnchoredPopover.tsx';
 import {StickyActionBar} from '@/components/StickyActionBar.tsx';
 import {useTranslation} from 'react-i18next';
 import {TooltipText} from '@/components/TooltipText.tsx';
+import {useQueueSelection} from '@/hooks/useQueueSelection';
 
 export type CompressionQueueItem = {
   path: string;
@@ -32,7 +33,7 @@ type Props = {
 const qualityOptions: CompressionQuality[] = [30, 40, 50, 60, 70];
 
 export function CompressionQueue({items, onChange, onCompress, onCompressMany, onOpenOutput, onOpenOutputDirectory, onRemove, onRemoveCompleted, onClear}: Readonly<Props>) {
-  const [selectedPaths, setSelectedPaths] = useState<string[]>([]);
+  const {selectedPaths, setSelectedPaths, selected, readySelected, allSelected, togglePath, toggleAll} = useQueueSelection(items);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
   const {t} = useTranslation('compress');
@@ -43,10 +44,7 @@ export function CompressionQueue({items, onChange, onCompress, onCompressMany, o
     failed: t('statusFailed'),
   };
   const hasCompleted = items.some((item) => item.status === 'completed');
-  const selected = items.filter((item) => selectedPaths.includes(item.path));
-  const readySelected = selected.filter((item) => item.status === 'ready' || item.status === 'failed');
   const selectedQuality = readySelected[0]?.quality ?? selected[0]?.quality ?? 50;
-  const allSelected = items.length > 0 && items.every((item) => selectedPaths.includes(item.path));
   const selectionLabel = t(allSelected ? 'deselectAll' : 'selectAll');
 
   useEffect(() => {
@@ -57,7 +55,7 @@ export function CompressionQueue({items, onChange, onCompress, onCompressMany, o
       <div className="rounded-xl border border-zinc-800 p-8 text-center text-sm text-zinc-500">{t('emptyQueue')}</div> :
       <div className="space-y-3">{items.map((item) => <article key={item.path} data-notification-path={item.path} tabIndex={-1} className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400">
         <div className="flex flex-wrap items-center gap-3">
-          <input type="checkbox" aria-label={t('selectFile', {name: item.name})} checked={selectedPaths.includes(item.path)} onChange={() => setSelectedPaths((current) => current.includes(item.path) ? current.filter((path) => path !== item.path) : [...current, item.path])} className="accent-violet-500"/>
+          <input type="checkbox" aria-label={t('selectFile', {name: item.name})} checked={selectedPaths.includes(item.path)} onChange={() => togglePath(item.path)} className="accent-violet-500"/>
           <div className="min-w-0 flex-1"><TooltipText as="p" className="truncate font-medium">{item.name}</TooltipText><TooltipText as="p"
             className="truncate text-xs text-zinc-500">{item.path}</TooltipText></div>
           {selected.length === 0 && <label className="flex items-center gap-2 text-xs text-zinc-400">{t('quality')}
@@ -97,7 +95,7 @@ export function CompressionQueue({items, onChange, onCompress, onCompressMany, o
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-sm text-zinc-400">{t('fileCount', {count: items.length})}</span>
           {items.length > 0 && <label title={selectionLabel} className="flex items-center gap-2 text-sm">
-            <input type="checkbox" aria-label={selectionLabel} title={selectionLabel} checked={allSelected} onChange={() => setSelectedPaths(allSelected ? [] : items.map((item) => item.path))} className="accent-violet-500"/>
+            <input type="checkbox" aria-label={selectionLabel} title={selectionLabel} checked={allSelected} onChange={toggleAll} className="accent-violet-500"/>
             <FontAwesomeIcon icon={faListCheck} title={selectionLabel} aria-hidden="true" className={allSelected ? 'text-[var(--accent-color)]' : 'text-zinc-400'}/>
           </label>}
         </div>

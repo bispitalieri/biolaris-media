@@ -15,10 +15,11 @@ import {
   prepareAudioPreview,
   probeAudioFile,
   showInFinder,
-  subscribeToProgress,
   type JobUpdate,
   type MergeAudioFormat,
 } from '@/lib/media';
+import {getBasename, getFileExtension, removeFileExtension} from '@/lib/fileUtils';
+import {useJobProgress} from '@/hooks/useJobProgress';
 
 type AudioTrack = {
   path: string;
@@ -29,8 +30,6 @@ type AudioTrack = {
 type JobStatus = 'ready' | 'running' | 'completed' | 'failed';
 type AudioPreview = {path: string; trackPath: string; name: string};
 const formats: Exclude<MergeAudioFormat, 'first'>[] = ['mp3', 'm4a', 'm4b', 'aac', 'wav', 'aiff', 'flac', 'ogg', 'opus', 'ac3'];
-const basename = (path: string) => path.split(/[\\/]/).pop() || path;
-const extension = (path: string) => basename(path).split('.').pop()?.toLowerCase() || '';
 const normalizeFormat = (ext: string): Exclude<MergeAudioFormat, 'first'> | null => {
   if (ext === 'oga') return 'ogg';
   if (ext === 'aif') return 'aiff';
@@ -60,17 +59,16 @@ export function MergeAudioScreen() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const optionsButtonRef = useRef<HTMLButtonElement>(null);
   const previewRequest = useRef(0);
-  const jobId = useRef<string | null>(null);
-  const pending = useRef<Record<string, JobUpdate>>({});
+  const {registerJob, clearJobs} = useJobProgress();
   const [draggedPath, setDraggedPath] = useState<string | null>(null);
   const [dropTarget, setDropTarget] = useState<{path: string; position: 'before' | 'after'} | null>(null);
   const dragSession = useRef<{path: string; pointerId: number} | null>(null);
   const selectedRef = useRef(selectedPaths);
   selectedRef.current = selectedPaths;
   const running = status === 'running';
-  const firstFormat = normalizeFormat(extension(tracks[0]?.path ?? '')) ?? 'm4a';
+  const firstFormat = normalizeFormat(getFileExtension(tracks[0]?.path ?? '')) ?? 'm4a';
   const outputFormat = format === 'first' ? firstFormat : format;
-  const defaultName = tracks[0] ? `${basename(tracks[0].path).replace(/\.[^.]+$/, '')} (merged)` : 'merged-audio';
+  const defaultName = tracks[0] ? `${removeFileExtension(getBasename(tracks[0].path))} (merged)` : 'merged-audio';
   const invalidTracks = tracks.filter((track) => track.status === 'invalid');
   const canMerge = tracks.length >= 2 && tracks.every((track) => track.status === 'ready') && !running;
 
@@ -145,24 +143,6 @@ export function MergeAudioScreen() {
     if (update.outputPath) setOutputPath(update.outputPath);
   }, []);
 
-  useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    let active = true;
-    subscribeToProgress((update) => {
-      if (update.id !== jobId.current) {
-        pending.current[update.id] = update;
-        return;
-      }
-      applyUpdate(update);
-    }).then((fn) => {
-      if (active) unlisten = fn;
-      else fn();
-    }).catch(console.error);
-    return () => {
-      active = false;
-      unlisten?.();
-    };
-  }, [applyUpdate]);
 
   useEffect(() => {
     setFormat(settings.mergeAudio.format);
@@ -184,7 +164,7 @@ export function MergeAudioScreen() {
     const existing = new Set(tracks.map(({path}) => path));
     const additions = paths
       .filter((path) => !existing.has(path))
-      .map((path) => ({path, name: basename(path), status: 'checking' as const}));
+      .map((path) => ({path, name: getBasename(path), status: 'checking' as const}));
     if (!additions.length) return;
     setTracks((current) => [...current, ...additions.filter(({path}) => !current.some((track) => track.path === path))]);
     setError(null);
@@ -285,7 +265,7 @@ export function MergeAudioScreen() {
     setProgress(0);
     setError(null);
     setOutputPath(null);
-    jobId.current = null;
+    clearJobs();
     try {
       const id = await enqueueMergeAudio({
         audioPaths: tracks.map(({path}) => path),
@@ -294,12 +274,7 @@ export function MergeAudioScreen() {
         addChapterMarkers: addChapterMarkers && outputFormat === 'm4b',
         autoRenameOutputs: settings.general.autoRenameOutputs,
       });
-      jobId.current = id;
-      if (pending.current[id]) {
-        const early = pending.current[id];
-        delete pending.current[id];
-        applyUpdate(early);
-      }
+      registerJob(id, applyUpdate);
     } catch (reason) {
       setStatus('failed');
       setError(String(reason));

@@ -8,6 +8,7 @@ import ReactMarkdown from 'react-markdown';
 import {useTranslation} from 'react-i18next';
 import {useAppSettings} from './settings';
 import {notifySystem} from './notifications';
+import {formatMegabytes} from './format';
 
 const UPDATE_STATE_KEY = 'biolaris-updater-state';
 const RELEASES_URL = 'https://github.com/bispitalieri/biolaris-media/releases/latest';
@@ -282,10 +283,6 @@ export function useUpdater() {
   return context;
 }
 
-function formatBytes(bytes: number) {
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
 function UpdateDialog() {
   const {t} = useTranslation('common');
   const [linkError, setLinkError] = useState('');
@@ -360,12 +357,12 @@ function UpdateDialog() {
           <div className="mt-5" role="status" aria-live="polite">
             <div className="mb-2 flex justify-between gap-3 text-xs text-zinc-300">
               <span>{t('updateDownloading')}</span>
-              <span>{totalBytes ? `${formatBytes(downloadedBytes)} / ${formatBytes(totalBytes)}` : formatBytes(downloadedBytes)}</span>
+              <span>{totalBytes ? `${formatMegabytes(downloadedBytes)} / ${formatMegabytes(totalBytes)}` : formatMegabytes(downloadedBytes)}</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-zinc-800">
               <div className="h-full rounded-full bg-violet-500 transition-[width]" style={{width: `${progress}%`}} />
             </div>
-            <p className="mt-2 text-right text-xs text-zinc-500">{progress.toFixed(0)}% · {t('updateDownloadSpeed', {speed: formatBytes(downloadSpeed) + '/s'})}</p>
+            <p className="mt-2 text-right text-xs text-zinc-500">{progress.toFixed(0)}% · {t('updateDownloadSpeed', {speed: formatMegabytes(downloadSpeed) + '/s'})}</p>
           </div>
         )}
         {stage === 'ready' && <p className="mt-4 rounded-lg bg-emerald-500/10 p-3 text-sm text-emerald-300">{t('updateReady')}</p>}

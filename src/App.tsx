@@ -11,7 +11,7 @@ import {SplitPdfsScreen} from './screens/SplitPdfsScreen';
 import {OrganizePagesScreen} from './screens/OrganizePagesScreen';
 import {MergeAudioScreen} from './screens/MergeAudioScreen';
 import {SplitByChapterScreen} from './screens/SplitByChapterScreen';
-import {AppIconScreen} from './screens/AppIconScreen';
+import AppIconScreen from './screens/AppIconScreen';
 import {VectorizeScreen} from './screens/VectorizeScreen';
 import {RemoveBackgroundScreen} from './screens/RemoveBackgroundScreen';
 import {DownloadVideoScreen} from './screens/DownloadVideoScreen';

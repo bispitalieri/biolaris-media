@@ -20,11 +20,11 @@ import {
   getParallelism,
   openOutputFile,
   showInFinder,
-  subscribeToProgress,
-  type JobUpdate,
   type VectorizeStyle
 } from '@/lib/media';
 import {registerJobNotificationTarget} from '@/lib/notifications';
+import {useQueueJobProgress} from '@/hooks/useQueueJobProgress';
+import {getBasename, getFileExtension, removeFileExtension} from '@/lib/fileUtils';
 
 export type VectorizeItem = {
   path: string;
@@ -40,14 +40,6 @@ export type VectorizeItem = {
 const SUPPORTED_EXTENSIONS = ['png', 'jpg', 'jpeg', 'gif', 'bmp', 'tiff', 'tif', 'webp'];
 const SUPPORTED_SET = new Set(SUPPORTED_EXTENSIONS);
 
-function getExtension(path: string): string {
-  return path.match(/\.([^./\\]+)$/)?.[1]?.toLowerCase() || '';
-}
-
-function getBasename(path: string): string {
-  return path.split(/[\\/]/).pop() || path;
-}
-
 function getDirectory(path: string): string {
   const parts = path.split(/[\\/]/);
   parts.pop();
@@ -55,8 +47,7 @@ function getDirectory(path: string): string {
 }
 
 function outputForVectorize(inputPath: string): string {
-  const clean = inputPath.replace(/\.[^./\\]*$/, '');
-  return `${clean}.svg`;
+  return `${removeFileExtension(inputPath)}.svg`;
 }
 
 export function VectorizeScreen() {
@@ -69,49 +60,11 @@ export function VectorizeScreen() {
   const [stylePopoverOpen, setStylePopoverOpen] = useState(false);
   const styleTriggerRef = useRef<HTMLButtonElement>(null);
 
-  const jobPathsRef = useRef<Record<string, string>>({});
-  const pendingUpdates = useRef<Record<string, JobUpdate>>({});
+  const registerJob = useQueueJobProgress<VectorizeItem>(setItems);
 
   useEffect(() => {
     getParallelism().then(setParallelism).catch(() => {});
 
-    let unlisten: (() => void) | undefined;
-    let active = true;
-
-    subscribeToProgress((update: JobUpdate) => {
-      const path = jobPathsRef.current[update.id];
-      if (!path) {
-        pendingUpdates.current[update.id] = update;
-        return;
-      }
-
-      setItems((prev) =>
-        prev.map((item) =>
-          item.path === path
-            ? {
-                ...item,
-                status: update.status,
-                progress: update.progress,
-                outputPath: update.outputPath ?? item.outputPath,
-                error: update.error ?? undefined,
-              }
-            : item
-        )
-      );
-    })
-      .then((fn) => {
-        if (active) unlisten = fn;
-        else fn();
-      })
-      .catch(() => {
-        // If the event listener fails, progress updates won't be shown,
-        // but the conversion jobs will still complete in the background.
-      });
-
-    return () => {
-      active = false;
-      unlisten?.();
-    };
   }, []);
 
   const addFiles = useCallback(
@@ -121,7 +74,7 @@ export function VectorizeScreen() {
         const newItems: VectorizeItem[] = [];
 
         for (const path of paths) {
-          const ext = getExtension(path);
+          const ext = getFileExtension(path);
           if (SUPPORTED_SET.has(ext) && !existing.has(path)) {
             newItems.push({
               path,
@@ -202,25 +155,7 @@ export function VectorizeScreen() {
       });
 
       registerJobNotificationTarget(id, {route: '/vectorize', sourcePath: item.path});
-      jobPathsRef.current = {...jobPathsRef.current, [id]: item.path};
-
-      if (pendingUpdates.current[id]) {
-        const update = pendingUpdates.current[id];
-        delete pendingUpdates.current[id];
-        setItems((all) =>
-          all.map((i) =>
-            i.path === item.path
-              ? {
-                  ...i,
-                  status: update.status,
-                  progress: update.progress,
-                  outputPath: update.outputPath ?? i.outputPath,
-                  error: update.error ?? undefined,
-                }
-              : i
-          )
-        );
-      }
+      registerJob(id, item.path, 5);
     } catch (err) {
       setItems((all) =>
         all.map((i) =>
@@ -230,7 +165,7 @@ export function VectorizeScreen() {
         )
       );
     }
-  }, []);
+  }, [registerJob]);
 
   const vectorizeMany = useCallback(
     (targets: VectorizeItem[]) => {

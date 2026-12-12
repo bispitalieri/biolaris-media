@@ -1,6 +1,7 @@
 import {invoke} from '@tauri-apps/api/core';
 import {listen, type UnlistenFn} from '@tauri-apps/api/event';
 import {APP_JOB_PROGRESS_EVENT, notifySystem, registerJobNotificationTarget} from './notifications';
+import {getFileExtension} from './fileUtils';
 
 export type OutputFormat =
   | 'mp4' | 'webm' | 'mkv' | 'avi' | 'mov' | 'gif'
@@ -40,7 +41,7 @@ const AUDIO_EXTS = [
 const PDF_EXTS = ['pdf'];
 
 export const detectFileType = (filename: string): FileType => {
-  const ext = filename.split('.').pop()?.toLowerCase() || '';
+  const ext = getFileExtension(filename);
   if (RAW_EXTS.includes(ext)) return 'raw';
   if (IMAGE_EXTS.includes(ext)) return 'image';
   if (AUDIO_EXTS.includes(ext)) return 'audio';

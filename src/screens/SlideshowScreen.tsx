@@ -11,10 +11,12 @@ import {StickyActionBar} from '../components/StickyActionBar';
 import {
   enqueueSlideshow,
   getSlideshowFileInfo,
-  subscribeToProgress,
   type JobUpdate,
   type SlideshowResolution,
 } from '../lib/media';
+import {getBasename, getFileExtension, removeFileExtension} from '@/lib/fileUtils';
+import {formatBytes, formatDuration} from '@/lib/format';
+import {useJobProgress} from '@/hooks/useJobProgress';
 
 type SlideshowFile = {
   path: string;
@@ -47,33 +49,9 @@ const slideshowVideoExtensions = [
 const slideshowExtensions = [...slideshowImageExtensions, ...slideshowVideoExtensions];
 const videoExtensionSet = new Set(slideshowVideoExtensions);
 
-function basename(path: string) {
-  return path.split(/[\\/]/).pop() || path;
-}
-
-function formatSize(bytes: number) {
-  if (bytes < 1024) return `${bytes} B`;
-  const units = ['KB', 'MB', 'GB', 'TB'];
-  let value = bytes / 1024;
-  let unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024;
-    unit++;
-  }
-  return `${value.toLocaleString(undefined, {maximumFractionDigits: 1})} ${units[unit]}`;
-}
-
-function formatDuration(seconds: number) {
-  const total = Math.max(0, Math.floor(seconds));
-  const hours = Math.floor(total / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  const remainder = total % 60;
-  return [hours, minutes, remainder].map((value) => String(value).padStart(2, '0')).join(':');
-}
-
 function defaultOutputName(path: string) {
   if (!path) return 'slideshow';
-  const name = basename(path).replace(/\.[^./\\]*$/, '');
+  const name = removeFileExtension(getBasename(path));
   return `${name}-slideshow`;
 }
 
@@ -90,8 +68,7 @@ export function SlideshowScreen() {
   const [outputPath, setOutputPath] = useState<string | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
-  const jobId = useRef<string | null>(null);
-  const pendingUpdates = useRef<Record<string, JobUpdate>>({});
+  const {registerJob, clearJobs} = useJobProgress();
   const selectedFiles = files.filter((file) => file.selected);
   const isRunning = status === 'running';
   const totalSeconds = selectedFiles.reduce((total, file) => total + (file.kind === 'image' ? secondsPerSlide : file.durationSeconds ?? 0), 0);
@@ -107,28 +84,6 @@ export function SlideshowScreen() {
     if (update.outputPath) setOutputPath(update.outputPath);
   }, []);
 
-  useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    let active = true;
-    subscribeToProgress((update) => {
-      if (update.id !== jobId.current) {
-        pendingUpdates.current[update.id] = update;
-        return;
-      }
-      applyUpdate(update);
-    }).then((fn) => {
-      if (active) unlisten = fn;
-      else fn();
-    }).catch(() => {
-      // If the event listener fails, progress updates won't be shown,
-      // but the conversion jobs will still complete in the background.
-    });
-
-    return () => {
-      active = false;
-      unlisten?.();
-    };
-  }, [applyUpdate]);
 
   const updateFile = useCallback((path: string, update: Partial<SlideshowFile>) => {
     setFiles((current) => current.map((file) => file.path === path ? {...file, ...update} : file));
@@ -136,8 +91,8 @@ export function SlideshowScreen() {
 
   const addFiles = useCallback((paths: string[]) => {
     const additions = [...new Set(paths)].map((path): SlideshowFile => {
-      const extension = basename(path).split('.').pop()?.toLowerCase() ?? '';
-      return {path, name: basename(path), kind: videoExtensionSet.has(extension) ? 'video' : 'image', selected: true};
+      const extension = getFileExtension(path);
+      return {path, name: getBasename(path), kind: videoExtensionSet.has(extension) ? 'video' : 'image', selected: true};
     });
     setFiles((current) => {
       const existing = new Set(current.map((file) => file.path));
@@ -198,7 +153,7 @@ export function SlideshowScreen() {
     setProgress(0);
     setError(null);
     setOutputPath(null);
-    jobId.current = null;
+    clearJobs();
     try {
       const id = await enqueueSlideshow({
         filePaths: selectedFiles.map((file) => file.path),
@@ -207,12 +162,7 @@ export function SlideshowScreen() {
         secondsPerSlide,
         autoRenameOutputs: settings.general.autoRenameOutputs,
       });
-      jobId.current = id;
-      const early = pendingUpdates.current[id];
-      if (early) {
-        delete pendingUpdates.current[id];
-        applyUpdate(early);
-      }
+      registerJob(id, applyUpdate);
     } catch (reason) {
       setStatus('failed');
       setError(String(reason));
@@ -296,7 +246,7 @@ export function SlideshowScreen() {
                   <p className="truncate text-xs text-zinc-500">
                     {file.width && file.height ? `${file.width} × ${file.height}` : file.previewUnavailable ? t('dimensionsUnavailable') : t('infoLoading')}
                     <span aria-hidden="true"> · </span>
-                    {file.sizeBytes !== undefined ? formatSize(file.sizeBytes) : file.sizeUnavailable ? t('infoUnavailable') : t('infoLoading')}
+                    {file.sizeBytes !== undefined ? formatBytes(file.sizeBytes) : file.sizeUnavailable ? t('infoUnavailable') : t('infoLoading')}
                     {file.kind === 'video' && file.durationSeconds !== undefined && ` · ${formatDuration(file.durationSeconds)}`}
                   </p>
                   <TooltipText as="p" className="truncate text-xs text-zinc-500">{file.path}</TooltipText>

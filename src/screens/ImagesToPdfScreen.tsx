@@ -10,11 +10,12 @@ import {TooltipText} from '@/components/TooltipText';
 import {
   enqueueImagesToPdf,
   previewImageForPdf,
-  subscribeToProgress,
   type ImageToPdfPreview,
   type ImagesToPdfPageSize,
   type JobUpdate,
 } from '@/lib/media';
+import {getBasename} from '@/lib/fileUtils';
+import {useJobProgress} from '@/hooks/useJobProgress';
 
 type PdfImage = {
   path: string;
@@ -26,7 +27,6 @@ type JobStatus = 'ready' | 'running' | 'completed' | 'failed';
 
 const imageExtensions = ['jpg', 'jpeg', 'jfif', 'png', 'webp', 'gif', 'bmp', 'tif', 'tiff'];
 const qualityStorageKey = 'biolaris-images-to-pdf-quality';
-const basename = (path: string) => path.split(/[\\/]/).pop() || path;
 
 function loadQuality() {
   try {
@@ -74,8 +74,7 @@ export function ImagesToPdfScreen() {
   const [dropTarget, setDropTarget] = useState<{path: string; after: boolean} | null>(null);
   const optionsButtonRef = useRef<HTMLButtonElement>(null);
   const dragSession = useRef<{path: string} | null>(null);
-  const jobId = useRef<string | null>(null);
-  const pendingUpdates = useRef<Record<string, JobUpdate>>({});
+  const {registerJob, clearJobs} = useJobProgress();
   const running = status === 'running';
   const loadingPreviews = images.some((image) => !image.preview && !image.error);
   const hasInvalidImages = images.some((image) => image.error);
@@ -150,27 +149,6 @@ export function ImagesToPdfScreen() {
     if (update.outputPath) setOutputPath(update.outputPath);
   }, []);
 
-  useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    let active = true;
-    subscribeToProgress((update) => {
-      if (update.id !== jobId.current) {
-        pendingUpdates.current[update.id] = update;
-        return;
-      }
-      applyUpdate(update);
-    }).then((fn) => {
-      if (active) unlisten = fn;
-      else fn();
-    }).catch(() => {
-      // If the event listener fails, progress updates won't be shown,
-      // but the conversion jobs will still complete in the background.
-    });
-    return () => {
-      active = false;
-      unlisten?.();
-    };
-  }, [applyUpdate]);
 
   const resetResult = () => {
     setError(null);
@@ -184,7 +162,7 @@ export function ImagesToPdfScreen() {
     const existing = new Set(images.map(({path}) => path));
     const additions = paths
       .filter((path) => !existing.has(path))
-      .map((path) => ({path, name: basename(path), preview: null}));
+      .map((path) => ({path, name: getBasename(path), preview: null}));
     if (!additions.length) return;
     setImages((current) => {
       const currentPaths = new Set(current.map(({path}) => path));
@@ -226,7 +204,7 @@ export function ImagesToPdfScreen() {
     setProgress(0);
     setError(null);
     setOutputPath(null);
-    jobId.current = null;
+    clearJobs();
     try {
       const id = await enqueueImagesToPdf({
         imagePaths: images.map((image) => image.path),
@@ -237,12 +215,7 @@ export function ImagesToPdfScreen() {
         password: password || null,
         autoRenameOutputs: settings.general.autoRenameOutputs,
       });
-      jobId.current = id;
-      const early = pendingUpdates.current[id];
-      if (early) {
-        delete pendingUpdates.current[id];
-        applyUpdate(early);
-      }
+      registerJob(id, applyUpdate);
     } catch (reason) {
       setStatus('failed');
       setError(String(reason));

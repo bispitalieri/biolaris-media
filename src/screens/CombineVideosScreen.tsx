@@ -7,14 +7,14 @@ import {DropZone} from '@/components/DropZone';
 import {AnchoredPopover} from '@/components/AnchoredPopover';
 import {StickyActionBar} from '@/components/StickyActionBar';
 import {TooltipText} from '@/components/TooltipText';
-import {enqueueCombineVideos, openOutputDirectory, openOutputFile, type JobUpdate, subscribeToProgress} from '@/lib/media';
+import {enqueueCombineVideos, openOutputDirectory, openOutputFile, type JobUpdate} from '@/lib/media';
+import {getBasename, getFileExtension, removeFileExtension} from '@/lib/fileUtils';
+import {useJobProgress} from '@/hooks/useJobProgress';
 
 type Video = { path: string; name: string };
 type Format = 'first' | 'mp4' | 'webm' | 'mkv' | 'avi' | 'mov';
 type Status = 'ready' | 'running' | 'completed' | 'failed';
 const formats = ['mp4', 'webm', 'mkv', 'avi', 'mov'] as const;
-const basename = (path: string) => path.split(/[\\/]/).pop() || path;
-const extension = (path: string) => basename(path).split('.').pop()?.toLowerCase() || '';
 
 export function CombineVideosScreen() {
   const {t} = useTranslation('combine-video');
@@ -28,13 +28,12 @@ export function CombineVideosScreen() {
   const [outputPath, setOutputPath] = useState<string | null>(null);
   const [openError, setOpenError] = useState<string | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
-  const jobId = useRef<string | null>(null);
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
-  const pending = useRef<Record<string, JobUpdate>>({});
+  const {registerJob, clearJobs} = useJobProgress();
   const running = status === 'running';
-  const firstExt = extension(videos[0]?.path ?? '');
+  const firstExt = getFileExtension(videos[0]?.path ?? '');
   const outputFormat = format === 'first' ? (formats.includes(firstExt as typeof formats[number]) ? firstExt as typeof formats[number] : 'mp4') : format;
-  const defaultName = videos[0] ? `${basename(videos[0].path).replace(/\.[^.]+$/, '')}-combined` : 'combined-video';
+  const defaultName = videos[0] ? `${removeFileExtension(getBasename(videos[0].path))}-combined` : 'combined-video';
 
   const changed = () => {
     setError(null);
@@ -50,29 +49,11 @@ export function CombineVideosScreen() {
     if (update.outputPath) setOutputPath(update.outputPath);
   }, []);
 
-  useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    let active = true;
-    subscribeToProgress((update) => {
-      if (update.id !== jobId.current) {
-        pending.current[update.id] = update;
-        return;
-      }
-      applyUpdate(update);
-    })
-      .then((fn) => {
-        if (active) unlisten = fn; else fn();
-      }).catch(console.error);
-    return () => {
-      active = false;
-      unlisten?.();
-    };
-  }, [applyUpdate]);
 
   const addVideos = useCallback((paths: string[]) => {
     setVideos((current) => {
       const existing = new Set(current.map(({path}) => path));
-      return [...current, ...paths.filter((path) => !existing.has(path)).map((path) => ({path, name: basename(path)}))];
+      return [...current, ...paths.filter((path) => !existing.has(path)).map((path) => ({path, name: getBasename(path)}))];
     });
     setError(null);
     setOutputPath(null);
@@ -95,7 +76,7 @@ export function CombineVideosScreen() {
     setProgress(0);
     setError(null);
     setOutputPath(null);
-    jobId.current = null;
+    clearJobs();
     try {
       const id = await enqueueCombineVideos({
         videoPaths: videos.map(({path}) => path),
@@ -103,12 +84,7 @@ export function CombineVideosScreen() {
         format: outputFormat,
         autoRenameOutputs: settings.general.autoRenameOutputs
       });
-      jobId.current = id;
-      if (pending.current[id]) {
-        const early = pending.current[id];
-        delete pending.current[id];
-        applyUpdate(early);
-      }
+      registerJob(id, applyUpdate);
     } catch (reason) {
       setStatus('failed');
       setError(String(reason));

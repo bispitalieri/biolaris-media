@@ -152,6 +152,62 @@ export function SettingsScreen() {
   const selectedTab = visibleTabs.includes(activeTab) ? activeTab : visibleTabs[0];
   const tabOnlySearch = selectedTab !== undefined && matchesSearch(searchQuery, tabName(selectedTab), selectedTab === 'general' ? t('generalDescription') : selectedTab === 'shortcuts' ? t('shortcutsDescription') : selectedTab === 'about' ? t('aboutDescription') : mediaDescription(selectedTab));
 
+  const effectiveSearchQuery = tabOnlySearch ? '' : searchQuery;
+
+  const renderTabContent = () => {
+    switch (selectedTab) {
+      case 'general':
+        return (
+          <GeneralSettings
+            settings={settings}
+            searchQuery={effectiveSearchQuery}
+            autostartAvailable={autostartAvailable}
+            autostartBusy={autostartBusy}
+            autostartError={autostartError}
+            onboardingLaunchError={onboardingLaunchError}
+            onRestartOnboarding={restartOnboarding}
+            onLanguageChange={(language) => updateGeneral({ language })}
+            onThemeChange={(theme) => updateGeneral({ theme })}
+            onAccentColorChange={(accentColor) => updateGeneral({ accentColor })}
+            onAutoRenameOutputsChange={(autoRenameOutputs) => updateGeneral({ autoRenameOutputs })}
+            onDesktopNotificationsChange={(desktopNotifications) => updateGeneral({ desktopNotifications })}
+            onAutostartChange={(enabled) => void setLaunchAtStartup(enabled)}
+            onUpdateSettings={updateGeneral}
+          />
+        );
+
+      case 'shortcuts':
+        return <ShortcutsSettings searchQuery={effectiveSearchQuery} />;
+
+      case 'about':
+        return (
+          <AboutSettings
+            searchQuery={effectiveSearchQuery}
+            runtimeLicensesOpenError={runtimeLicensesOpenError}
+            externalLinkOpenError={externalLinkOpenError}
+            onShowRuntimeLicenses={showRuntimeLicenses}
+            onOpenExternalLink={openExternalLink}
+          />
+        );
+
+      default:
+        return (
+          <MediaSettings
+            category={selectedTab}
+            settings={settings}
+            title={mediaTitle(selectedTab)}
+            searchQuery={effectiveSearchQuery}
+            onDefaultFormatChange={(defaultFormat) =>
+              updateMedia(selectedTab, {
+                defaultFormat: defaultFormat as AppSettings['media'][MediaCategory]['defaultFormat'],
+              })
+            }
+            onQualityChange={(format, quality) => setFormatQuality(selectedTab, format, quality)}
+          />
+        );
+    }
+  };
+
   return (
     <div className="flex h-full min-h-0 overflow-hidden text-zinc-100">
       <aside className="app-sidebar flex w-[240px] shrink-0 flex-col px-4 pb-5 pt-4">
@@ -199,43 +255,7 @@ export function SettingsScreen() {
                 {selectedTab === 'about' && (appVersion || appVersionLoadError) && <p className="mt-1 text-xs text-zinc-500">{appVersion ? `${t('aboutVersionLabel')}: ${appVersion}` : t('aboutVersionUnavailable')}</p>}
               </header>
               <section role="tabpanel" aria-label={tabName(selectedTab)}>
-                {selectedTab === 'general' ? (
-                  <GeneralSettings
-                    settings={settings}
-                    searchQuery={tabOnlySearch ? '' : searchQuery}
-                    autostartAvailable={autostartAvailable}
-                    autostartBusy={autostartBusy}
-                    autostartError={autostartError}
-                    onboardingLaunchError={onboardingLaunchError}
-                    onRestartOnboarding={restartOnboarding}
-                    onLanguageChange={(language) => updateGeneral({language})}
-                    onThemeChange={(theme) => updateGeneral({theme})}
-                    onAccentColorChange={(accentColor) => updateGeneral({accentColor})}
-                    onAutoRenameOutputsChange={(enabled) => updateGeneral({autoRenameOutputs: enabled})}
-                    onDesktopNotificationsChange={(enabled) => updateGeneral({desktopNotifications: enabled})}
-                    onAutostartChange={(enabled) => void setLaunchAtStartup(enabled)}
-                    onUpdateSettings={(patch) => updateGeneral(patch)}
-                  />
-                ) : selectedTab === 'shortcuts' ? (
-                  <ShortcutsSettings searchQuery={tabOnlySearch ? '' : searchQuery} />
-                ) : selectedTab === 'about' ? (
-                  <AboutSettings
-                    searchQuery={tabOnlySearch ? '' : searchQuery}
-                    runtimeLicensesOpenError={runtimeLicensesOpenError}
-                    externalLinkOpenError={externalLinkOpenError}
-                    onShowRuntimeLicenses={showRuntimeLicenses}
-                    onOpenExternalLink={openExternalLink}
-                  />
-                ) : (
-                  <MediaSettings
-                    category={selectedTab}
-                    settings={settings}
-                    title={mediaTitle(selectedTab)}
-                    searchQuery={tabOnlySearch ? '' : searchQuery}
-                    onDefaultFormatChange={(defaultFormat) => updateMedia(selectedTab, {defaultFormat: defaultFormat as AppSettings['media'][MediaCategory]['defaultFormat']})}
-                    onQualityChange={(format, quality) => setFormatQuality(selectedTab, format, quality)}
-                  />
-                )}
+                {renderTabContent()}
               </section>
               {selectedTab !== 'about' && (
                 <div className="mt-6 flex items-center gap-2 text-xs text-zinc-500" role="status" aria-live="polite">

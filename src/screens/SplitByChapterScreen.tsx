@@ -13,11 +13,13 @@ import {
   openOutputDirectory,
   prepareAudioPreview,
   probeChapters,
-  subscribeToProgress,
   type ChapterFileInfo,
   type ChapterOutputFormat,
   type JobUpdate
 } from '../lib/media';
+import {getBasename} from '@/lib/fileUtils';
+import {useJobProgress} from '@/hooks/useJobProgress';
+import {formatDuration} from '@/lib/format';
 
 type Status = 'ready' | 'running' | 'completed' | 'failed';
 type Selection = {path: string; name: string};
@@ -32,15 +34,6 @@ const supportedExtensions = [
 ];
 const audioFormats = ['mp3', 'm4a', 'wav', 'flac', 'ogg', 'aac', 'opus'];
 const videoFormats = ['mp4', 'mkv', 'mov', 'webm', 'avi'];
-const basename = (path: string) => path.split(/[\\/]/).pop() || path;
-const timestamp = (seconds: number) => {
-  const total = Math.max(0, Math.floor(seconds));
-  const hours = Math.floor(total / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  const remainder = total % 60;
-  return [hours, minutes, remainder].map((value) => String(value).padStart(2, '0')).join(':');
-};
-
 export function SplitByChapterScreen() {
   const {t} = useTranslation('split-by-chapter');
   const {settings} = useAppSettings();
@@ -61,8 +54,7 @@ export function SplitByChapterScreen() {
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
   const previewRequest = useRef(0);
   const previewRange = useRef<ChapterPreview | null>(null);
-  const jobId = useRef<string | null>(null);
-  const pending = useRef<Record<string, JobUpdate>>({});
+  const {registerJob, clearJobs} = useJobProgress();
   const requestId = useRef(0);
   const running = status === 'running';
   const availableFormats = info?.hasVideo ? videoFormats : audioFormats;
@@ -155,23 +147,6 @@ export function SplitByChapterScreen() {
     if (update.outputPath) setOutputDirectory(update.outputPath);
   }, []);
 
-  useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    let active = true;
-    subscribeToProgress((update) => {
-      if (update.id !== jobId.current) {
-        pending.current[update.id] = update;
-        return;
-      }
-      applyUpdate(update);
-    }).then((fn) => {
-      if (active) unlisten = fn; else fn();
-    }).catch(console.error);
-    return () => {
-      active = false;
-      unlisten?.();
-    };
-  }, [applyUpdate]);
 
   const selectFiles = useCallback((paths: string[]) => {
     setOptionsOpen(false);
@@ -193,7 +168,7 @@ export function SplitByChapterScreen() {
     }
     stopPreview();
     const currentRequest = ++requestId.current;
-    setSelection({path, name: basename(path)});
+    setSelection({path, name: getBasename(path)});
     setInfo(null);
     setFormat('original');
     setLoading(true);
@@ -223,19 +198,14 @@ export function SplitByChapterScreen() {
     setProgress(0);
     setError(null);
     setOutputDirectory(null);
-    jobId.current = null;
+    clearJobs();
     try {
       const id = await enqueueSplitByChapter({
         inputPath: selection.path,
         format,
         autoRenameOutputs: settings.general.autoRenameOutputs
       });
-      jobId.current = id;
-      if (pending.current[id]) {
-        const early = pending.current[id];
-        delete pending.current[id];
-        applyUpdate(early);
-      }
+      registerJob(id, applyUpdate);
     } catch (reason) {
       setStatus('failed');
       setError(String(reason));
@@ -285,7 +255,7 @@ export function SplitByChapterScreen() {
       <div className="space-y-2">
         {info.chapters.map((chapter, index) => <article key={`${chapter.start}-${index}`} className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-zinc-800 text-sm text-zinc-400">{index + 1}</span>
-          <div className="min-w-0 flex-1"><TooltipText as="p" className="truncate text-sm font-medium">{chapter.title}</TooltipText><p className="text-xs text-zinc-500">{timestamp(chapter.start)} – {timestamp(chapter.end)}</p></div>
+          <div className="min-w-0 flex-1"><TooltipText as="p" className="truncate text-sm font-medium">{chapter.title}</TooltipText><p className="text-xs text-zinc-500">{formatDuration(chapter.start)} – {formatDuration(chapter.end)}</p></div>
           <button type="button"
                   aria-label={t(playingChapter === index ? 'pause' : 'play', {name: chapter.title})}
                   title={t(playingChapter === index ? 'pause' : 'play', {name: chapter.title})}

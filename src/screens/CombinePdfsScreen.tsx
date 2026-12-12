@@ -11,10 +11,12 @@ import {
   openOutputFile,
   probePdfFile,
   showInFinder,
-  subscribeToProgress,
   type JobUpdate,
   type PdfFileInfo,
 } from '@/lib/media';
+import {getBasename} from '@/lib/fileUtils';
+import {formatBytes} from '@/lib/format';
+import {useJobProgress} from '@/hooks/useJobProgress';
 
 type PdfStatus = 'checking' | 'ready' | 'locked' | 'invalid';
 type PdfFile = {
@@ -28,18 +30,6 @@ type JobStatus = 'ready' | 'running' | 'completed' | 'failed';
 type ContextMenu = {x: number; y: number; path: string};
 
 const pdfExtensions = ['pdf'];
-const basename = (path: string) => path.split(/[\\/]/).pop() || path;
-const formatSize = (bytes: number) => {
-  if (bytes < 1024) return `${bytes} B`;
-  const units = ['KB', 'MB', 'GB', 'TB'];
-  let value = bytes / 1024;
-  let unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024;
-    unit++;
-  }
-  return `${value.toLocaleString(undefined, {maximumFractionDigits: 1})} ${units[unit]}`;
-};
 
 export function CombinePdfsScreen() {
   const {t} = useTranslation('combine-pdfs');
@@ -51,11 +41,10 @@ export function CombinePdfsScreen() {
   const [error, setError] = useState<string | null>(null);
   const [outputPath, setOutputPath] = useState<string | null>(null);
   const [openError, setOpenError] = useState<string | null>(null);
-  const jobId = useRef<string | null>(null);
-  const pending = useRef<Record<string, JobUpdate>>({});
   const draggedIndex = useRef<number | null>(null);
   const selectedRef = useRef(selectedPaths);
   selectedRef.current = selectedPaths;
+  const {registerJob, clearJobs} = useJobProgress();
   const running = status === 'running';
   const lockedFiles = files.filter((file) => file.status === 'locked');
   const invalidFiles = files.filter((file) => file.status === 'invalid');
@@ -75,31 +64,13 @@ export function CombinePdfsScreen() {
     if (update.outputPath) setOutputPath(update.outputPath);
   }, []);
 
-  useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    let active = true;
-    subscribeToProgress((update) => {
-      if (update.id !== jobId.current) {
-        pending.current[update.id] = update;
-        return;
-      }
-      applyUpdate(update);
-    }).then((fn) => {
-      if (active) unlisten = fn;
-      else fn();
-    }).catch(console.error);
-    return () => {
-      active = false;
-      unlisten?.();
-    };
-  }, [applyUpdate]);
 
   const addPdfs = useCallback((paths: string[]) => {
     const existing = new Set(files.map(({path}) => path));
     const additions = paths.flatMap((path) => {
       if (existing.has(path)) return [];
       existing.add(path);
-      return [{path, name: basename(path), status: 'checking' as const}];
+      return [{path, name: getBasename(path), status: 'checking' as const}];
     });
     if (!additions.length) return;
     setFiles((current) => [...current, ...additions.filter(({path}) => !current.some((file) => file.path === path))]);
@@ -171,15 +142,10 @@ export function CombinePdfsScreen() {
     setProgress(0);
     setError(null);
     setOutputPath(null);
-    jobId.current = null;
+    clearJobs();
     try {
       const id = await enqueueCombinePdfs(files.map(({path}) => path));
-      jobId.current = id;
-      if (pending.current[id]) {
-        const early = pending.current[id];
-        delete pending.current[id];
-        applyUpdate(early);
-      }
+      registerJob(id, applyUpdate);
     } catch (reason) {
       setStatus('failed');
       setError(String(reason));
@@ -259,8 +225,8 @@ export function CombinePdfsScreen() {
               {file.status === 'checking' && <p className="mt-1 text-xs text-zinc-400">{t('checking')}</p>}
               {file.info && <p className="mt-1 text-xs text-zinc-400">
                 {file.info.pageCount === null
-                  ? t('fileSizeOnly', {size: formatSize(file.info.sizeBytes)})
-                  : t('fileInfo', {pages: file.info.pageCount, size: formatSize(file.info.sizeBytes)})}
+                  ? t('fileSizeOnly', {size: formatBytes(file.info.sizeBytes)})
+                  : t('fileInfo', {pages: file.info.pageCount, size: formatBytes(file.info.sizeBytes)})}
               </p>}
               {file.status === 'locked' && <p className="mt-1 text-xs text-orange-300">{t('unlock')}</p>}
               {file.status === 'invalid' && <p className="mt-1 text-xs text-orange-300">{t('unreadable', {error: file.error})}</p>}

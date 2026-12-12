@@ -5,7 +5,9 @@ import {useAppSettings} from '../lib/settings';
 import {DropZone} from '../components/DropZone';
 import {TooltipText} from '../components/TooltipText';
 import {ActionBar} from '../components/ActionBar';
-import {detectFileType, enqueueCrop, subscribeToProgress, type JobUpdate} from '../lib/media';
+import {detectFileType, enqueueCrop, type JobUpdate} from '../lib/media';
+import {getBasename, getFileExtension, getFileExtensionWithDot, removeFileExtension} from '@/lib/fileUtils';
+import {useJobProgress} from '@/hooks/useJobProgress';
 
 type CropRect = {x: number; y: number; width: number; height: number};
 type AspectRatio = 'free' | '1:1' | '4:3' | '16:9';
@@ -14,18 +16,8 @@ type CropStatus = 'ready' | 'running' | 'completed' | 'failed';
 
 const previewableExtensions = new Set(['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif', 'bmp', 'svg']);
 
-function basename(path: string) {
-  return path.split(/[\\/]/).pop() || path;
-}
-
-function extension(path: string) {
-  return path.match(/\.([^./\\]+)$/)?.[1]?.toLowerCase() || '';
-}
-
 function outputForCrop(path: string) {
-  const clean = path.replace(/\.[^./\\]*$/, '');
-  const ext = path.match(/\.[^./\\]*$/)?.[0] || '';
-  return `${clean}-cropped${ext}`;
+  return `${removeFileExtension(path)}-cropped${getFileExtensionWithDot(path)}`;
 }
 
 function imagePoint(event: PointerEvent<HTMLDivElement>, image: HTMLImageElement) {
@@ -67,7 +59,7 @@ function selectionForDrag(
 }
 
 function mimeTypeFor(path: string) {
-  switch (extension(path)) {
+  switch (getFileExtension(path)) {
     case 'jpg': case 'jpeg': return 'image/jpeg';
     case 'png': return 'image/png';
     case 'webp': return 'image/webp';
@@ -92,8 +84,7 @@ export function CropScreen() {
   const [loading, setLoading] = useState(false);
   const imageRef = useRef<HTMLImageElement>(null);
   const dragStart = useRef<{x: number; y: number} | null>(null);
-  const jobPaths = useRef<Record<string, string>>({});
-  const pendingUpdates = useRef<Record<string, JobUpdate>>({});
+  const {registerJob, clearJobs} = useJobProgress();
 
   useEffect(() => {
     if (!image?.url) return;
@@ -108,35 +99,12 @@ export function CropScreen() {
     if (update.outputPath) setOutputPath(update.outputPath);
   }, [image?.path]);
 
-  useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    let active = true;
-    subscribeToProgress((update) => {
-      const path = jobPaths.current[update.id];
-      if (!path) {
-        pendingUpdates.current[update.id] = update;
-        return;
-      }
-      applyUpdate(update, path);
-    }).then((fn) => {
-      if (active) unlisten = fn;
-      else fn();
-    }).catch(() => {
-      // If the event listener fails, progress updates won't be shown,
-      // but the conversion jobs will still complete in the background.
-    });
-
-    return () => {
-      active = false;
-      unlisten?.();
-    };
-  }, [applyUpdate]);
 
   const addFiles = useCallback(async (paths: string[]) => {
     const path = paths[0];
     if (!path) return;
 
-    if (detectFileType(path) !== 'image' || !previewableExtensions.has(extension(path))) {
+    if (detectFileType(path) !== 'image' || !previewableExtensions.has(getFileExtension(path))) {
       setError(t('unsupportedImage'));
       return;
     }
@@ -146,7 +114,7 @@ export function CropScreen() {
     try {
       const bytes = await readFile(path);
       const url = URL.createObjectURL(new Blob([bytes as BlobPart], {type: mimeTypeFor(path)}));
-      setImage({path, name: basename(path), url, width: 0, height: 0});
+      setImage({path, name: getBasename(path), url, width: 0, height: 0});
       setSelection(null);
       setStatus('ready');
       setProgress(0);
@@ -185,6 +153,7 @@ export function CropScreen() {
     setProgress(0);
     setError(null);
     setOutputPath(null);
+    clearJobs();
     try {
       const id = await enqueueCrop({
         inputPath: image.path,
@@ -195,12 +164,7 @@ export function CropScreen() {
         height: selection.height,
         autoRenameOutputs: settings.general.autoRenameOutputs,
       });
-      jobPaths.current[id] = image.path;
-      const early = pendingUpdates.current[id];
-      if (early) {
-        delete pendingUpdates.current[id];
-        applyUpdate(early, image.path);
-      }
+      registerJob(id, (update) => applyUpdate(update, image.path));
     } catch (reason) {
       setStatus('failed');
       setError(String(reason));

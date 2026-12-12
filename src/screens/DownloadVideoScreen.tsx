@@ -1,9 +1,10 @@
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useState} from 'react';
 import {open} from '@tauri-apps/plugin-dialog';
 import {useTranslation} from 'react-i18next';
 import {ActionBar} from '../components/ActionBar';
 import {TooltipText} from '../components/TooltipText';
-import {enqueueVideoDownload, openOutputDirectory, subscribeToProgress, type JobUpdate} from '../lib/media';
+import {enqueueVideoDownload, openOutputDirectory, type JobUpdate} from '../lib/media';
+import {useJobProgress} from '@/hooks/useJobProgress';
 
 export function DownloadVideoScreen() {
   const {t} = useTranslation('download-video');
@@ -14,8 +15,7 @@ export function DownloadVideoScreen() {
   const [error, setError] = useState<string | null>(null);
   const [openError, setOpenError] = useState<string | null>(null);
   const [completedDirectory, setCompletedDirectory] = useState<string | null>(null);
-  const jobId = useRef<string | null>(null);
-  const pending = useRef<Record<string, JobUpdate>>({});
+  const {registerJob, clearJobs} = useJobProgress();
   const urls = links.split(/\r?\n/).map((url) => url.trim()).filter(Boolean);
   const running = status === 'running';
 
@@ -26,15 +26,6 @@ export function DownloadVideoScreen() {
     if (update.outputPath) setCompletedDirectory(update.outputPath);
   }, []);
 
-  useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    let active = true;
-    subscribeToProgress((update) => {
-      if (update.id !== jobId.current) { pending.current[update.id] = update; return; }
-      applyUpdate(update);
-    }).then((fn) => { if (active) unlisten = fn; else fn(); }).catch(console.error);
-    return () => { active = false; unlisten?.(); };
-  }, [applyUpdate]);
 
   const chooseDirectory = async () => {
     const selected = await open({directory: true, multiple: false, title: t('chooseFolder')});
@@ -43,11 +34,10 @@ export function DownloadVideoScreen() {
 
   const start = async () => {
     if (!urls.length || running) return;
-    setStatus('running'); setProgress(0); setError(null); setOpenError(null); setCompletedDirectory(null); jobId.current = null;
+    setStatus('running'); setProgress(0); setError(null); setOpenError(null); setCompletedDirectory(null); clearJobs();
     try {
       const id = await enqueueVideoDownload({urls, outputDirectory});
-      jobId.current = id;
-      if (pending.current[id]) { const early = pending.current[id]; delete pending.current[id]; applyUpdate(early); }
+      registerJob(id, applyUpdate);
     } catch (reason) { setStatus('failed'); setError(String(reason)); }
   };
 

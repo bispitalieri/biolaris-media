@@ -13,11 +13,11 @@ import {
   renderPdfPages,
   type PdfPagePreview,
 } from '@/lib/media';
+import {getBasename} from '@/lib/fileUtils';
 
 type Page = PdfPagePreview & {originalPage: number};
 type ContextMenu = {x: number; y: number; page: number};
 const pdfExtensions = ['pdf'];
-const basename = (path: string) => path.split(/[\\/]/).pop() || path;
 
 export function OrganizePagesScreen() {
   const {t} = useTranslation('organize-pages');
@@ -261,7 +261,7 @@ export function OrganizePagesScreen() {
     {pdfPath && <section className="mt-6">
       <ActionBar className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <TooltipText as="p" className="truncate text-sm text-zinc-400">{basename(pdfPath)}</TooltipText>
+          <TooltipText as="p" className="truncate text-sm text-zinc-400">{getBasename(pdfPath)}</TooltipText>
           {!loading && pages.length > 0 && <p className="text-xs text-zinc-500">
             {t('count', {count: pages.length})}
           </p>}
