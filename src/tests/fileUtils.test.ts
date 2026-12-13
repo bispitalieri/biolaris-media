@@ -26,9 +26,11 @@ describe('file utilities', () => {
     expect(formatMegabytes(1024 * 1024)).toBe('1.0 MB');
   });
 
-  it('formats durations as zero-padded hours, minutes, and seconds', () => {
-    expect(formatDuration(0)).toBe('00:00:00');
+  it('formats short durations as minutes and seconds and long durations with hours', () => {
+    expect(formatDuration(0)).toBe('00:00');
+    expect(formatDuration(59)).toBe('00:59');
+    expect(formatDuration(60)).toBe('01:00');
     expect(formatDuration(3661.9)).toBe('01:01:01');
-    expect(formatDuration(-1)).toBe('00:00:00');
+    expect(formatDuration(-1)).toBe('00:00');
   });
 });

@@ -113,8 +113,6 @@ export async function notifySystem(
   body?: string,
   jobId?: string,
 ): Promise<void> {
-  if (!loadAppSettings().general.desktopNotifications) return;
-
   const {default: i18n} = await import('./i18n');
   const details = getJobDetails(jobId);
   const operation = details?.operationKey
@@ -155,7 +153,7 @@ export async function notifySystem(
 
   if (jobId && kind !== 'error') clearJobNotificationTarget(jobId);
 
-  if (!isTauri() || kind === 'pending') return;
+  if (!isTauri() || kind === 'pending' || !loadAppSettings().general.desktopNotifications) return;
 
   try {
     let permissionGranted = await isPermissionGranted();

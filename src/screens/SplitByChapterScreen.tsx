@@ -17,7 +17,7 @@ import {
   type ChapterOutputFormat,
   type JobUpdate
 } from '@/lib/media';
-import {getBasename} from '@/lib/fileUtils';
+import {getBasename, getFileExtension} from '@/lib/fileUtils';
 import {useJobProgress} from '@/hooks/useJobProgress';
 import {formatDuration} from '@/lib/format';
 
@@ -52,6 +52,7 @@ export function SplitByChapterScreen() {
   const [previewTime, setPreviewTime] = useState(0);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const audioSourceRef = useRef<HTMLSourceElement>(null);
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
   const previewRequest = useRef(0);
   const previewRange = useRef<ChapterPreview | null>(null);
@@ -63,7 +64,11 @@ export function SplitByChapterScreen() {
   const stopPreview = useCallback(() => {
     previewRequest.current++;
     previewRange.current = null;
-    audioRef.current?.pause();
+    const audio = audioRef.current;
+    audio?.pause();
+    audioSourceRef.current?.removeAttribute('src');
+    audioSourceRef.current?.removeAttribute('type');
+    audio?.load();
     setPlayingChapter(null);
     setLoadingChapter(null);
     setPreviewError(null);
@@ -94,6 +99,9 @@ export function SplitByChapterScreen() {
     const request = ++previewRequest.current;
     previewRange.current = null;
     audio.pause();
+    audioSourceRef.current?.removeAttribute('src');
+    audioSourceRef.current?.removeAttribute('type');
+    audio.load();
     setPlayingChapter(null);
     setPreviewError(null);
     setLoadingChapter(chapter.index);
@@ -101,7 +109,9 @@ export function SplitByChapterScreen() {
       const path = await prepareAudioPreview(selection.path);
       if (request !== previewRequest.current) return;
       const source = convertFileSrc(path);
-      if (audio.getAttribute('src') !== source || audio.readyState === 0) {
+      const sourceElement = audioSourceRef.current;
+      if (!sourceElement) throw new Error(t('previewUnsupported'));
+      if (sourceElement.src !== source || audio.readyState === 0) {
         await new Promise<void>((resolve, reject) => {
           const cleanup = () => {
             audio.removeEventListener('loadedmetadata', onLoaded);
@@ -117,7 +127,12 @@ export function SplitByChapterScreen() {
           };
           audio.addEventListener('loadedmetadata', onLoaded);
           audio.addEventListener('error', onError);
-          audio.src = source;
+          if (getFileExtension(selection.path) === 'm4b') {
+            sourceElement.type = 'audio/mp4';
+          } else {
+            sourceElement.removeAttribute('type');
+          }
+          sourceElement.src = source;
           audio.load();
         });
       }
@@ -139,7 +154,11 @@ export function SplitByChapterScreen() {
 
   useEffect(() => () => {
     previewRequest.current++;
-    audioRef.current?.pause();
+    const audio = audioRef.current;
+    audio?.pause();
+    audioSourceRef.current?.removeAttribute('src');
+    audioSourceRef.current?.removeAttribute('type');
+    audio?.load();
   }, []);
 
   const applyUpdate = useCallback((update: JobUpdate) => {
@@ -311,6 +330,7 @@ export function SplitByChapterScreen() {
         }}
         onPause={() => setPlayingChapter(null)}
       >
+        <source ref={audioSourceRef}/>
         <track
           kind="captions"
           src="data:text/vtt;charset=utf-8,WEBVTT"

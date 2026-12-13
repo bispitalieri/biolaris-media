@@ -217,5 +217,12 @@ pub struct ChapterFileInfo {
 /// Emit a job update to the frontend.
 pub fn emit_job_update(app: &tauri::AppHandle, event: &str, update: JobUpdate) {
   use tauri::Emitter;
-  let _ = app.emit(event, update.clone());
+  if let Err(error) = app.emit(event, update.clone()) {
+    tracing::error!(
+      event,
+      job_id = %update.id,
+      %error,
+      "Could not emit job update to the frontend"
+    );
+  }
 }

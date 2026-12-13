@@ -1,10 +1,13 @@
-import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import {MergeAudioScreen} from '../screens/MergeAudioScreen';
 
 vi.mock('../components/DropZone', () => ({
   DropZone: ({onFiles}: {onFiles: (paths: string[]) => void}) => (
-    <button type="button" onClick={() => onFiles(['/music/first.mp3', '/music/second.mp3'])}>Pick audio</button>
+    <>
+      <button type="button" onClick={() => onFiles(['/music/first.mp3', '/music/second.mp3'])}>Pick audio</button>
+      <button type="button" onClick={() => onFiles(['/music/audiobook.m4b'])}>Pick audiobook</button>
+    </>
   ),
 }));
 
@@ -16,8 +19,8 @@ vi.mock('../lib/media', () => ({
   enqueueMergeAudio: vi.fn().mockResolvedValue('job-1'),
   openOutputDirectory: vi.fn(),
   openOutputFile: vi.fn(),
-  prepareAudioPreview: vi.fn(),
-  probeAudioFile: vi.fn().mockResolvedValue(undefined),
+  prepareAudioPreview: vi.fn().mockImplementation((path: string) => Promise.resolve(path)),
+  probeAudioFile: vi.fn().mockResolvedValue({duration: 1}),
   showInFinder: vi.fn().mockResolvedValue(undefined),
   subscribeToProgress: vi.fn().mockResolvedValue(() => {}),
 }));
@@ -40,9 +43,42 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-describe('MergeAudioScreen track reordering', () => {
+describe('MergeAudioScreen', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('hints the browser to decode M4B previews as MP4 audio', async () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
+    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+    const {container} = render(<MergeAudioScreen/>);
+    fireEvent.click(screen.getByRole('button', {name: 'Pick audiobook'}));
+
+    await screen.findByText('audiobook.m4b');
+    fireEvent.click(screen.getByRole('button', {name: 'play:audiobook.m4b'}));
+
+    const source = await waitFor(() => {
+      const element = container.querySelector('audio source');
+      expect(element).toHaveAttribute('type', 'audio/mp4');
+      return element;
+    });
+    expect(source).toHaveAttribute('src', 'asset:///music/audiobook.m4b');
+    expect(play).toHaveBeenCalled();
+
+    const audio = container.querySelector('audio');
+    if (!audio) throw new Error('Audio preview was not rendered');
+    Object.defineProperty(audio, 'paused', {configurable: true, value: false});
+    Object.defineProperty(audio, 'currentSrc', {
+      configurable: true,
+      value: 'asset:///music/audiobook.m4b',
+    });
+    fireEvent.error(audio);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
   it('moves a track to the drop position and highlights the target while dragging', async () => {

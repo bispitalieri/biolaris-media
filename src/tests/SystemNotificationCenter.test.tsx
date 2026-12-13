@@ -20,6 +20,7 @@ function renderNotificationCenter(route = '/convert') {
 describe('system notification center', () => {
   afterEach(() => {
     vi.useRealTimers();
+    window.localStorage.removeItem('biolaris-settings');
   });
 
   it('automatically dismisses error toasts after 1.5 seconds', () => {
@@ -64,6 +65,19 @@ describe('system notification center', () => {
     const notification = screen.getByRole('status');
     expect(notification).toHaveTextContent('photo.jpg');
     expect(notification).toHaveTextContent(i18n.t('convert'));
+  });
+
+  it('keeps in-app notifications enabled when desktop notifications are disabled', async () => {
+    window.localStorage.setItem('biolaris-settings', JSON.stringify({
+      general: {desktopNotifications: false},
+    }));
+    renderNotificationCenter();
+
+    await act(async () => {
+      await notifySystem('error', 'Preview failed');
+    });
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Preview failed');
   });
 
   it('navigates to the source item from the notification inbox', () => {

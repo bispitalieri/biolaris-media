@@ -61,6 +61,7 @@ export function MergeAudioScreen() {
   const [previewTime, setPreviewTime] = useState(0);
   const [previewDuration, setPreviewDuration] = useState(0);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const audioSourceRef = useRef<HTMLSourceElement>(null);
   const optionsButtonRef = useRef<HTMLButtonElement>(null);
   const previewRequest = useRef(0);
   const {registerJob, clearJobs} = useJobProgress();
@@ -79,6 +80,9 @@ export function MergeAudioScreen() {
   const stopPreview = () => {
     previewRequest.current++;
     audioRef.current?.pause();
+    audioSourceRef.current?.removeAttribute('src');
+    audioSourceRef.current?.removeAttribute('type');
+    audioRef.current?.load();
     setPreviewTrack(null);
     setPlayingPath(null);
     setPreviewLoadingPath(null);
@@ -93,8 +97,11 @@ export function MergeAudioScreen() {
     if (previewTrack?.trackPath === track.path && audio) {
       if (audio.paused) {
         setPreviewError(null);
+        const request = previewRequest.current;
         void audio.play().catch((reason: unknown) => {
-          setPreviewError(t('previewError', {error: String(reason)}));
+          if (request === previewRequest.current && audio.paused) {
+            setPreviewError(t('previewError', {error: String(reason)}));
+          }
         });
       } else {
         audio.pause();
@@ -104,6 +111,10 @@ export function MergeAudioScreen() {
 
     const request = ++previewRequest.current;
     audio?.pause();
+    audioSourceRef.current?.removeAttribute('src');
+    audioSourceRef.current?.removeAttribute('type');
+    audio?.load();
+    setPreviewTrack(null);
     setPlayingPath(null);
     setPreviewError(null);
     setPreviewLoadingPath(track.path);
@@ -122,17 +133,29 @@ export function MergeAudioScreen() {
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio || !previewTrack) return;
-    audio.src = convertFileSrc(previewTrack.path);
+    const source = audioSourceRef.current;
+    if (!audio || !source || !previewTrack) return;
+    if (getFileExtension(previewTrack.trackPath) === 'm4b') {
+      source.type = 'audio/mp4';
+    } else {
+      source.removeAttribute('type');
+    }
+    source.src = convertFileSrc(previewTrack.path);
     audio.load();
+    const request = previewRequest.current;
     void audio.play().catch((reason: unknown) => {
-      setPreviewError(t('previewError', {error: String(reason)}));
+      if (request === previewRequest.current && audio.paused) {
+        setPreviewError(t('previewError', {error: String(reason)}));
+      }
     });
   }, [previewTrack, t]);
 
   useEffect(() => () => {
     previewRequest.current++;
     audioRef.current?.pause();
+    audioSourceRef.current?.removeAttribute('src');
+    audioSourceRef.current?.removeAttribute('type');
+    audioRef.current?.load();
   }, []);
 
   const changed = () => {
@@ -256,7 +279,7 @@ export function MergeAudioScreen() {
 
   const finishTrackDrag = (event: ReactPointerEvent<HTMLButtonElement>, cancelled = false) => {
     const session = dragSession.current;
-    if (!session || session.pointerId !== event.pointerId) return;
+    if (session?.pointerId !== event.pointerId) return;
     const target = cancelled ? null : getDropTarget(event.clientX, event.clientY);
     if (target) moveTrack(session.path, target.path, target.position);
     dragSession.current = null;
@@ -306,10 +329,8 @@ export function MergeAudioScreen() {
       {outputPath && <>
         <p className="mt-3 break-all text-xs text-zinc-400">{t('slideshowOutput')}: {outputPath}</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" onClick={() => { setOpenError(null); void openOutputFile(outputPath).catch((reason) => setOpenError(String(reason))); }}
-                  className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">{t('openOutputFile')}</button>
-          <button type="button" onClick={() => { setOpenError(null); void openOutputDirectory(outputPath).catch((reason) => setOpenError(String(reason))); }}
-                  className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">{t('openOutputDirectory')}</button>
+          <button type="button" onClick={() => { setOpenError(null); void openOutputFile(outputPath).catch((reason) => setOpenError(String(reason))); }} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">{t('openOutputFile')}</button>
+          <button type="button" onClick={() => { setOpenError(null); void openOutputDirectory(outputPath).catch((reason) => setOpenError(String(reason))); }} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800">{t('openOutputDirectory')}</button>
         </div>
       </>}
     </section>}
@@ -335,27 +356,30 @@ export function MergeAudioScreen() {
                     ? 'border-violet-600/70 bg-violet-950/20'
                     : 'border-zinc-800 bg-zinc-900/60'
             }`}>
-            <input type="checkbox" aria-label={t('select', {name: track.name})} checked={selectedPaths.includes(track.path)}
-                   disabled={running} onChange={() => setSelectedPaths((current) => current.includes(track.path)
-                     ? current.filter((path) => path !== track.path)
-                     : [...current, track.path])} className="accent-violet-500"/>
-            <button type="button" draggable={false} disabled={running}
-                    aria-label={t('reorder', {name: track.name})}
-                    title={t('reorder', {name: track.name})}
-                    onPointerDown={(event) => startTrackDrag(event, track.path)}
-                    onPointerMove={updateTrackDrag}
-                    onPointerUp={(event) => finishTrackDrag(event)}
-                    onPointerCancel={(event) => finishTrackDrag(event, true)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'ArrowUp' && index > 0) {
-                        event.preventDefault();
-                        moveTrack(track.path, tracks[index - 1].path, 'before');
-                      } else if (event.key === 'ArrowDown' && index < tracks.length - 1) {
-                        event.preventDefault();
-                        moveTrack(track.path, tracks[index + 1].path, 'after');
-                      }
-                    }}
-                    className="grid h-8 w-8 shrink-0 touch-none place-items-center rounded-md text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200 active:cursor-grabbing disabled:cursor-not-allowed">
+            <input type="checkbox" aria-label={t('select', {name: track.name})} checked={selectedPaths.includes(track.path)} disabled={running} onChange={() => setSelectedPaths((current) => current.includes(track.path)
+              ? current.filter((path) => path !== track.path)
+              : [...current, track.path])} className="accent-violet-500"/>
+            <button
+              type="button"
+              draggable={false}
+              disabled={running}
+              aria-label={t('reorder', {name: track.name})}
+              title={t('reorder', {name: track.name})}
+              onPointerDown={(event) => startTrackDrag(event, track.path)}
+              onPointerMove={updateTrackDrag}
+              onPointerUp={(event) => finishTrackDrag(event)}
+              onPointerCancel={(event) => finishTrackDrag(event, true)}
+              onKeyDown={(event) => {
+                if (event.key === 'ArrowUp' && index > 0) {
+                  event.preventDefault();
+                  moveTrack(track.path, tracks[index - 1].path, 'before');
+                } else if (event.key === 'ArrowDown' && index < tracks.length - 1) {
+                  event.preventDefault();
+                  moveTrack(track.path, tracks[index + 1].path, 'after');
+                }
+              }}
+              className="grid h-8 w-8 shrink-0 touch-none place-items-center rounded-md text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200 active:cursor-grabbing disabled:cursor-not-allowed"
+            >
               <FontAwesomeIcon icon={faGripVertical} aria-hidden="true" className="cursor-grab"/>
             </button>
             <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-zinc-800 text-zinc-400"><FontAwesomeIcon icon={faMusic}/></div>
@@ -363,57 +387,75 @@ export function MergeAudioScreen() {
               <TooltipText as="p" className="truncate text-sm font-medium">{track.name}</TooltipText>
               <TooltipText as="p" className="truncate text-xs text-zinc-500">{track.path}</TooltipText>
               <div className="mt-1.5 flex items-center gap-2 text-[11px] text-zinc-500">
-                <input type="range" min={0} max={track.duration ?? 0} step={0.1}
-                       value={previewTrack?.trackPath === track.path ? Math.min(previewTime, track.duration ?? 0) : 0}
-                       aria-label={t('seek', {name: track.name})} disabled={!track.duration || track.status !== 'ready'}
-                       onPointerDown={() => {
-                         if (previewTrack?.trackPath !== track.path) void togglePreview(track);
-                       }}
-                       onChange={(event) => {
-                         const time = Number(event.currentTarget.value);
-                         setPreviewTime(time);
-                         if (audioRef.current) audioRef.current.currentTime = time;
-                       }}
-                       className="audio-progress h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full disabled:cursor-not-allowed disabled:opacity-40"
-                       style={{background: `linear-gradient(to right, #71717a 0%, #71717a ${track.duration ? ((previewTrack?.trackPath === track.path ? previewTime : 0) / track.duration) * 100 : 0}%, #09090b ${track.duration ? ((previewTrack?.trackPath === track.path ? previewTime : 0) / track.duration) * 100 : 0}%, #09090b 100%)`}}/>
+                <input
+                  type="range"
+                  min={0}
+                  max={track.duration ?? 0}
+                  step={0.1}
+                  value={previewTrack?.trackPath === track.path ? Math.min(previewTime, track.duration ?? 0) : 0}
+                  aria-label={t('seek', {name: track.name})} disabled={!track.duration || track.status !== 'ready'}
+                  onPointerDown={() => {
+                    if (previewTrack?.trackPath !== track.path) void togglePreview(track);
+                  }}
+                  onChange={(event) => {
+                    const time = Number(event.currentTarget.value);
+                    setPreviewTime(time);
+                    if (audioRef.current) audioRef.current.currentTime = time;
+                  }}
+                  className="audio-progress h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{background: `linear-gradient(to right, #71717a 0%, #71717a ${track.duration ? ((previewTrack?.trackPath === track.path ? previewTime : 0) / track.duration) * 100 : 0}%, #09090b ${track.duration ? ((previewTrack?.trackPath === track.path ? previewTime : 0) / track.duration) * 100 : 0}%, #09090b 100%)`}}
+                />
                 <span className="shrink-0 tabular-nums">{formatDuration(previewTrack?.trackPath === track.path ? previewTime : 0)} / {formatDuration(track.duration ?? 0)}</span>
               </div>
               {track.status === 'checking' && <p className="mt-1 text-xs text-zinc-400">{t('checking')}</p>}
               {track.status === 'invalid' && <p className="mt-1 text-xs text-orange-300">{t('unreadable', {error: track.error})}</p>}
             </div>
             <span className="shrink-0 text-xs text-zinc-500">{index + 1}</span>
-            <button type="button"
-                    aria-label={playingPath === track.path ? t('pause', {name: track.name}) : t('play', {name: track.name})}
-                    title={playingPath === track.path ? t('pause', {name: track.name}) : t('play', {name: track.name})}
-                    disabled={track.status !== 'ready' || running || previewLoadingPath === track.path}
-                    onClick={() => void togglePreview(track)}
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-violet-300 hover:bg-violet-950/60 hover:text-violet-200 disabled:opacity-30">
+            <button
+              type="button"
+              aria-label={playingPath === track.path ? t('pause', {name: track.name}) : t('play', {name: track.name})}
+              title={playingPath === track.path ? t('pause', {name: track.name}) : t('play', {name: track.name})}
+              disabled={track.status !== 'ready' || running || previewLoadingPath === track.path}
+              onClick={() => void togglePreview(track)}
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-violet-300 hover:bg-violet-950/60 hover:text-violet-200 disabled:opacity-30"
+            >
               <FontAwesomeIcon icon={playingPath === track.path ? faPause : faPlay} className="text-xs"/>
             </button>
-            <button type="button" aria-label={t('showInFinder')} title={t('showInFinder')}
-                    onClick={() => void showInFinder(track.path).catch((reason) => setOpenError(String(reason)))}
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100">
+            <button type="button" aria-label={t('showInFinder')} title={t('showInFinder')} onClick={() => void showInFinder(track.path).catch((reason) => setOpenError(String(reason)))} className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100">
               <FontAwesomeIcon icon={faFolderOpen} className="text-xs"/>
             </button>
-            <button type="button" aria-label={t('removeFile', {name: track.name})} onClick={() => removePaths([track.path])}
-                    disabled={running} className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-red-950/60 hover:text-red-300 disabled:opacity-30">
+            <button type="button" aria-label={t('removeFile', {name: track.name})} onClick={() => removePaths([track.path])} disabled={running} className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-red-950/60 hover:text-red-300 disabled:opacity-30">
               <FontAwesomeIcon icon={faTrash} className="text-xs"/>
             </button>
           </article>)}
         </div>}
       <audio
-          ref={audioRef}
-          preload="metadata"
-          className="hidden"
-          onLoadedMetadata={(event) => setPreviewDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
-          onTimeUpdate={(event) => setPreviewTime(event.currentTarget.currentTime)}
-          onPlay={() => setPlayingPath(previewTrack?.trackPath ?? null)}
-          onPause={() => setPlayingPath(null)}
-          onError={() => {
-            setPlayingPath(null);
-            setPreviewError(t('previewError', {error: t('unsupportedPreview')}));
-          }}
+        ref={audioRef}
+        preload="metadata"
+        className="hidden"
+        onLoadedMetadata={(event) => {
+          setPreviewDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0);
+          setPreviewError(null);
+        }}
+        onTimeUpdate={(event) => setPreviewTime(event.currentTarget.currentTime)}
+        onPlay={() => {
+          setPlayingPath(previewTrack?.trackPath ?? null);
+          setPreviewError(null);
+        }}
+        onPause={() => setPlayingPath(null)}
+        onError={(event) => {
+          const audio = event.currentTarget;
+          const source = audioSourceRef.current;
+          if (!previewTrack
+            || !source?.src
+            || audio.currentSrc !== source.src
+            || !audio.paused
+            || audio.error?.code === 1) return;
+          setPlayingPath(null);
+          setPreviewError(t('previewError', {error: t('unsupportedPreview')}));
+        }}
       >
+        <source ref={audioSourceRef}/>
         <track
           kind="captions"
           src="data:text/vtt;charset=utf-8,WEBVTT"
@@ -454,8 +496,7 @@ export function MergeAudioScreen() {
             <div className="grid gap-4">
               <label className="flex flex-col gap-2 text-sm font-medium">
                 <span>{t('outputFormat')}</span>
-                <select value={format} disabled={running} onChange={(event) => setMergeFormat(event.target.value as MergeAudioFormat)}
-                        className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-zinc-100 disabled:opacity-50">
+                <select value={format} disabled={running} onChange={(event) => setMergeFormat(event.target.value as MergeAudioFormat)} className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-zinc-100 disabled:opacity-50">
                   <option value="first">{t('sameAsFirst', {format: outputFormat.toUpperCase()})}</option>
                   {formats.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}
                 </select>
@@ -473,8 +514,7 @@ export function MergeAudioScreen() {
                 </span>
               </label>
               {outputFormat === 'm4b' && <label className="flex items-center gap-2 text-sm text-zinc-300">
-                <input type="checkbox" checked={addChapterMarkers} disabled={running}
-                       onChange={(event) => setChapterMarkers(event.target.checked)} className="accent-violet-500"/>
+                <input type="checkbox" checked={addChapterMarkers} disabled={running} onChange={(event) => setChapterMarkers(event.target.checked)} className="accent-violet-500"/>
                 {t('chapterMarkers')}
               </label>}
             </div>
@@ -496,6 +536,5 @@ export function MergeAudioScreen() {
         </div>
       </StickyActionBar>
     </section>
-
   </>;
 }

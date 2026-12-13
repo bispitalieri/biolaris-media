@@ -74,7 +74,7 @@ describe('SlideshowScreen options popover', () => {
     fireEvent.loadedMetadata(preview);
 
     await waitFor(() => {
-      expect(preview.closest('article')).toHaveTextContent('1920 × 1080 · 2 KB · 00:00:06');
+      expect(preview.closest('article')).toHaveTextContent('1920 × 1080 · 2 KB · 00:06');
     });
 
     fireEvent.click(screen.getByRole('button', {name: 'createSlideshow'}));
