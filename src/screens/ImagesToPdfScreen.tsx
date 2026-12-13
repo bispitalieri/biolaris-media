@@ -2,7 +2,7 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faArrowDown, faArrowUp, faFilePdf, faGripVertical, faLock, faSliders, faTrash} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
-import {useAppSettings} from '@/lib/settings';
+import {useAppSettings} from '@/providers/SettingsProvider';
 import {DropZone} from '@/components/DropZone';
 import {AnchoredPopover} from '@/components/AnchoredPopover';
 import {StickyActionBar} from '@/components/StickyActionBar';

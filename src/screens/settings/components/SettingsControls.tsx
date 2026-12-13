@@ -10,7 +10,7 @@ export function SelectControl({children, ...props}: Readonly<SelectHTMLAttribute
       <select {...props} className={`${selectClass} pr-9 ${props.className ?? ''}`}>
         {children}
       </select>
-      <span className="pointer-events-none absolute inset-y-0 right-3 flex flex-col justify-center text-[8px] leading-[7px] text-zinc-400" aria-hidden="true">
+      <span className="pointer-events-none absolute inset-y-0 right-3 flex flex-col justify-center text-[8px] leading-1.75 text-zinc-400" aria-hidden="true">
         <FontAwesomeIcon icon={faChevronUp} />
         <FontAwesomeIcon icon={faChevronDown} />
       </span>

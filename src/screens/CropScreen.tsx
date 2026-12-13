@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useRef, useState, type PointerEvent} from 'react';
 import {readFile} from '@tauri-apps/plugin-fs';
 import {useTranslation} from 'react-i18next';
-import {useAppSettings} from '../lib/settings';
+import {useAppSettings} from '@/providers/SettingsProvider';
 import {DropZone} from '../components/DropZone';
 import {TooltipText} from '../components/TooltipText';
 import {ActionBar} from '../components/ActionBar';

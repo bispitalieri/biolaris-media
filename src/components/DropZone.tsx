@@ -15,6 +15,8 @@ type Props = {
   description?: string;
 };
 
+type CommonTranslationKey = keyof typeof import('../locales/en/common.json');
+
 const imageExtensions = [
   'jpg', 'jpeg', 'png', 'webp', 'avif', 'gif', 'bmp', 'svg'
 ];
@@ -44,7 +46,7 @@ export function DropZone({onFiles, imageOnly = false, videoOnly = false, audioOn
 
   const handleFileSelect = async () => {
     try {
-      const ext = allowedExtensions ?? (imageOnly ? imageExtensions : videoOnly ? videoExtensions : audioOnly ? audioExtensions : [
+      let ext = [
         // === IMAGES & PHOTOS ===
         'jpg', 'jpeg', 'png', 'webp', 'webp2', 'heic', 'heif', 'avif', 'jxl', 'bpg', 'gif', 'bmp', 'tiff', 'tif', 'svg',
         'ico', 'icns', 'jfif', 'pjpeg', 'pjpg', 'ape', 'psd', 'ai', 'xcf', 'tga', 'dds', 'hdr', 'exr', 'wmf', 'emf', 'eps',
@@ -61,11 +63,21 @@ export function DropZone({onFiles, imageOnly = false, videoOnly = false, audioOn
         'mp3', 'wav', 'ogg', 'oga', 'mka', 'flac', 'm4a', 'm4r', 'aac', 'adts', 'wma', 'alac', 'aiff', 'aif', 'ape',
         'pcm', 'opus', 'spx', 'amr', 'gsm', 'mid', 'midi', 'm4b', 'm4p', 'mpc', 'wv', 'dsf', 'dff', 'caf', 'tak', 'tta',
         'ra', 'ram', 'au', 'snd', 'voc'
-      ]);
+      ];
+      if (audioOnly) ext = audioExtensions;
+      if (videoOnly) ext = videoExtensions;
+      if (imageOnly) ext = imageExtensions;
+      if (allowedExtensions) ext = allowedExtensions;
+
+      let filterName: CommonTranslationKey = 'mediaAndDocuments';
+      if (audioOnly) filterName = 'audio';
+      if (videoOnly) filterName = 'videos';
+      if (imageOnly) filterName = 'images';
+
       const selected = await open({
         multiple: allowedExtensions || imageOnly || videoOnly || audioOnly ? multiple : true,
         filters: [{
-          name: title || t(imageOnly ? 'images' : videoOnly ? 'videos' : audioOnly ? 'audio' : 'mediaAndDocuments'),
+          name: title || t(filterName),
           extensions: ext
         }]
       });
@@ -103,7 +115,7 @@ export function DropZone({onFiles, imageOnly = false, videoOnly = false, audioOn
     })
       .then((fn) => { if (alive) unlisten = fn; else fn(); })
       .catch(() => {
-        // Drag-drop listener failed — drop zone won't work, but app continues.
+        // Drag-and-drop listener failed — drop zone won't work, but app continues.
       });
 
     return () => {
@@ -112,12 +124,37 @@ export function DropZone({onFiles, imageOnly = false, videoOnly = false, audioOn
     };
   }, [imageOnly, videoOnly, audioOnly, multiple, allowedExtensions, onFiles]);
 
+  let dropTitleKey: CommonTranslationKey = 'dropTitle';
+  let dropDescriptionKey: CommonTranslationKey = 'dropDescription';
+  if (audioOnly) {
+    dropTitleKey = 'audioDropTitle';
+    dropDescriptionKey = 'audioDropDescription';
+  }
+  if (videoOnly) {
+    dropTitleKey = 'videosDropTitle';
+    dropDescriptionKey = 'videosDropDescription';
+  }
+  if (imageOnly) {
+    if (multiple) {
+      dropTitleKey = 'imagesDropTitle';
+      dropDescriptionKey = 'imagesDropDescription';
+    } else {
+      dropTitleKey = 'imageDropTitle';
+      dropDescriptionKey = 'imageDropDescription';
+    }
+  }
+
   return (
     <section
       className={`rounded-2xl border border-dashed p-3 text-center transition ${hovering ? 'border-violet-400 bg-violet-500/10' : 'border-zinc-700 bg-zinc-900/50'}`}>
-      <div className="mx-auto mb-3 grid h-12 w-12 cursor-pointer place-items-center rounded-xl bg-zinc-800 text-2xl" onClick={handleFileSelect}>＋</div>
-      <h2 className="text-lg font-medium">{title ?? t(imageOnly ? (multiple ? 'imagesDropTitle' : 'imageDropTitle') : videoOnly ? 'videosDropTitle' : audioOnly ? 'audioDropTitle' : 'dropTitle')}</h2>
-      <p className="mt-1 text-sm text-zinc-400">{description ?? t(imageOnly ? (multiple ? 'imagesDropDescription' : 'imageDropDescription') : videoOnly ? 'videosDropDescription' : audioOnly ? 'audioDropDescription' : 'dropDescription')}</p>
+      <button
+        type="button"
+        aria-label={title ?? t(dropTitleKey)}
+        onClick={handleFileSelect}
+        className="mx-auto mb-3 grid h-12 w-12 cursor-pointer place-items-center rounded-xl bg-zinc-800 text-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+      >＋</button>
+      <h2 className="text-lg font-medium">{title ?? t(dropTitleKey)}</h2>
+      <p className="mt-1 text-sm text-zinc-400">{description ?? t(dropDescriptionKey)}</p>
     </section>
   );
 }

@@ -65,7 +65,7 @@ export function AnchoredPopover({children, id, labelledBy, onClose, open, trigge
       id={id}
       ref={refs.setFloating}
       {...getFloatingProps({'aria-labelledby': labelledBy})}
-      className="anchored-options-popover fixed z-50 w-[22rem] max-w-[calc(100vw-24px)] rounded-[14px] p-4"
+      className="anchored-options-popover fixed z-50 w-88 max-w-[calc(100vw-24px)] rounded-[14px] p-4"
       data-side={placement.split('-')[0]}
       style={{
         ...floatingStyles,

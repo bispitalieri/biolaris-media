@@ -1,5 +1,5 @@
 import {useTranslation} from 'react-i18next';
-import {faFilePdf, faGear, faImage, faMusic, faVideo} from '@fortawesome/free-solid-svg-icons';
+import {faFilePdf, faGear, faImage, faMusic, faVideo, type IconDefinition} from '@fortawesome/free-solid-svg-icons';
 import {MEDIA_FORMATS, type AppSettings, type MediaCategory} from '@/lib/settings';
 import {matchesSearch, settingsCardClass, tabIconColors} from '../utils';
 import {CardHeading, SelectControl} from './SettingsControls';
@@ -13,6 +13,13 @@ type MediaSettingsProps = {
   onQualityChange: (format: string, quality: number) => void;
 };
 
+const iconMap: Record<MediaCategory, IconDefinition> = {
+  images: faImage,
+  audio: faMusic,
+  videos: faVideo,
+  pdf: faFilePdf,
+};
+
 export function MediaSettings({category, settings, title, searchQuery, onDefaultFormatChange, onQualityChange}: Readonly<MediaSettingsProps>) {
   const {t} = useTranslation('settings');
   const categorySettings = settings.media[category];
@@ -23,7 +30,7 @@ export function MediaSettings({category, settings, title, searchQuery, onDefault
     <div className="space-y-4">
       {matchesSearch(searchQuery, t('defaultOutputFormat'), t('defaultOutputFormatDescription', {category: title.toLowerCase()}), categorySettings.defaultFormat, ...formats) && <section className={settingsCardClass}>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <CardHeading icon={category === 'images' ? faImage : category === 'audio' ? faMusic : category === 'videos' ? faVideo : faFilePdf} title={t('defaultOutputFormat')} description={t('defaultOutputFormatDescription', {category: title.toLowerCase()})} color={tabIconColors[category]} compact />
+          <CardHeading icon={iconMap[category]} title={t('defaultOutputFormat')} description={t('defaultOutputFormatDescription', {category: title.toLowerCase()})} color={tabIconColors[category]} compact />
           <div className="w-full sm:w-48">
             <SelectControl id="default-format" value={categorySettings.defaultFormat} onChange={(event) => onDefaultFormatChange(event.target.value)}>
               {formats.map((format) => <option key={format} value={format}>{format.toUpperCase()}</option>)}

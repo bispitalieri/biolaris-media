@@ -1,11 +1,13 @@
 import {useCallback, useEffect, useState} from 'react';
 import {DropZone} from '@/components/DropZone';
 import {ConversionQueue, type QueueItem} from '@/screens/convert/components/ConversionQueue';
-import {enqueueConversion, getParallelism, openOutputDirectory as openOutputDirectoryCommand, openOutputFile, type OutputFormat, detectFileType} from '@/lib/media';
-import {getConfiguredFormat, getConfiguredQuality, useAppSettings} from '@/lib/settings';
+import {enqueueConversion, getParallelism, type OutputFormat, detectFileType} from '@/lib/media';
+import {getConfiguredFormat, getConfiguredQuality} from '@/lib/settings';
+import {useAppSettings} from '@/providers/SettingsProvider';
 import {createNotificationBatch, registerJobNotificationTarget, skipNotificationBatchJob, type NotificationBatch} from '@/lib/notifications';
 import {useTranslation} from 'react-i18next';
 import {useQueueJobProgress} from '@/hooks/useQueueJobProgress';
+import {useOutputActions} from '@/hooks/useOutputActions';
 import {getBasename, removeFileExtension} from '@/lib/fileUtils';
 
 function outputForConvert(path: string, format: OutputFormat) {
@@ -17,7 +19,7 @@ export function ConvertScreen() {
   const {settings} = useAppSettings();
   const [items, setItems] = useState<QueueItem[]>([]);
   const [parallelism, setParallelism] = useState(1);
-  const [openError, setOpenError] = useState<string | null>(null);
+  const {openError, openOutput, openOutputDirectory} = useOutputActions();
   const registerJob = useQueueJobProgress<QueueItem>(setItems);
 
   useEffect(() => {
@@ -75,24 +77,6 @@ export function ConvertScreen() {
       void convert(item, notificationBatch);
     }
   }, [convert]);
-
-  const openOutput = useCallback(async (path: string) => {
-    setOpenError(null);
-    try {
-      await openOutputFile(path);
-    } catch (error) {
-      setOpenError(String(error));
-    }
-  }, []);
-
-  const openOutputDirectory = useCallback(async (path: string) => {
-    setOpenError(null);
-    try {
-      await openOutputDirectoryCommand(path);
-    } catch (error) {
-      setOpenError(String(error));
-    }
-  }, []);
 
   const removeItemConvert = useCallback((path: string) => {
     setItems((all) => all.filter((item) => item.path !== path));

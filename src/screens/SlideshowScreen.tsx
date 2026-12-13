@@ -4,7 +4,7 @@ import {faArrowDown, faArrowUp, faChevronDown, faChevronUp, faImage, faSliders, 
 import {convertFileSrc} from '@tauri-apps/api/core';
 import {useTranslation} from 'react-i18next';
 import {TooltipText} from '../components/TooltipText';
-import {useAppSettings} from '../lib/settings';
+import {useAppSettings} from '@/providers/SettingsProvider';
 import {DropZone} from '../components/DropZone';
 import {AnchoredPopover} from '../components/AnchoredPopover';
 import {StickyActionBar} from '../components/StickyActionBar';

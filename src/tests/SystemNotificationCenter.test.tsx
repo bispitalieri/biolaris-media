@@ -1,6 +1,7 @@
 import {act, fireEvent, render, screen} from '@testing-library/react';
 import {afterEach, describe, expect, it, vi} from 'vitest';
-import {NotificationBell, NotificationCenterProvider} from '../components/SystemNotificationCenter';
+import {NotificationBell} from '../components/NotificationBell';
+import {SystemNotificationCenterProvider} from '@/providers/SystemNotificationCenterProvider';
 import {APP_JOB_PROGRESS_EVENT, APP_NOTIFICATION_EVENT, notifySystem, registerJobNotificationTarget, type AppNotification} from '../lib/notifications';
 import i18n from '../lib/i18n';
 
@@ -12,7 +13,7 @@ function emitNotification(kind: AppNotification['kind'], id: number, body = `${k
 
 function renderNotificationCenter(route = '/convert') {
   return render(
-    <NotificationCenterProvider route={route}><NotificationBell key={route} /></NotificationCenterProvider>,
+    <SystemNotificationCenterProvider route={route}><NotificationBell key={route} /></SystemNotificationCenterProvider>,
   );
 }
 
@@ -188,7 +189,7 @@ describe('system notification center', () => {
     expect(screen.getAllByText('error title')).toHaveLength(2);
 
     rerender(
-      <NotificationCenterProvider route="/compress"><NotificationBell /></NotificationCenterProvider>,
+      <SystemNotificationCenterProvider route="/compress"><NotificationBell /></SystemNotificationCenterProvider>,
     );
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();

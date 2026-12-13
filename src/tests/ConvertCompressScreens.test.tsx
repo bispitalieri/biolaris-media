@@ -30,6 +30,9 @@ vi.mock('@/lib/media', () => ({
 vi.mock('@/lib/settings', () => ({
   getConfiguredFormat: vi.fn(() => 'png'),
   getConfiguredQuality: vi.fn(() => 80),
+}));
+
+vi.mock('@/providers/SettingsProvider', () => ({
   useAppSettings: () => ({settings: {general: {autoRenameOutputs: false}}}),
 }));
 

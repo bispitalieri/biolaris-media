@@ -17,7 +17,7 @@ vi.mock('../lib/windows', () => ({
   openRuntimeLicensesWindow: vi.fn(),
   startOnboardingFromSettings: vi.fn(),
 }));
-vi.mock('../lib/updater', () => ({
+vi.mock('@/providers/UpdaterProvider', () => ({
   useUpdater: () => ({
     stage: 'idle',
     progress: 0,
@@ -32,8 +32,12 @@ vi.mock('../lib/updater', () => ({
 }));
 vi.mock('../lib/settings', async () => {
   const actual = await vi.importActual<typeof import('../lib/settings')>('../lib/settings');
+  return {...actual};
+});
+
+vi.mock('@/providers/SettingsProvider', async () => {
+  const actual = await vi.importActual<typeof import('../lib/settings')>('../lib/settings');
   return {
-    ...actual,
     useAppSettings: () => ({
       settings: actual.loadAppSettings(),
       updateSettings: updateSettingsMock,

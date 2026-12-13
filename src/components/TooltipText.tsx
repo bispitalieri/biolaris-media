@@ -165,7 +165,7 @@ export function TooltipText<T extends ElementType = 'span'>({
       <div
         id={tooltipId}
         role="tooltip"
-        className="pointer-events-none fixed z-[9999] max-h-[50vh] overflow-auto whitespace-normal break-words rounded-md border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-normal text-zinc-100 shadow-xl"
+        className="pointer-events-none fixed z-9999 max-h-[50vh] overflow-auto whitespace-normal wrap-break-word rounded-md border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-normal text-zinc-100 shadow-xl"
         style={{
           left: position.left,
           top: position.top,

@@ -3,8 +3,6 @@ import i18n from 'i18next';
 import {initReactI18next} from 'react-i18next';
 import {invoke, isTauri} from '@tauri-apps/api/core';
 
-export type Language = string;
-
 type LocaleValue = string | {[key: string]: LocaleValue};
 type LocaleFile = Record<string, LocaleValue>;
 
@@ -13,10 +11,10 @@ const localeFiles = import.meta.glob<LocaleFile>('../locales/*/*.json', {
   import: 'default',
 });
 
-const resources: Record<Language, Record<string, LocaleFile>> = {};
+const resources: Record<string, Record<string, LocaleFile>> = {};
 
 for (const [path, locale] of Object.entries(localeFiles)) {
-  const match = path.match(/\/([^/]+)\/([^/]+)\.json$/);
+  const match = /\/([^/]+)\/([^/]+)\.json$/.exec(path);
   if (!match) continue;
 
   const [, language, namespace] = match;
@@ -29,7 +27,7 @@ export const languageNames = Object.fromEntries(
     const languageName = locale.common?.languageName;
     return typeof languageName === 'string' ? [[code, languageName] as const] : [];
   }),
-) as Record<Language, string>;
+) as Record<string, string>;
 
 declare module 'i18next' {
   interface CustomTypeOptions {
@@ -60,7 +58,7 @@ declare module 'i18next' {
   }
 }
 
-function getInitialLanguage(): Language {
+function getInitialLanguage(): string {
   try {
     const saved = window.localStorage.getItem('biolaris-language');
     if (saved && saved in languageNames) return saved;
@@ -70,7 +68,7 @@ function getInitialLanguage(): Language {
   return 'en';
 }
 
-function syncBackendLocale(language: Language) {
+function syncBackendLocale(language: string) {
   if (!isTauri()) return;
   void invoke('set_backend_locale', {locale: language}).catch((error: unknown) => {
     console.error('Unable to synchronize the backend language:', error);

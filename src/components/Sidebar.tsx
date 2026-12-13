@@ -23,8 +23,8 @@ import {
   faWaveSquare,
 } from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
-import {openSettingsWindow} from '../lib/windows';
-import {useUpdater} from '../lib/updater';
+import {openSettingsWindow} from '@/lib/windows';
+import {useUpdater} from '@/providers/UpdaterProvider';
 import packageJson from '@root/package.json';
 import appIcon from '@root/src-tauri/icons/icon.png';
 
@@ -138,13 +138,19 @@ const Sidebar = () => {
     setWidth(Math.min(SIDEBAR_MAX_WIDTH, Math.max(SIDEBAR_MIN_WIDTH, nextWidth)));
   };
 
-  const handleResizePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const handleResizePointerMove = (event: ReactPointerEvent<HTMLInputElement>) => {
     if (event.buttons !== 1) return;
     const left = sidebarRef.current?.getBoundingClientRect().left ?? 0;
     resizeTo(event.clientX - left);
   };
 
-  const handleResizeKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const handleResizeKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.currentTarget.blur();
+      return;
+    }
+
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
       resizeTo(width - SIDEBAR_STEP);
@@ -163,6 +169,17 @@ const Sidebar = () => {
   const renderLinks = (links: SidebarLink[]) => links
     .filter((link) => link.path !== '/organize-pages' || isTauri())
     .map((link) => <SidebarLinkItem key={link.path} link={link} iconOnly={iconOnly}/>);
+
+  const getStatusLabel = () => {
+    if (stage === 'downloading') {
+      return `${progress.toFixed(0)}%`;
+    }
+    if (update) {
+      return `v${packageJson.version} · ${t('updateBadgeNew')}`;
+    }
+    return `v${packageJson.version}`;
+  };
+
 
   return (
     <aside
@@ -204,24 +221,28 @@ const Sidebar = () => {
             title={update ? t('updateVersionBadge', {version: update.version}) : `Version ${packageJson.version}`}
             className={`inline-block min-w-0 max-w-[50%] truncate rounded-full border px-3 py-1 text-xs transition ${update ? 'border-violet-500/50 bg-violet-500/10 text-violet-200 hover:bg-violet-500/20' : 'border-zinc-800 text-zinc-500'}`}
           >
-            {stage === 'downloading' ? `${progress.toFixed(0)}%` : update ? `v${packageJson.version} · ${t('updateBadgeNew')}` : `v${packageJson.version}`}
+            {getStatusLabel()}
           </button>
         </div>}
       </div>
-      <div
-        role="separator"
-        aria-label={t('sidebarResize')}
-        aria-orientation="vertical"
-        aria-valuemin={SIDEBAR_MIN_WIDTH}
-        aria-valuemax={SIDEBAR_MAX_WIDTH}
-        aria-valuenow={width}
-        tabIndex={0}
-        onKeyDown={handleResizeKeyDown}
-        onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
-        onPointerMove={handleResizePointerMove}
-        className="group absolute inset-y-0 -right-1 z-10 flex w-3 cursor-col-resize items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-400"
-      >
-        <span className="h-full w-px bg-transparent transition-colors group-hover:bg-violet-400/70 group-focus-visible:bg-violet-400/70"/>
+      <div className="group absolute inset-y-0 -right-1 z-10 flex w-3 items-center justify-center focus-within:ring-2 focus-within:ring-inset focus-within:ring-violet-400">
+        <input
+          type="range"
+          aria-label={t('sidebarResize')}
+          min={SIDEBAR_MIN_WIDTH}
+          max={SIDEBAR_MAX_WIDTH}
+          value={width}
+          readOnly
+          onKeyDown={handleResizeKeyDown}
+          onPointerDown={(event) => {
+            event.preventDefault(); // Impedisce al browser di calcolare il valore dal punto del click!
+            event.currentTarget.focus();
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={handleResizePointerMove}
+          className="absolute inset-0 m-0 h-full w-full cursor-col-resize opacity-0"
+        />
+        <span className="pointer-events-none h-full w-px bg-transparent transition-colors group-hover:bg-violet-400/70 group-focus-within:bg-violet-400/70" />
       </div>
     </aside>
   );

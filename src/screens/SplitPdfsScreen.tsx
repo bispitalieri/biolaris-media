@@ -1,18 +1,18 @@
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useRef, useState} from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faFilePdf, faFolderOpen, faLock, faSliders, faTrash, faTriangleExclamation} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
-import {TooltipText} from '../components/TooltipText';
-import {DropZone} from '../components/DropZone';
-import {AnchoredPopover} from '../components/AnchoredPopover';
-import {StickyActionBar} from '../components/StickyActionBar';
+import {TooltipText} from '@/components/TooltipText';
+import {DropZone} from '@/components/DropZone';
+import {AnchoredPopover} from '@/components/AnchoredPopover';
+import {StickyActionBar} from '@/components/StickyActionBar';
 import {
   enqueueSplitPdfs,
   openOutputDirectory,
   probePdfFile,
   type JobUpdate,
   type PdfFileInfo,
-} from '../lib/media';
+} from '@/lib/media';
 import {getBasename} from '@/lib/fileUtils';
 import {useJobProgress} from '@/hooks/useJobProgress';
 

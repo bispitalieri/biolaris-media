@@ -20,7 +20,7 @@ const systems: {key: AppIconPlatform; label: string; detail: string}[] = [
   {key:'android',label:'Android',detail:'mipmap · Play Store'},
   {key:'web',label:'Web / PWA',detail:'favicon · manifest PNG'},
 ];
-const AppIconScreen = () => {
+export function AppIconScreen() {
   const {t} = useTranslation('app-icon');
   const [image, setImage] = useState<AppIconInput | null>(null);
   const [platforms, setPlatforms] = useState(defaults);
@@ -201,5 +201,3 @@ const AppIconScreen = () => {
     </section>
   );
 }
-
-export default AppIconScreen;

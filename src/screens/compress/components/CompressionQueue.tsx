@@ -96,7 +96,7 @@ export function CompressionQueue({items, onChange, onCompress, onCompressMany, o
           <span className="text-sm text-zinc-400">{t('fileCount', {count: items.length})}</span>
           {items.length > 0 && <label title={selectionLabel} className="flex items-center gap-2 text-sm">
             <input type="checkbox" aria-label={selectionLabel} title={selectionLabel} checked={allSelected} onChange={toggleAll} className="accent-violet-500"/>
-            <FontAwesomeIcon icon={faListCheck} title={selectionLabel} aria-hidden="true" className={allSelected ? 'text-[var(--accent-color)]' : 'text-zinc-400'}/>
+            <FontAwesomeIcon icon={faListCheck} aria-label={selectionLabel} aria-hidden="true" className={allSelected ? 'text-(--accent-color)' : 'text-zinc-400'}/>
           </label>}
         </div>
         {items.length > 0 && <div className="ml-auto flex flex-wrap items-center gap-2">

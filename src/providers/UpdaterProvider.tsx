@@ -6,9 +6,10 @@ import {relaunch} from '@tauri-apps/plugin-process';
 import {open} from '@tauri-apps/plugin-shell';
 import ReactMarkdown from 'react-markdown';
 import {useTranslation} from 'react-i18next';
-import {useAppSettings} from './settings';
-import {notifySystem} from './notifications';
-import {formatMegabytes} from './format';
+import {useAppSettings} from '@/providers/SettingsProvider';
+import {notifySystem} from '@/lib/notifications';
+import {formatMegabytes} from '@/lib/format';
+import type {ParseKeys} from "i18next";
 
 const UPDATE_STATE_KEY = 'biolaris-updater-state';
 const RELEASES_URL = 'https://github.com/bispitalieri/biolaris-media/releases/latest';
@@ -301,13 +302,16 @@ function UpdateDialog() {
   if (!update) return null;
 
   const notes = update.body?.trim() || t('updateNoReleaseNotes');
-  const badgeKey = /security|vulnerab|cve/i.test(notes) ? 'updateBadgeSecurity'
-    : /critical|important|breaking/i.test(notes) ? 'updateBadgeImportant'
-      : 'updateBadgeFeature';
+  let badgeKey: ParseKeys = 'updateBadgeFeature';
+  if (/security|vulnerab|cve/i.test(notes)) {
+    badgeKey = 'updateBadgeSecurity';
+  } else if (/critical|important|breaking/i.test(notes)) {
+    badgeKey = 'updateBadgeImportant';
+  }
   const date = update.date ? new Date(update.date).toLocaleDateString() : t('updateDateUnavailable');
 
   return (
-    <div className="fixed inset-0 z-[100] grid place-items-center bg-black/70 p-4" role="presentation">
+    <div className="fixed inset-0 z-100 grid place-items-center bg-black/70 p-4" role="presentation">
       <section
         role="dialog"
         aria-modal="true"

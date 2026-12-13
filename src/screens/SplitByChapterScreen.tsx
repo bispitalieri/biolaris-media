@@ -3,11 +3,11 @@ import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {convertFileSrc} from '@tauri-apps/api/core';
 import {faBookOpen, faFolderOpen, faPause, faPlay, faSliders, faTrash} from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
-import {TooltipText} from '../components/TooltipText';
-import {useAppSettings} from '../lib/settings';
-import {DropZone} from '../components/DropZone';
-import {AnchoredPopover} from '../components/AnchoredPopover';
-import {StickyActionBar} from '../components/StickyActionBar';
+import {TooltipText} from '@/components/TooltipText';
+import {useAppSettings} from '@/providers/SettingsProvider';
+import {DropZone} from '@/components/DropZone';
+import {AnchoredPopover} from '@/components/AnchoredPopover';
+import {StickyActionBar} from '@/components/StickyActionBar';
 import {
   enqueueSplitByChapter,
   openOutputDirectory,
@@ -16,7 +16,7 @@ import {
   type ChapterFileInfo,
   type ChapterOutputFormat,
   type JobUpdate
-} from '../lib/media';
+} from '@/lib/media';
 import {getBasename} from '@/lib/fileUtils';
 import {useJobProgress} from '@/hooks/useJobProgress';
 import {formatDuration} from '@/lib/format';
@@ -267,21 +267,25 @@ export function SplitByChapterScreen() {
         </article>)}
       </div>
       {previewError && <p role="alert" className="mt-3 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{previewError}</p>}
-      <audio ref={audioRef} preload="metadata" className="hidden"
-             onTimeUpdate={() => {
-               const range = previewRange.current;
-               const audio = audioRef.current;
-               if (range && audio && audio.currentTime >= range.end) {
-                 audio.pause();
-                 previewRange.current = null;
-                 setPlayingChapter(null);
-               }
-             }}
-             onEnded={() => {
-               previewRange.current = null;
-               setPlayingChapter(null);
-             }}
-             onPause={() => setPlayingChapter(null)}/>
+      <audio
+        ref={audioRef}
+        preload="metadata"
+        className="hidden"
+        onTimeUpdate={() => {
+          const range = previewRange.current;
+          const audio = audioRef.current;
+          if (range && audio && audio.currentTime >= range.end) {
+            audio.pause();
+            previewRange.current = null;
+            setPlayingChapter(null);
+          }
+        }}
+        onEnded={() => {
+          previewRange.current = null;
+          setPlayingChapter(null);
+        }}
+        onPause={() => setPlayingChapter(null)}
+      />
     </section>}
     <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0">

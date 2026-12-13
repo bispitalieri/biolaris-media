@@ -165,7 +165,7 @@ export function ConversionQueue({items, onChange, onConvert, onConvertMany, onOp
               const typeNames: Record<string, string> = {image: t('images'), video: t('videos'), audio: t('audio'), pdf: t('pdf')};
               return <label key={typeKey} title={typeNames[typeKey] ?? typeKey} className="grid h-8 w-8 place-items-center rounded-lg text-sm text-zinc-400 transition hover:bg-zinc-800" style={{color: someSelected ? 'var(--accent-color)' : undefined}}>
                 <input type="checkbox" aria-label={typeNames[typeKey] ?? typeKey} checked={allSelected} onChange={() => setSelectedPaths((current) => allSelected ? current.filter((path) => !paths.includes(path)) : [...new Set([...current, ...paths])])} className="sr-only peer"/>
-                <FontAwesomeIcon icon={selectionTypeIcons[typeKey] ?? faFile} aria-hidden="true" className="peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-violet-400"/>
+                <FontAwesomeIcon icon={selectionTypeIcons[typeKey] ?? faFile} aria-hidden="true" className="peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-violet-400"/>
               </label>;
             })}
           </>}

@@ -7,7 +7,7 @@ export function getFileExtension(path: string) {
 }
 
 export function getFileExtensionWithDot(path: string) {
-  return path.match(/\.[^./\\]*$/)?.[0] || '';
+  return /\.[^./\\]*$/.exec(path)?.[0] || '';
 }
 
 export function removeFileExtension(path: string) {

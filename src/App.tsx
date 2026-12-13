@@ -11,7 +11,7 @@ import {SplitPdfsScreen} from './screens/SplitPdfsScreen';
 import {OrganizePagesScreen} from './screens/OrganizePagesScreen';
 import {MergeAudioScreen} from './screens/MergeAudioScreen';
 import {SplitByChapterScreen} from './screens/SplitByChapterScreen';
-import AppIconScreen from './screens/AppIconScreen';
+import {AppIconScreen} from './screens/AppIconScreen';
 import {VectorizeScreen} from './screens/VectorizeScreen';
 import {RemoveBackgroundScreen} from './screens/RemoveBackgroundScreen';
 import {DownloadVideoScreen} from './screens/DownloadVideoScreen';
@@ -20,28 +20,33 @@ import {RuntimeLicensesScreen} from './screens/RuntimeLicensesScreen';
 import Sidebar from "./components/Sidebar.tsx";
 import {OnboardingScreen, isOnboardingComplete, resetOnboarding} from './screens/OnboardingScreen';
 import TitleBar from './components/TitleBar';
-import {NotificationBell, NotificationCenterProvider} from './components/SystemNotificationCenter';
+import {NotificationBell} from './components/NotificationBell';
+import {SystemNotificationCenterProvider} from '@/providers/SystemNotificationCenterProvider';
 import {useTranslation} from 'react-i18next';
 import {APP_NOTIFICATION_NAVIGATE_EVENT, type NotificationTarget} from '@/lib/notifications';
 
-const pageTitleKeys = {
-  '/convert': 'convertTitle',
-  '/compress': 'compressTitle',
-  '/crop': 'cropTitle',
-  '/remove-background': 'removeBackgroundTitle',
-  '/vectorize': 'vectorizeTitle',
-  '/slideshow': 'slideshowTitle',
-  '/combine-videos': 'combineVideosTitle',
-  '/combine-pdfs': 'combinePdfsTitle',
-  '/images-to-pdf': 'imagesToPdfTitle',
-  '/split-pdfs': 'splitPdfsTitle',
-  '/organize-pages': 'organizePagesTitle',
-  '/merge-audio': 'mergeAudioTitle',
-  '/split-by-chapter': 'splitByChapterTitle',
-  '/download-video': 'downloadVideoTitle',
-  '/app-icon': 'appIconTitle',
-  '/licenses': 'runtimeLicensesTitle',
-} as const;
+const appRoutes = [
+  {path: '/convert', titleKey: 'convertTitle', element: <ConvertScreen/>},
+  {path: '/compress', titleKey: 'compressTitle', element: <CompressScreen/>},
+  {path: '/crop', titleKey: 'cropTitle', element: <CropScreen/>},
+  {path: '/remove-background', titleKey: 'removeBackgroundTitle', element: <RemoveBackgroundScreen/>},
+  {path: '/vectorize', titleKey: 'vectorizeTitle', element: <VectorizeScreen/>},
+  {path: '/slideshow', titleKey: 'slideshowTitle', element: <SlideshowScreen/>},
+  {path: '/combine-videos', titleKey: 'combineVideosTitle', element: <CombineVideosScreen/>},
+  {path: '/combine-pdfs', titleKey: 'combinePdfsTitle', element: <CombinePdfsScreen/>},
+  {path: '/images-to-pdf', titleKey: 'imagesToPdfTitle', element: <ImagesToPdfScreen/>},
+  {path: '/split-pdfs', titleKey: 'splitPdfsTitle', element: <SplitPdfsScreen/>},
+  {path: '/organize-pages', titleKey: 'organizePagesTitle', element: <OrganizePagesScreen/>},
+  {path: '/merge-audio', titleKey: 'mergeAudioTitle', element: <MergeAudioScreen/>},
+  {path: '/split-by-chapter', titleKey: 'splitByChapterTitle', element: <SplitByChapterScreen/>},
+  {path: '/download-video', titleKey: 'downloadVideoTitle', element: <DownloadVideoScreen/>},
+  {path: '/app-icon', titleKey: 'appIconTitle', element: <AppIconScreen/>},
+  {path: '/licenses', titleKey: 'runtimeLicensesTitle', element: <RuntimeLicensesScreen/>},
+] as const;
+
+const pageTitleKeys: Record<string, typeof appRoutes[number]['titleKey']> = Object.fromEntries(
+  appRoutes.map(({path, titleKey}) => [path, titleKey]),
+);
 
 const ONBOARDING_START_EVENT = 'biolaris-start-onboarding';
 
@@ -74,7 +79,7 @@ function NavigationListener() {
   }, []);
 
   useEffect(() => {
-    if (!focusTarget || location.pathname !== focusTarget.route) return;
+    if (location.pathname !== focusTarget?.route) return;
     const frame = window.requestAnimationFrame(() => {
       const content = document.querySelector<HTMLElement>('main.app-scrollbar');
       const queueItem = focusTarget.sourcePath
@@ -101,20 +106,60 @@ export default function App() {
   const {t} = useTranslation('common');
   const {t: tOnboarding} = useTranslation('onboarding');
   const location = useLocation();
-  const isSettingsWindow = new URLSearchParams(location.search).get('window') === 'settings';
-  const isRuntimeLicensesWindow = new URLSearchParams(location.search).get('window') === 'licenses';
-  const forceOnboarding = new URLSearchParams(location.search).get('onboarding') === '1';
+  const searchParams = new URLSearchParams(location.search);
+  const windowMode = searchParams.get('window');
+  const isSettingsWindow = windowMode === 'settings';
+  const isRuntimeLicensesWindow = windowMode === 'licenses';
+  const forceOnboarding = searchParams.get('onboarding') === '1';
   const [showOnboarding, setShowOnboarding] = useState(forceOnboarding || !isOnboardingComplete());
-  const titleKey = isSettingsWindow
-    ? 'settingsTitle'
-    : isRuntimeLicensesWindow
-      ? 'runtimeLicensesTitle'
-      : showOnboarding
-        ? 'welcome.title'
-        : pageTitleKeys[location.pathname as keyof typeof pageTitleKeys] ?? 'convertTitle';
-  const title = titleKey === 'welcome.title'
-    ? tOnboarding('welcome.title')
-    : t(titleKey);
+  let titleKey: typeof appRoutes[number]['titleKey'] | 'settingsTitle' | 'welcome.title';
+  if (isSettingsWindow) titleKey = 'settingsTitle';
+  else if (isRuntimeLicensesWindow) titleKey = 'runtimeLicensesTitle';
+  else if (showOnboarding) titleKey = 'welcome.title';
+  else titleKey = pageTitleKeys[location.pathname] ?? 'convertTitle';
+  let title: string;
+  if (titleKey === 'welcome.title') title = tOnboarding('welcome.title');
+  else title = t(titleKey);
+
+  let pageContent;
+  if (showOnboarding) {
+    pageContent = (
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <OnboardingScreen onComplete={() => setShowOnboarding(false)} />
+      </div>
+    );
+  } else if (isSettingsWindow) {
+    pageContent = (
+      <div className="min-h-0 flex-1 overflow-hidden">
+        <SettingsScreen />
+      </div>
+    );
+  } else if (isRuntimeLicensesWindow) {
+    pageContent = (
+      <div className="min-h-0 flex-1 overflow-hidden">
+        <RuntimeLicensesScreen />
+      </div>
+    );
+  } else {
+    pageContent = (
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        <NavigationListener />
+        <Sidebar />
+        <main className="app-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto">
+          <div className="mx-auto max-w-5xl px-8 py-8">
+            <Routes>
+              <Route path="/" element={<Navigate to="/convert" replace/>}/>
+              {appRoutes.map(({path, element}) => <Route key={path} path={path} element={element}/>) }
+              <Route path="*" element={<Navigate to="/convert" replace/>}/>
+            </Routes>
+            <p className="mt-8 text-center text-xs text-zinc-600">
+              {t('privacyNote')}
+            </p>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   useEffect(() => {
     if (forceOnboarding && showOnboarding) {
@@ -145,58 +190,15 @@ export default function App() {
   }, []);
 
   return (
-    <NotificationCenterProvider route={location.pathname}>
+    <SystemNotificationCenterProvider route={location.pathname}>
       <div className="flex h-screen flex-col overflow-hidden">
         <TitleBar
           title={title}
           maximizable={!isRuntimeLicensesWindow}
           actions={!isSettingsWindow && !isRuntimeLicensesWindow && !showOnboarding ? <NotificationBell key={location.pathname} /> : undefined}
         />
-        {showOnboarding ? (
-          <div className="min-h-0 flex-1 overflow-y-auto">
-            <OnboardingScreen onComplete={() => setShowOnboarding(false)} />
-          </div>
-        ) : isSettingsWindow ? (
-          <div className="min-h-0 flex-1 overflow-hidden">
-            <SettingsScreen />
-          </div>
-        ) : isRuntimeLicensesWindow ? (
-          <div className="min-h-0 flex-1 overflow-hidden">
-            <RuntimeLicensesScreen />
-          </div>
-        ) : (
-          <div className="flex min-h-0 flex-1 overflow-hidden">
-            <NavigationListener />
-            <Sidebar />
-            <main className="app-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto">
-              <div className="mx-auto max-w-5xl px-8 py-8">
-                <Routes>
-                  <Route path="/" element={<Navigate to="/convert" replace/>}/>
-                  <Route path="/licenses" element={<RuntimeLicensesScreen/>}/>
-                  <Route path="/convert" element={<ConvertScreen/>}/>
-                  <Route path="/compress" element={<CompressScreen/>}/>
-                  <Route path="/crop" element={<CropScreen/>}/>
-                  <Route path="/remove-background" element={<RemoveBackgroundScreen/>}/>
-                  <Route path="/vectorize" element={<VectorizeScreen/>}/>
-                  <Route path="/slideshow" element={<SlideshowScreen/>}/>
-                  <Route path="/combine-videos" element={<CombineVideosScreen/>}/>
-                  <Route path="/combine-pdfs" element={<CombinePdfsScreen/>}/>
-                  <Route path="/images-to-pdf" element={<ImagesToPdfScreen/>}/>
-                  <Route path="/split-pdfs" element={<SplitPdfsScreen/>}/>
-                  <Route path="/organize-pages" element={<OrganizePagesScreen/>}/>
-                  <Route path="/merge-audio" element={<MergeAudioScreen/>}/>
-                  <Route path="/split-by-chapter" element={<SplitByChapterScreen/>}/>
-                  <Route path="/download-video" element={<DownloadVideoScreen/>}/>
-                  <Route path="/app-icon" element={<AppIconScreen/>}/>
-                </Routes>
-                <p className="mt-8 text-center text-xs text-zinc-600">
-                  {t('privacyNote')}
-                </p>
-              </div>
-          </main>
-          </div>
-        )}
+        {pageContent}
       </div>
-    </NotificationCenterProvider>
+    </SystemNotificationCenterProvider>
   );
 }

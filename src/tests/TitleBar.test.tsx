@@ -96,7 +96,7 @@ describe('TitleBar', () => {
 
     buttons.forEach((button) => {
       expect(button).toHaveClass('h-3.5', 'w-3.5', 'place-items-center');
-      expect(button.querySelector('svg')).toHaveClass('h-[6px]', 'w-[6px]');
+      expect(button.querySelector('svg')).toHaveClass('h-1.5', 'w-1.5');
     });
 
     expect(screen.getByRole('button', {name: 'windowMaximize'}).querySelector('path'))

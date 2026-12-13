@@ -9,7 +9,6 @@ import {
   faBroom,
   faFileCode,
   faFolderOpen,
-  faImage,
   faPlay,
   faSliders,
   faTrash,
@@ -117,25 +116,6 @@ export function VectorizeScreen() {
       }))
     );
   }, []);
-
-  const applyStyleToSelected = useCallback(
-    (style: VectorizeStyle) => {
-      if (selectedPaths.length === 0) return;
-      const selectedSet = new Set(selectedPaths);
-      setItems((all) =>
-        all.map((item) =>
-          selectedSet.has(item.path)
-            ? {
-                ...item,
-                style,
-                status: item.status === 'completed' ? 'ready' : item.status,
-              }
-            : item
-        )
-      );
-    },
-    [selectedPaths]
-  );
 
   const vectorizeSingle = useCallback(async (item: VectorizeItem) => {
     try {
@@ -255,7 +235,7 @@ export function VectorizeScreen() {
 
       {/* DropZone accepting PNG, JPG, GIF, BMP, TIFF, WebP */}
       <DropZone
-        onFiles={(paths) => void addFiles(paths)}
+        onFiles={(paths) => addFiles(paths)}
         multiple
         allowedExtensions={SUPPORTED_EXTENSIONS}
         title={t('dropTitle')}

@@ -1,11 +1,12 @@
 import {useCallback, useEffect, useState} from 'react';
 import {DropZone} from '@/components/DropZone.tsx';
 import {CompressionQueue, type CompressionQueueItem} from './components/CompressionQueue.tsx';
-import {enqueueCompression, getParallelism, openOutputDirectory as openOutputDirectoryCommand, openOutputFile} from '@/lib/media.ts';
+import {enqueueCompression, getParallelism} from '@/lib/media.ts';
 import {useTranslation} from 'react-i18next';
-import {useAppSettings} from '@/lib/settings.tsx';
+import {useAppSettings} from '@/providers/SettingsProvider';
 import {createNotificationBatch, registerJobNotificationTarget, skipNotificationBatchJob, type NotificationBatch} from '@/lib/notifications';
 import {useQueueJobProgress} from '@/hooks/useQueueJobProgress';
+import {useOutputActions} from '@/hooks/useOutputActions';
 import {getBasename, getFileExtensionWithDot, removeFileExtension} from '@/lib/fileUtils';
 
 function outputForCompress(path: string) {
@@ -17,7 +18,7 @@ export function CompressScreen() {
   const {settings} = useAppSettings();
   const [compressItems, setCompressItems] = useState<CompressionQueueItem[]>([]);
   const [parallelism, setParallelism] = useState(1);
-  const [openError, setOpenError] = useState<string | null>(null);
+  const {openError, openOutput, openOutputDirectory} = useOutputActions();
   const registerJob = useQueueJobProgress<CompressionQueueItem>(setCompressItems);
 
   useEffect(() => {
@@ -69,24 +70,6 @@ export function CompressScreen() {
       void compress(item, notificationBatch);
     }
   }, [compress]);
-
-  const openOutput = useCallback(async (path: string) => {
-    setOpenError(null);
-    try {
-      await openOutputFile(path);
-    } catch (error) {
-      setOpenError(String(error));
-    }
-  }, []);
-
-  const openOutputDirectory = useCallback(async (path: string) => {
-    setOpenError(null);
-    try {
-      await openOutputDirectoryCommand(path);
-    } catch (error) {
-      setOpenError(String(error));
-    }
-  }, []);
 
   const removeItemCompress = useCallback((path: string) => {
     setCompressItems((all) => all.filter((item) => item.path !== path));

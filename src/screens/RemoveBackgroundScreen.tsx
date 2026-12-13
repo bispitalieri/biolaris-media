@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useState} from 'react';
 import {readFile} from '@tauri-apps/plugin-fs';
 import {useTranslation} from 'react-i18next';
-import {useAppSettings} from '../lib/settings';
+import {useAppSettings} from '@/providers/SettingsProvider';
 import {DropZone} from '../components/DropZone';
 import {ActionBar} from '../components/ActionBar';
 import {detectFileType, openOutputDirectory, openOutputFile, saveBackgroundRemovedPng} from '../lib/media';

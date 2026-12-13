@@ -1,6 +1,7 @@
 import {fireEvent, render, screen} from '@testing-library/react';
 import {beforeEach, describe, expect, it} from 'vitest';
-import {applyAppSettings, DEFAULT_ACCENT_COLOR, loadAppSettings, SettingsProvider, STORAGE_KEY, useAppSettings} from '../lib/settings';
+import {SettingsProvider, useAppSettings} from '../providers/SettingsProvider';
+import {applyAppSettings, DEFAULT_ACCENT_COLOR, loadAppSettings, STORAGE_KEY} from '../lib/settings';
 
 function AccentColorProbe() {
   const {settings, updateSettings} = useAppSettings();

@@ -4,7 +4,7 @@ import {isTauri} from '@tauri-apps/api/core';
 import {useTranslation} from 'react-i18next';
 import {languageNames} from '@/lib/i18n';
 import {DEFAULT_ACCENT_COLOR, type AppSettings, type ThemePreference} from '@/lib/settings';
-import {useUpdater} from '@/lib/updater';
+import {useUpdater} from '@/providers/UpdaterProvider';
 import {accentPresets, matchesSearch, settingsCardClass} from '../utils';
 import {CardHeading, SelectControl} from './SettingsControls';
 
@@ -235,14 +235,14 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
             </div>
           </div>
         )}
-        {updater.stage === 'ready' && <p className="mt-3 text-xs text-emerald-300" role="status">{t('updateReady')}</p>}
+        {updater.stage === 'ready' && <output className="mt-3 block text-xs text-emerald-300">{t('updateReady')}</output>}
         {updater.stage === 'installed' && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-emerald-300" role="status">{t('updateInstalled')}</p>
+            <output className="text-xs block text-emerald-300">{t('updateInstalled')}</output>
             <button type="button" onClick={() => void updater.installUpdate(true)} className="rounded-lg bg-blue-500 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-400">{t('updateRelaunchInstall')}</button>
           </div>
         )}
-        {updater.result === 'up-to-date' && <p className="mt-3 text-xs text-emerald-300" role="status">{t('upToDate')}</p>}
+        {updater.result === 'up-to-date' && <output className="mt-3 block text-xs text-emerald-300">{t('upToDate')}</output>}
         {updater.error && <p className="mt-3 text-xs text-red-400" role="alert">{t('updateCheckError', {error: updater.error})}</p>}
       </section>}
     </div>

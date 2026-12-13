@@ -22,7 +22,7 @@ vi.mock('../lib/media', () => ({
   subscribeToProgress: vi.fn().mockResolvedValue(() => {}),
 }));
 
-vi.mock('../lib/settings', () => ({
+vi.mock('@/providers/SettingsProvider', () => ({
   useAppSettings: () => ({
     settings: {
       general: {autoRenameOutputs: false},

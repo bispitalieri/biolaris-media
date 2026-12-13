@@ -66,7 +66,7 @@ export default function TitleBar({title, maximizable = true, actions}: Readonly<
       className={macOS ? `${macButtonClass} border-[#e0a329] bg-[#febc2e]` : windowButtonClass}
     >
       {macOS ? (
-        <MacControlIcon name="minimize" className="block h-[6px] w-[6px] text-[#020802] opacity-0 transition-opacity group-hover/traffic-lights:opacity-100 group-focus-within/traffic-lights:opacity-100" />
+        <MacControlIcon name="minimize" className="block h-1.5 w-1.5 text-[#020802] opacity-0 transition-opacity group-hover/traffic-lights:opacity-100 group-focus-within/traffic-lights:opacity-100" />
       ) : (
         <FontAwesomeIcon icon={faMinus} aria-hidden="true" className="block h-3 w-3" />
       )}
@@ -82,7 +82,7 @@ export default function TitleBar({title, maximizable = true, actions}: Readonly<
       className={macOS ? `${macButtonClass} border-[#21a832] bg-[#28c840]` : windowButtonClass}
     >
       {macOS ? (
-        <MacControlIcon name="maximize" className="block h-[6px] w-[6px] text-[#020802] opacity-0 transition-opacity group-hover/traffic-lights:opacity-100 group-focus-within/traffic-lights:opacity-100" />
+        <MacControlIcon name="maximize" className="block h-1.5 w-1.5 text-[#020802] opacity-0 transition-opacity group-hover/traffic-lights:opacity-100 group-focus-within/traffic-lights:opacity-100" />
       ) : (
         <FontAwesomeIcon icon={faWindowMaximize} aria-hidden="true" className="block h-3 w-3" />
       )}
@@ -98,7 +98,7 @@ export default function TitleBar({title, maximizable = true, actions}: Readonly<
       className={macOS ? `${macButtonClass} border-[#e0443e] bg-[#ff5f57]` : `${windowButtonClass} hover:bg-red-600 hover:text-white focus-visible:outline-red-400`}
     >
       {macOS ? (
-        <MacControlIcon name="close" className="block h-[6px] w-[6px] text-[#020802] opacity-0 transition-opacity group-hover/traffic-lights:opacity-100 group-focus-within/traffic-lights:opacity-100" />
+        <MacControlIcon name="close" className="block h-1.5 w-1.5 text-[#020802] opacity-0 transition-opacity group-hover/traffic-lights:opacity-100 group-focus-within/traffic-lights:opacity-100" />
       ) : (
         <FontAwesomeIcon icon={faXmark} aria-hidden="true" className="block h-3 w-3" />
       )}
@@ -121,7 +121,7 @@ export default function TitleBar({title, maximizable = true, actions}: Readonly<
           >
             <TooltipText data-tauri-drag-region={true} className="truncate">Biolaris Media — {title}</TooltipText>
           </div>
-          <div className={`z-10 flex h-full shrink-0 items-center justify-end ${maximizable ? 'w-[82px]' : 'w-[60px]'}`}>
+          <div className={`z-10 flex h-full shrink-0 items-center justify-end ${maximizable ? 'w-20.5' : 'w-15'}`}>
             {actions}
           </div>
         </>

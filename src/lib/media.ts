@@ -6,7 +6,7 @@ import {getFileExtension} from './fileUtils';
 export type OutputFormat =
   | 'mp4' | 'webm' | 'mkv' | 'avi' | 'mov' | 'gif'
   | 'mp3' | 'wav' | 'flac' | 'ogg' | 'm4a' | 'aac' | 'opus'
-  | 'jpg' | 'jpeg' | 'png' | 'webp' | 'avif' | 'heic' | 'heif' | 'jxl' | 'tga' | 'dds' | 'hdr' | 'exr' | 'pcx' | 'pbm' | 'pgm' | 'ppm' | 'pnm' | 'bmp' | 'tiff' | 'tif' | 'ico' | 'gif'
+  | 'jpg' | 'jpeg' | 'png' | 'webp' | 'avif' | 'heic' | 'heif' | 'jxl' | 'tga' | 'dds' | 'hdr' | 'exr' | 'pcx' | 'pbm' | 'pgm' | 'ppm' | 'pnm' | 'bmp' | 'tiff' | 'tif' | 'ico'
   | 'pdf';
 
 export type FileType = 'image' | 'audio' | 'video' | 'pdf' | 'raw' | 'unknown';
@@ -22,31 +22,31 @@ export const FORMATS_BY_FILE_TYPE: Record<FileType, OutputFormat[]> = {
   unknown: []
 };
 
-const IMAGE_EXTS = [
+const IMAGE_EXTS = new Set([
   'jpg', 'jpeg', 'png', 'webp', 'webp2', 'heic', 'heif', 'avif', 'jxl', 'bpg', 'gif', 'bmp', 'tiff', 'tif', 'svg',
   'ico', 'icns', 'jfif', 'pjpeg', 'pjpg', 'psd', 'ai', 'xcf', 'tga', 'dds', 'hdr', 'exr', 'wmf', 'emf', 'eps',
   'pcx', 'dcx', 'pbm', 'pgm', 'ppm', 'pnm'
-];
-const RAW_EXTS = ['cr2', 'cr3', 'nef', 'arw', 'sr2', 'dng', 'rw2', 'orf', 'pef', 'raf', 'mrw', 'x3f', 'erf', '3fr', 'fff'];
-const VIDEO_EXTS = [
+]);
+const RAW_EXTS = new Set(['cr2', 'cr3', 'nef', 'arw', 'sr2', 'dng', 'rw2', 'orf', 'pef', 'raf', 'mrw', 'x3f', 'erf', '3fr', 'fff']);
+const VIDEO_EXTS = new Set([
   'mp4', 'mkv', 'avi', 'mov', 'webm', 'wmv', 'flv', 'f4v', 'vob', 'ogv', 'ogm', 'qt',
   'm4v', 'mpg', 'mpeg', 'm2v', '3gp', '3g2', 'ts', 'mts', 'm2ts', 'm2t', 'asf', 'rm', 'rmvb', 'divx', 'xvid', 'dv',
   'amv', 'mjpeg', 'mjpg', 'roq', 'yuv', 'nut'
-];
-const AUDIO_EXTS = [
+]);
+const AUDIO_EXTS = new Set([
   'mp3', 'wav', 'ogg', 'oga', 'mka', 'flac', 'm4a', 'm4r', 'aac', 'adts', 'wma', 'alac', 'aiff', 'aif', 'ape',
   'pcm', 'opus', 'spx', 'amr', 'gsm', 'mid', 'midi', 'm4b', 'm4p', 'mpc', 'wv', 'dsf', 'dff', 'caf', 'tak', 'tta',
   'ra', 'ram', 'au', 'snd', 'voc'
-];
-const PDF_EXTS = ['pdf'];
+]);
+const PDF_EXTS = new Set(['pdf']);
 
 export const detectFileType = (filename: string): FileType => {
   const ext = getFileExtension(filename);
-  if (RAW_EXTS.includes(ext)) return 'raw';
-  if (IMAGE_EXTS.includes(ext)) return 'image';
-  if (AUDIO_EXTS.includes(ext)) return 'audio';
-  if (VIDEO_EXTS.includes(ext)) return 'video';
-  if (PDF_EXTS.includes(ext)) return 'pdf';
+  if (RAW_EXTS.has(ext)) return 'raw';
+  if (IMAGE_EXTS.has(ext)) return 'image';
+  if (AUDIO_EXTS.has(ext)) return 'audio';
+  if (VIDEO_EXTS.has(ext)) return 'video';
+  if (PDF_EXTS.has(ext)) return 'pdf';
   return 'unknown';
 };
 
