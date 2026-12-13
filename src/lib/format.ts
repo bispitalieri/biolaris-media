@@ -19,5 +19,6 @@ export function formatDuration(seconds: number) {
   const hours = Math.floor(total / 3600);
   const minutes = Math.floor((total % 3600) / 60);
   const remainder = total % 60;
-  return [hours, minutes, remainder].map((value) => String(value).padStart(2, '0')).join(':');
+  const parts = hours > 0 ? [hours, minutes, remainder] : [minutes, remainder];
+  return parts.map((value) => String(value).padStart(2, '0')).join(':');
 }

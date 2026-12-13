@@ -14,5 +14,6 @@
   "play": "Riproduci {{name}}",
   "pause": "Metti in pausa {{name}}",
   "previewError": "Impossibile riprodurre questo capitolo: {{error}}",
+  "seek": "Posizione di riproduzione di {{name}}",
   "previewUnsupported": "Questo formato multimediale non è supportato dal lettore audio."
 }

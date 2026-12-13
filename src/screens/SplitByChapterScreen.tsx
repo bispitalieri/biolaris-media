@@ -49,6 +49,7 @@ export function SplitByChapterScreen() {
   const [playingChapter, setPlayingChapter] = useState<number | null>(null);
   const [loadingChapter, setLoadingChapter] = useState<number | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
+  const [previewTime, setPreviewTime] = useState(0);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
@@ -66,6 +67,7 @@ export function SplitByChapterScreen() {
     setPlayingChapter(null);
     setLoadingChapter(null);
     setPreviewError(null);
+    setPreviewTime(0);
   }, []);
 
   const toggleChapterPreview = async (chapter: ChapterPreview) => {
@@ -253,7 +255,7 @@ export function SplitByChapterScreen() {
 
     {info && <section className="mt-6">
       <div className="space-y-2">
-        {info.chapters.map((chapter, index) => <article key={`${chapter.start}-${index}`} className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-3">
+        {info.chapters.map((chapter, index) => <article key={`${chapter.start}-${index}`} className="flex flex-wrap items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-zinc-800 text-sm text-zinc-400">{index + 1}</span>
           <div className="min-w-0 flex-1"><TooltipText as="p" className="truncate text-sm font-medium">{chapter.title}</TooltipText><p className="text-xs text-zinc-500">{formatDuration(chapter.start)} – {formatDuration(chapter.end)}</p></div>
           <button type="button"
@@ -264,6 +266,28 @@ export function SplitByChapterScreen() {
                   className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-violet-300 transition hover:bg-violet-950/60 hover:text-violet-200 disabled:opacity-40">
             <FontAwesomeIcon icon={playingChapter === index ? faPause : faPlay} className="text-xs"/>
           </button>
+          <div className="flex w-full items-center gap-2 pl-12 text-[11px] text-zinc-500">
+            <input
+              type="range"
+              min={chapter.start}
+              max={chapter.end}
+              step={0.1}
+              value={previewRange.current?.index === index
+                ? Math.min(Math.max(previewTime, chapter.start), chapter.end)
+                : chapter.start}
+              aria-label={t('seek', {name: chapter.title})} disabled={running || loading}
+              onPointerDown={() => {
+                if (previewRange.current?.index !== index) void toggleChapterPreview({...chapter, index});
+              }}
+              onChange={(event) => {
+                const time = Number(event.currentTarget.value);
+                if (previewRange.current?.index === index && audioRef.current) audioRef.current.currentTime = time;
+                setPreviewTime(time);
+              }}
+              className="audio-progress h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full disabled:cursor-not-allowed disabled:opacity-40"
+              style={{background: `linear-gradient(to right, #71717a 0%, #71717a ${previewRange.current?.index === index && chapter.end > chapter.start ? ((previewTime - chapter.start) / (chapter.end - chapter.start)) * 100 : 0}%, #09090b ${previewRange.current?.index === index && chapter.end > chapter.start ? ((previewTime - chapter.start) / (chapter.end - chapter.start)) * 100 : 0}%, #09090b 100%)`}}/>
+            <span className="shrink-0 tabular-nums">{formatDuration(previewRange.current?.index === index ? Math.max(0, previewTime - chapter.start) : 0)} / {formatDuration(chapter.end - chapter.start)}</span>
+          </div>
         </article>)}
       </div>
       {previewError && <p role="alert" className="mt-3 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{previewError}</p>}
@@ -274,6 +298,7 @@ export function SplitByChapterScreen() {
         onTimeUpdate={() => {
           const range = previewRange.current;
           const audio = audioRef.current;
+          if (audio) setPreviewTime(audio.currentTime);
           if (range && audio && audio.currentTime >= range.end) {
             audio.pause();
             previewRange.current = null;
@@ -285,7 +310,14 @@ export function SplitByChapterScreen() {
           setPlayingChapter(null);
         }}
         onPause={() => setPlayingChapter(null)}
-      />
+      >
+        <track
+          kind="captions"
+          src="data:text/vtt;charset=utf-8,WEBVTT"
+          srcLang="en"
+          label="No captions"
+        />
+      </audio>
     </section>}
     <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0">

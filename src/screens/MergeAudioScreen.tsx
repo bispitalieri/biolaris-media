@@ -20,11 +20,13 @@ import {
 } from '@/lib/media';
 import {getBasename, getFileExtension, removeFileExtension} from '@/lib/fileUtils';
 import {useJobProgress} from '@/hooks/useJobProgress';
+import {formatDuration} from '@/lib/format';
 
 type AudioTrack = {
   path: string;
   name: string;
   status: 'checking' | 'ready' | 'invalid';
+  duration?: number;
   error?: string;
 };
 type JobStatus = 'ready' | 'running' | 'completed' | 'failed';
@@ -56,6 +58,8 @@ export function MergeAudioScreen() {
   const [playingPath, setPlayingPath] = useState<string | null>(null);
   const [previewLoadingPath, setPreviewLoadingPath] = useState<string | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
+  const [previewTime, setPreviewTime] = useState(0);
+  const [previewDuration, setPreviewDuration] = useState(0);
   const audioRef = useRef<HTMLAudioElement>(null);
   const optionsButtonRef = useRef<HTMLButtonElement>(null);
   const previewRequest = useRef(0);
@@ -79,6 +83,8 @@ export function MergeAudioScreen() {
     setPlayingPath(null);
     setPreviewLoadingPath(null);
     setPreviewError(null);
+    setPreviewTime(0);
+    setPreviewDuration(0);
   };
 
   const togglePreview = async (track: AudioTrack) => {
@@ -172,9 +178,9 @@ export function MergeAudioScreen() {
     setProgress(0);
     setStatus((current) => current === 'completed' || current === 'failed' ? 'ready' : current);
     for (const {path} of additions) {
-      void probeAudioFile(path).then(() => {
+      void probeAudioFile(path).then((info) => {
         setTracks((current) => current.map((track) => track.path === path
-          ? {...track, status: 'ready', error: undefined}
+          ? {...track, status: 'ready', duration: info.duration, error: undefined}
           : track));
       }).catch((reason: unknown) => {
         setTracks((current) => current.map((track) => track.path === path
@@ -356,6 +362,22 @@ export function MergeAudioScreen() {
             <div className="min-w-0 flex-1">
               <TooltipText as="p" className="truncate text-sm font-medium">{track.name}</TooltipText>
               <TooltipText as="p" className="truncate text-xs text-zinc-500">{track.path}</TooltipText>
+              <div className="mt-1.5 flex items-center gap-2 text-[11px] text-zinc-500">
+                <input type="range" min={0} max={track.duration ?? 0} step={0.1}
+                       value={previewTrack?.trackPath === track.path ? Math.min(previewTime, track.duration ?? 0) : 0}
+                       aria-label={t('seek', {name: track.name})} disabled={!track.duration || track.status !== 'ready'}
+                       onPointerDown={() => {
+                         if (previewTrack?.trackPath !== track.path) void togglePreview(track);
+                       }}
+                       onChange={(event) => {
+                         const time = Number(event.currentTarget.value);
+                         setPreviewTime(time);
+                         if (audioRef.current) audioRef.current.currentTime = time;
+                       }}
+                       className="audio-progress h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full disabled:cursor-not-allowed disabled:opacity-40"
+                       style={{background: `linear-gradient(to right, #71717a 0%, #71717a ${track.duration ? ((previewTrack?.trackPath === track.path ? previewTime : 0) / track.duration) * 100 : 0}%, #09090b ${track.duration ? ((previewTrack?.trackPath === track.path ? previewTime : 0) / track.duration) * 100 : 0}%, #09090b 100%)`}}/>
+                <span className="shrink-0 tabular-nums">{formatDuration(previewTrack?.trackPath === track.path ? previewTime : 0)} / {formatDuration(track.duration ?? 0)}</span>
+              </div>
               {track.status === 'checking' && <p className="mt-1 text-xs text-zinc-400">{t('checking')}</p>}
               {track.status === 'invalid' && <p className="mt-1 text-xs text-orange-300">{t('unreadable', {error: track.error})}</p>}
             </div>
@@ -379,16 +401,26 @@ export function MergeAudioScreen() {
             </button>
           </article>)}
         </div>}
-      {previewTrack && <div className="mt-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3">
-        <TooltipText as="p" className="mb-2 truncate text-sm font-medium">{t('preview', {name: previewTrack.name})}</TooltipText>
-        <audio ref={audioRef} controls preload="metadata" className="w-full"
-               onPlay={() => setPlayingPath(previewTrack.trackPath)}
-               onPause={() => setPlayingPath(null)}
-               onError={() => {
-                 setPlayingPath(null);
-                 setPreviewError(t('previewError', {error: t('unsupportedPreview')}));
-               }}/>
-      </div>}
+      <audio
+          ref={audioRef}
+          preload="metadata"
+          className="hidden"
+          onLoadedMetadata={(event) => setPreviewDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
+          onTimeUpdate={(event) => setPreviewTime(event.currentTarget.currentTime)}
+          onPlay={() => setPlayingPath(previewTrack?.trackPath ?? null)}
+          onPause={() => setPlayingPath(null)}
+          onError={() => {
+            setPlayingPath(null);
+            setPreviewError(t('previewError', {error: t('unsupportedPreview')}));
+          }}
+      >
+        <track
+          kind="captions"
+          src="data:text/vtt;charset=utf-8,WEBVTT"
+          srcLang="en"
+          label="No captions"
+        />
+      </audio>
       {previewError && <p role="alert" className="mt-3 rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">{previewError}</p>}
       {selectedPaths.length > 0 && <p className="mt-2 text-xs text-zinc-500">{t('selectedCount', {count: selectedPaths.length})}</p>}
       <StickyActionBar className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-3">
@@ -433,7 +465,7 @@ export function MergeAudioScreen() {
                 <span className="flex">
                   <input type="text" value={outputName} maxLength={240} disabled={running} placeholder={defaultName}
                     onChange={(event) => {
-                      setOutputName(event.target.value.replace(new RegExp(`\\.${outputFormat}$`, 'i'), ''));
+                      setOutputName(event.target.value.replace(new RegExp(String.raw`\.${outputFormat}$`, 'i'), ''));
                       changed();
                     }}
                     className="min-w-0 flex-1 rounded-l-lg border border-r-0 border-zinc-700 bg-zinc-800 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 disabled:opacity-50"/>

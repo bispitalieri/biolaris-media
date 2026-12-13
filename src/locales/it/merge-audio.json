@@ -21,6 +21,7 @@
   "remove": "Rimuovi",
   "showInFinder": "Mostra nel Finder",
   "preview": "Anteprima di {{name}}",
+  "seek": "Posizione di riproduzione di {{name}}",
   "play": "Riproduci {{name}}",
   "pause": "Metti in pausa {{name}}",
   "previewError": "Impossibile riprodurre questa traccia: {{error}}",

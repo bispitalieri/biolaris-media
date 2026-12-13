@@ -14,5 +14,6 @@
   "play": "Play {{name}}",
   "pause": "Pause {{name}}",
   "previewError": "Could not play this chapter: {{error}}",
+  "seek": "Seek {{name}}",
   "previewUnsupported": "This media format cannot be previewed by the audio player."
 }

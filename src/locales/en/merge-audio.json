@@ -21,6 +21,7 @@
   "remove": "Remove",
   "showInFinder": "Show in Finder",
   "preview": "Previewing {{name}}",
+  "seek": "Seek {{name}}",
   "play": "Play {{name}}",
   "pause": "Pause {{name}}",
   "previewError": "Could not play this track: {{error}}",
