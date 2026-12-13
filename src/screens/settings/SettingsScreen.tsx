@@ -14,7 +14,7 @@ import {MediaSettings} from './components/MediaSettings';
 import {SHORTCUT_LIST, ShortcutsSettings} from './components/ShortcutsSettings';
 import {settingsTabs, tabIcons, tabIconColors, tabTranslationKeys, mediaDescriptionKeys, matchesSearch, type SettingsTab} from './utils';
 
-export function SettingsScreen() {
+const SettingsScreen = () => {
   const {t} = useTranslation('settings');
   const {settings, updateSettings} = useAppSettings();
   const [activeTab, setActiveTab] = useState<SettingsTab>('general');
@@ -150,8 +150,21 @@ export function SettingsScreen() {
   };
   const visibleTabs = settingsTabs.filter((tab) => matchesSearch(searchQuery, tabName(tab), tabSearchDetails(tab)));
   const selectedTab = visibleTabs.includes(activeTab) ? activeTab : visibleTabs[0];
-  const tabOnlySearch = selectedTab !== undefined && matchesSearch(searchQuery, tabName(selectedTab), selectedTab === 'general' ? t('generalDescription') : selectedTab === 'shortcuts' ? t('shortcutsDescription') : selectedTab === 'about' ? t('aboutDescription') : mediaDescription(selectedTab));
-
+  const description = selectedTab
+    ? (() => {
+      switch (selectedTab) {
+        case 'general':
+          return t('generalDescription');
+        case 'shortcuts':
+          return t('shortcutsDescription');
+        case 'about':
+          return t('aboutDescription');
+        default:
+          return mediaDescription(selectedTab);
+      }
+    })()
+    : '';
+  const tabOnlySearch = selectedTab !== undefined && matchesSearch(searchQuery, tabName(selectedTab), description);
   const effectiveSearchQuery = tabOnlySearch ? '' : searchQuery;
 
   const renderTabContent = () => {
@@ -210,7 +223,7 @@ export function SettingsScreen() {
 
   return (
     <div className="flex h-full min-h-0 overflow-hidden text-zinc-100">
-      <aside className="app-sidebar flex w-[240px] shrink-0 flex-col px-4 pb-5 pt-4">
+      <aside className="app-sidebar flex w-60 shrink-0 flex-col px-4 pb-5 pt-4">
         <label className="relative mb-5 block">
           <FontAwesomeIcon icon={faMagnifyingGlass} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-zinc-400" />
           <input
@@ -245,13 +258,13 @@ export function SettingsScreen() {
       </aside>
 
       <main className="app-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto">
-        <div className="mx-auto w-full max-w-[820px] px-8 pb-8 pt-7">
+        <div className="mx-auto w-full max-w-205 px-8 pb-8 pt-7">
           {selectedTab ? (
             <>
               <header className="mb-6">
                 <p className="text-xs font-medium text-zinc-500">Biolaris Media</p>
                 <h1 className="mt-1 text-2xl font-bold tracking-tight">{tabName(selectedTab)}</h1>
-                <p className="mt-1 text-sm text-zinc-400">{selectedTab === 'general' ? t('generalDescription') : selectedTab === 'shortcuts' ? t('shortcutsDescription') : selectedTab === 'about' ? t('aboutDescription') : mediaDescription(selectedTab)}</p>
+                <p className="mt-1 text-sm text-zinc-400">{description}</p>
                 {selectedTab === 'about' && (appVersion || appVersionLoadError) && <p className="mt-1 text-xs text-zinc-500">{appVersion ? `${t('aboutVersionLabel')}: ${appVersion}` : t('aboutVersionUnavailable')}</p>}
               </header>
               <section role="tabpanel" aria-label={tabName(selectedTab)}>
@@ -285,3 +298,5 @@ export function SettingsScreen() {
     </div>
   );
 }
+
+export default SettingsScreen;

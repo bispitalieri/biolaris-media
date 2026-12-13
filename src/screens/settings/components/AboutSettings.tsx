@@ -80,7 +80,7 @@ export function AboutSettings({searchQuery, runtimeLicensesOpenError, externalLi
     <div className="space-y-4">
       {(visibleResources.length > 0 || showLicenses) && <section className={settingsCardClass}>
         <AboutCardHeading title={t('aboutResourcesTitle')} description={t('aboutResourcesDescription')} />
-        <div className="divide-y divide-[color:var(--settings-divider)]">
+        <div className="divide-y divide-(--settings-divider)">
           {visibleResources.map((row) => (
             <button key={row.title} type="button" onClick={() => void onOpenExternalLink(row.url)} className="about-resource-row">
               <span className={`about-icon about-icon--${row.tone}`}><FontAwesomeIcon icon={row.icon} /></span>
@@ -133,7 +133,7 @@ function AboutInfoCard({title, description, rows}: Readonly<{
       <div className="space-y-3">
         {rows.map((row) => (
           <div key={row.title} className="flex items-start gap-3">
-            <FontAwesomeIcon icon={row.icon} className={`about-detail-icon about-icon--${row.tone} mt-0.5 w-[18px] shrink-0 text-base`} aria-hidden="true" />
+            <FontAwesomeIcon icon={row.icon} className={`about-detail-icon about-icon--${row.tone} mt-0.5 w-4.5 shrink-0 text-base`} aria-hidden="true" />
             <div className="min-w-0">
               <h3 className="text-[13px] font-semibold text-zinc-100">{t(row.title)}</h3>
               <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">{t(row.description)}</p>
