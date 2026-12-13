@@ -1,3 +1,18 @@
+## [1.1.10] - 2026-12-13
+
+### 🚀 Features
+
+- *(audio-preview)* Add seek functionality to audio track and chapter previews
+
+### 🐛 Bug Fixes
+
+- Improve audio preview, notifications, and duration formatting
+
+### 🚜 Refactor
+
+- *(frontend)* Consolidate duplicated progress and file utilities
+- *(settings)* Simplify settings tab descriptions
+- *(frontend)* Split settings into modules and consolidate providers
 ## [1.1.9] - 2026-12-11
 
 ### 🚀 Features
@@ -8,6 +23,7 @@
 ### ⚙️ Miscellaneous Tasks
 
 - *(release)* Bump version to 1.1.8
+- Release v1.1.9
 ## [1.1.6] - 2026-12-10
 
 ### 🚀 Features
