@@ -2,7 +2,7 @@
 
 [English](FEATURES.md) | [Italiano](FEATURES.it.md)
 
-This page describes the tools exposed in the current Biolaris Media interface. Extensions below indicate formats the app recognizes or offers; they do not guarantee that every file can be decoded. Actual support depends on the file contents and the codecs/delegates in the bundled runtime.
+This page describes the tools exposed in the current Buvexa interface. Extensions below indicate formats the app recognizes or offers; they do not guarantee that every file can be decoded. Actual support depends on the file contents and the codecs/delegates in the bundled runtime.
 
 ## Conversion
 
@@ -54,8 +54,8 @@ The quality control uses five values from 30 to 70. Compression may re-encode me
 - **Organize PDF pages:** previews pages, reorders or removes selected pages, and saves an organized copy without replacing the original. This screen is available in the Tauri desktop app.
 - **Images to PDF:** accepts JPEG/JPG/JFIF, PNG, WebP, GIF, BMP, and TIFF/TIF. Creates one page per image with fit-to-image, A4, US Letter, or custom page size, adjustable JPEG quality, and optional PDF open password.
 
-Biolaris does not unlock encrypted PDFs. Unlock a protected PDF in another application before adding it.
+Buvexa does not unlock encrypted PDFs. Unlock a protected PDF in another application before adding it.
 
 ## Local processing and network
 
-Media conversion and file operations are performed locally by the desktop app. The background-removal model must be fetched once, and video downloads necessarily contact the supplied source. The build setup also fetches platform runtime binaries. No account or hosted Biolaris service is required.
+Media conversion and file operations are performed locally by the desktop app. The background-removal model must be fetched once, and video downloads necessarily contact the supplied source. The build setup also fetches platform runtime binaries. No account or hosted Buvexa service is required.

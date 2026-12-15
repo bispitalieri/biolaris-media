@@ -270,7 +270,7 @@ impl TemporaryFile {
   fn create(prefix: &str, extension: &str, contents: &[u8]) -> Result<Self, String> {
     for _ in 0..5 {
       let path = std::env::temp_dir().join(format!(
-        ".biolaris-{prefix}-{}.{}",
+        ".buvexa-{prefix}-{}.{}",
         Uuid::new_v4(),
         extension
       ));
@@ -502,7 +502,7 @@ async fn run(
     args.extend(["-map_chapters".into(), "-1".into()]);
   }
 
-  let temporary = output.with_file_name(format!(".biolaris-merge-{}.{}", Uuid::new_v4(), format));
+  let temporary = output.with_file_name(format!(".buvexa-merge-{}.{}", Uuid::new_v4(), format));
   args.extend([
     "-progress".into(),
     "pipe:1".into(),

@@ -3,11 +3,11 @@ app:
     show_settings: "No se puede mostrar la ventana de Ajustes: %{error}"
     focus_settings: "No se puede activar la ventana de Ajustes: %{error}"
     open_settings: "No se puede abrir la ventana de Ajustes: %{error}"
-    startup: "Error al iniciar Biolaris: %{error}"
+    startup: "Error al iniciar Buvexa: %{error}"
     unsupported_locale: "Idioma no compatible: %{locale}"
     menu_update: "No se puede actualizar el menú de la aplicación: %{error}"
   crash:
-    title: "Biolaris Media se ha bloqueado"
+    title: "Buvexa se ha bloqueado"
     message: "Se ha producido un error inesperado.\n\nDetalles:\n%{details}"
   notification_title: "Operación completada"
   notification_body: "El archivo se ha procesado correctamente."
@@ -33,8 +33,8 @@ app:
     view: "Ver"
     refresh: "Actualizar"
   window:
-    settings: "Biolaris Media — Ajustes"
-    runtime_licenses: "Biolaris Media — Licencias del entorno"
+    settings: "Buvexa — Ajustes"
+    runtime_licenses: "Buvexa — Licencias del entorno"
 
 paths:
   invalid_input: "Ruta de entrada no válida: %{error}"

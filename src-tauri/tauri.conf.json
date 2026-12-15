@@ -1,13 +1,13 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Biolaris Media",
+  "productName": "Buvexa",
   "version": "1.1.10",
-  "identifier": "io.github.bispitalieri.biolaris-media",
+  "identifier": "io.github.bispitalieri.buvexa",
   "bundle": {
     "active": true,
-    "longDescription": "A local desktop toolbox for converting and compressing media, working with images, and organizing PDF files.",
-    "shortDescription": "Convert and organize media and PDF files locally.",
-    "publisher": "Biolaris Media",
+    "longDescription": "Buvexa brings media conversion, compression, image tools, and PDF utilities to your desktop. Everything is processed locally.",
+    "shortDescription": "Everything. Locally. Media and PDF tools for your desktop.",
+    "publisher": "Buvexa",
     "license": "AGPL-3.0-only",
     "licenseFile": "../LICENSE",
     "category": "Utility",
@@ -33,7 +33,7 @@
   "app": {
     "windows": [
       {
-        "title": "Biolaris Media",
+        "title": "Buvexa",
         "width": 1100,
         "height": 760,
         "minWidth": 800,
@@ -57,7 +57,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDdDQTNDMkZDODhGOEFGMTkKUldRWnIvaUkvTUtqZklhYU9PbUNmRzJ6YmNTQkR2S3NvOWNsdENTWCtVM2E1K3J3Z2FzNW9mbnIK",
       "endpoints": [
-        "https://github.com/bispitalieri/biolaris-media/releases/latest/download/latest.json"
+        "https://github.com/bispitalieri/buvexa/releases/latest/download/latest.json"
       ],
       "requireSignedVersion": true,
       "windows": {

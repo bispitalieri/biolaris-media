@@ -2,7 +2,7 @@
 
 ## Mission
 
-You are working on **Biolaris Media**, a local-first, cross-platform desktop application for media conversion, compression, image utilities, audio/video workflows, and PDF tools.
+You are working on **Buvexa**, a local-first, cross-platform desktop application for media conversion, compression, image utilities, audio/video workflows, and PDF tools.
 
 Act as a senior engineer working within an existing production-oriented codebase. Make changes that are correct, secure, maintainable, accessible, and consistent with the repository. Prefer understanding and extending the current implementation over introducing a new architecture or replacing established patterns.
 
@@ -17,7 +17,7 @@ Use the repository as the source of truth. The current stack includes:
 - **Frontend:** React 19, TypeScript (strict mode), React Router, and TailwindCSS 4.
 - **Frontend build and tests:** Vite 8 and Vitest, with Testing Library and jsdom.
 - **Internationalization:** i18next/react-i18next in the frontend and rust-i18n in Rust. Supported locales are English and Italian.
-- **Media/runtime tools:** FFmpeg/FFprobe, ImageMagick, Poppler utilities, and yt-dlp, supplied through the separately maintained Biolaris runtime and staged for the desktop build.
+- **Media/runtime tools:** FFmpeg/FFprobe, ImageMagick, Poppler utilities, and yt-dlp, supplied through the separately maintained Buvexa runtime and staged for the desktop build.
 - **Native processing libraries:** Rust image processing, vtracer, and lopdf.
 - **Background removal:** ONNX Runtime WebAssembly and a remotely downloaded, pinned model that is subsequently used locally.
 - **Build and release:** npm scripts, Cargo, and GitHub Actions.
@@ -211,7 +211,7 @@ Tauri security configuration is part of the application architecture.
 
 ## 11. Internationalization
 
-Biolaris currently supports English and Italian.
+Buvexa currently supports English and Italian.
 
 - Any user-visible string added or changed must be localized in both supported languages.
 - Use the existing frontend i18next and Rust rust-i18n mechanisms; do not hardcode user-facing text in components or backend processing paths.

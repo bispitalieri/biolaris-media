@@ -376,7 +376,7 @@ fn save_without_overwrite(document: &mut Document, first: &Path) -> Result<PathB
   let parent = first.parent().ok_or("Cartella PDF non valida")?;
   let mut temporary_path = None;
   for _ in 0..5 {
-    let candidate = parent.join(format!(".biolaris-combined-{}.pdf", Uuid::new_v4()));
+    let candidate = parent.join(format!(".buvexa-combined-{}.pdf", Uuid::new_v4()));
     match OpenOptions::new()
       .write(true)
       .create_new(true)
@@ -508,7 +508,7 @@ mod tests {
 
   #[test]
   fn saving_uses_a_numbered_name_without_overwriting() {
-    let directory = std::env::temp_dir().join(format!("biolaris-pdf-test-{}", Uuid::new_v4()));
+    let directory = std::env::temp_dir().join(format!("buvexa-pdf-test-{}", Uuid::new_v4()));
     fs::create_dir(&directory).expect("temporary test directory should be created");
     let first = directory.join("report.pdf");
     let existing = output_candidate(&first, 1).expect("first output name should be valid");
@@ -538,7 +538,7 @@ mod tests {
 
   #[test]
   fn inspection_reports_password_protected_pdfs_as_locked() {
-    let directory = std::env::temp_dir().join(format!("biolaris-pdf-test-{}", Uuid::new_v4()));
+    let directory = std::env::temp_dir().join(format!("buvexa-pdf-test-{}", Uuid::new_v4()));
     fs::create_dir(&directory).expect("temporary test directory should be created");
     let path = directory.join("locked.pdf");
     let mut document = test_pdf(1);

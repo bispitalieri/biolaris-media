@@ -1,5 +1,5 @@
 {
-  "description": "Passen Sie Biolaris Media an Ihre Vorlieben an.",
+  "description": "Passen Sie Buvexa an Ihre Vorlieben an.",
   "categories": "Einstellungskategorien",
   "searchPlaceholder": "Einstellungen suchen...",
   "noSearchResults": "Keine Einstellungen entsprechen der Suche.",
@@ -32,9 +32,9 @@
   "accentColorCustom": "Benutzerdefinierte Akzentfarbe wählen",
   "accentColorReset": "Zurücksetzen",
   "launchAtStartup": "Beim Start starten",
-  "launchAtStartupDescription": "Starten Sie Biolaris Media, wenn Sie sich bei Ihrem Computer anmelden.",
+  "launchAtStartupDescription": "Starten Sie Buvexa, wenn Sie sich bei Ihrem Computer anmelden.",
   "updates": "Software-Updates",
-  "updatesDescription": "Suchen Sie nach signierten Updates für Biolaris Media in GitHub Releases.",
+  "updatesDescription": "Suchen Sie nach signierten Updates für Buvexa in GitHub Releases.",
   "checkUpdates": "Nach Updates suchen",
   "checkingUpdates": "Wird überprüft…",
   "automaticUpdates": "Automatisch nach Updates suchen",
@@ -95,8 +95,8 @@
   "aboutFilesDescription": "Automatische Umbenennung ist standardmäßig aktiviert; andernfalls führt ein bereits vorhandener Name zu einem Fehler.",
   "aboutUpdatesTitle": "Updates erfordern signierte Versionen",
   "aboutUpdatesDescription": "Der Updater prüft GitHub Releases und verlangt konfigurierte signierte Update-Versionen.",
-  "aboutServiceTitle": "Kein Biolaris-Konto oder gehosteter Dienst",
-  "aboutServiceDescription": "Für die Dateiverarbeitung ist weder ein Konto noch ein gehosteter Biolaris-Dienst erforderlich.",
+  "aboutServiceTitle": "Kein Buvexa-Konto oder gehosteter Dienst",
+  "aboutServiceDescription": "Für die Dateiverarbeitung ist weder ein Konto noch ein gehosteter Buvexa-Dienst erforderlich.",
   "aboutTechnicalTitle": "Bekannte Einschränkungen und technische Hinweise",
   "aboutTechnicalDescription": "Erwartetes Verhalten und Grenzen der Verarbeitungswerkzeuge.",
   "aboutFormatsTitle": "Die Formatunterstützung kann variieren",
@@ -110,7 +110,7 @@
   "aboutOutputTitle": "Hintergrundentfernung benötigt einen ersten Download",
   "aboutOutputDescription": "Das BiRefNet-Lite-Modell ist etwa 183 MB groß; danach läuft es lokal auf der CPU.",
   "aboutLinkOpenError": "Der Link konnte nicht im Standardbrowser geöffnet werden.",
-  "licenseNoticeCopyright": "Copyright © 2026 Biolaris-Mitwirkende.",
+  "licenseNoticeCopyright": "Copyright © 2026 Buvexa-Mitwirkende.",
   "licenseNoticeTerms": "Dieses Programm wird ohne Garantie bereitgestellt und unter der GNU AGPL v3 lizenziert. Sie dürfen es unter diesen Bedingungen weiterverteilen und ändern.",
   "licenseNoticeLink": "Lizenz anzeigen"
 }

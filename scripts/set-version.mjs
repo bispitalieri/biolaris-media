@@ -45,10 +45,10 @@ cargoToml = cargoToml.replace(
   (_match, prefix, suffix) => `${prefix}${version}${suffix}`,
 );
 cargoLock = cargoLock.replace(
-  /^(\[\[package\]\]\nname = "biolaris_media"\nversion = ")[^"]+(")/m,
+  /^(\[\[package\]\]\nname = "buvexa"\nversion = ")[^"]+(")/m,
   (_match, prefix, suffix) => `${prefix}${version}${suffix}`,
 );
-if (!cargoLock.includes(`name = "biolaris_media"\nversion = "${version}"`)) {
+if (!cargoLock.includes(`name = "buvexa"\nversion = "${version}"`)) {
   throw new Error("Could not find the Rust package version in src-tauri/Cargo.lock.");
 }
 

@@ -263,7 +263,7 @@ const SettingsScreen = () => {
           {selectedTab ? (
             <>
               <header className="mb-6">
-                <p className="text-xs font-medium text-zinc-500">Biolaris Media</p>
+                <p className="text-xs font-medium text-zinc-500">Buvexa</p>
                 <h1 className="mt-1 text-2xl font-bold tracking-tight">{tabName(selectedTab)}</h1>
                 <p className="mt-1 text-sm text-zinc-400">{description}</p>
                 {selectedTab === 'about' && (appVersion || appVersionLoadError) && <p className="mt-1 text-xs text-zinc-500">{appVersion ? `${t('aboutVersionLabel')}: ${appVersion}` : t('aboutVersionUnavailable')}</p>}

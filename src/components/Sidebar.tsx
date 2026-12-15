@@ -33,7 +33,7 @@ const SIDEBAR_MAX_WIDTH = 256;
 const SIDEBAR_STEP = 16;
 const SIDEBAR_LABELS_MIN_WIDTH = 112;
 const SIDEBAR_STATUS_MIN_WIDTH = 248;
-const SIDEBAR_WIDTH_KEY = 'biolaris-sidebar-width';
+const SIDEBAR_WIDTH_KEY = 'buvexa-sidebar-width';
 
 type SidebarLabel =
   | 'convert'
@@ -190,7 +190,7 @@ const Sidebar = () => {
       <div className={`flex min-w-0 shrink-0 items-center py-6 ${iconOnly ? 'justify-center px-2' : 'gap-3 px-6'}`}>
         <img src={appIcon} alt="" className="h-10 w-10 shrink-0 rounded-xl object-contain"/>
         {!iconOnly && <div className="min-w-0">
-          <h1 className="truncate text-lg font-bold tracking-tight">Biolaris Media</h1>
+          <h1 className="truncate text-lg font-bold tracking-tight">Buvexa</h1>
           <p className="truncate text-xs text-zinc-500" title={t('local')}>{t('local')}</p>
         </div>}
       </div>

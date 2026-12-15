@@ -3,11 +3,11 @@ app:
     show_settings: "Impossibile mostrare la finestra Impostazioni: %{error}"
     focus_settings: "Impossibile attivare la finestra Impostazioni: %{error}"
     open_settings: "Impossibile aprire la finestra Impostazioni: %{error}"
-    startup: "errore durante l'avvio di Biolaris: %{error}"
+    startup: "errore durante l'avvio di Buvexa: %{error}"
     unsupported_locale: "Lingua non supportata: %{locale}"
     menu_update: "Impossibile aggiornare il menu dell'applicazione: %{error}"
   crash:
-    title: "Biolaris Media è crashato"
+    title: "Buvexa è crashato"
     message: "Si è verificato un errore imprevisto.\n\nDettagli:\n%{details}"
   notification_title: "Operazione completata"
   notification_body: "Il file è stato elaborato con successo."
@@ -33,8 +33,8 @@ app:
     view: "Vista"
     refresh: "Aggiorna"
   window:
-    settings: "Biolaris Media — Impostazioni"
-    runtime_licenses: "Biolaris Media — Licenze runtime"
+    settings: "Buvexa — Impostazioni"
+    runtime_licenses: "Buvexa — Licenze runtime"
 
 paths:
   invalid_input: "Percorso input non valido: %{error}"

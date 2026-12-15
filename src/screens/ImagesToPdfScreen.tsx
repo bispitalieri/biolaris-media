@@ -26,7 +26,7 @@ type PdfImage = {
 type JobStatus = 'ready' | 'running' | 'completed' | 'failed';
 
 const imageExtensions = ['jpg', 'jpeg', 'jfif', 'png', 'webp', 'gif', 'bmp', 'tif', 'tiff'];
-const qualityStorageKey = 'biolaris-images-to-pdf-quality';
+const qualityStorageKey = 'buvexa-images-to-pdf-quality';
 
 function loadQuality() {
   try {

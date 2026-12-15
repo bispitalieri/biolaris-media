@@ -1,7 +1,7 @@
 import type {OutputFormat, MergeAudioFormat} from '../media';
 import {DEFAULT_ACCENT_COLOR, initialSettings, isHexColor, MEDIA_FORMATS, type AppSettings, type MediaCategory} from './model';
 
-export const STORAGE_KEY = 'biolaris-settings';
+export const STORAGE_KEY = 'buvexa-settings';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -33,7 +33,7 @@ export function loadAppSettings(): AppSettings {
   const mergeAudio = isRecord(source.mergeAudio) ? source.mergeAudio : {};
   let legacyLanguage = 'en';
   try {
-    legacyLanguage = window.localStorage.getItem('biolaris-language') ?? 'en';
+    legacyLanguage = window.localStorage.getItem('buvexa-language') ?? 'en';
   } catch {
     // Keep the built-in default when local storage is unavailable.
   }

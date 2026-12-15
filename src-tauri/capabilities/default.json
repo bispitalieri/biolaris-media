@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Permessi minimi per la finestra principale di Biolaris",
+  "description": "Permessi minimi per la finestra principale di Buvexa",
   "windows": ["main"],
   "permissions": [
     "core:default",

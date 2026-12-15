@@ -73,7 +73,7 @@ fn build_native_menu<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> tauri::Res
 
   // --- App menu (macOS: About, Services, Hide, Quit) ---
   #[cfg(target_os = "macos")]
-  let app_menu = SubmenuBuilder::new(app, "Biolaris Media")
+  let app_menu = SubmenuBuilder::new(app, "Buvexa")
       .about(Some(tauri::menu::AboutMetadata {
           ..Default::default()
       }))
@@ -230,7 +230,7 @@ fn start_onboarding(app: tauri::AppHandle) -> Result<(), String> {
   main.show().map_err(|error| error.to_string())?;
   main.set_focus().map_err(|error| error.to_string())?;
   main
-    .eval("window.dispatchEvent(new Event('biolaris-start-onboarding'));")
+    .eval("window.dispatchEvent(new Event('buvexa-start-onboarding'));")
     .map_err(|error| error.to_string())?;
 
   if let Some(settings) = app.get_webview_window("settings") {
@@ -375,7 +375,7 @@ pub fn run() {
         let _ = std::process::Command::new("osascript")
           .args([
             "-e", &format!(
-              "display dialog \"{}\" buttons {{\"OK\"}} default button 1 with icon stop with title \"Biolaris Media\"",
+              "display dialog \"{}\" buttons {{\"OK\"}} default button 1 with icon stop with title \"Buvexa\"",
               message.replace('"', "\\'")
             ),
           ])
@@ -390,7 +390,7 @@ pub fn run() {
           .args([
             "/c", "powershell", "-Command",
             &format!(
-              "[System.Windows.MessageBox]::Show('{}', 'Biolaris Media', 'OK', 'Error')",
+              "[System.Windows.MessageBox]::Show('{}', 'Buvexa', 'OK', 'Error')",
               message.replace('"', "'")
             ),
           ])
@@ -401,7 +401,7 @@ pub fn run() {
         let _ = std::process::Command::new("zenity")
           .args([
             "--error",
-            "--title", "Biolaris Media",
+            "--title", "Buvexa",
             "--text", &message,
           ])
           .status();

@@ -31,7 +31,7 @@ if (process.env.RELEASE_PLATFORM?.startsWith("macOS") && process.env.APPLE_CERTI
   }
 }
 if (!Array.isArray(updater.endpoints) || !updater.endpoints.includes(
-  "https://github.com/bispitalieri/biolaris-media/releases/latest/download/latest.json",
+  "https://github.com/bispitalieri/buvexa/releases/latest/download/latest.json",
 )) {
   throw new Error("The Tauri updater endpoint must point to the GitHub latest.json release asset.");
 }

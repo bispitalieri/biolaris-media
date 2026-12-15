@@ -291,7 +291,7 @@ async fn run(
   let outputs = chapter_output_paths(input, &info.chapters, extension, auto_rename_outputs)?;
   for (index, (chapter, output)) in info.chapters.iter().zip(&outputs).enumerate() {
     let temporary = output.with_file_name(format!(
-      ".biolaris-split-{}.{}",
+      ".buvexa-split-{}.{}",
       Uuid::new_v4(),
       extension
     ));

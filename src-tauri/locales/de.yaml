@@ -3,11 +3,11 @@ app:
     show_settings: "Das Einstellungsfenster kann nicht angezeigt werden: %{error}"
     focus_settings: "Das Einstellungsfenster kann nicht aktiviert werden: %{error}"
     open_settings: "Das Einstellungsfenster kann nicht geöffnet werden: %{error}"
-    startup: "Fehler beim Starten von Biolaris: %{error}"
+    startup: "Fehler beim Starten von Buvexa: %{error}"
     unsupported_locale: "Nicht unterstützte Sprache: %{locale}"
     menu_update: "Das Anwendungsmenü kann nicht aktualisiert werden: %{error}"
   crash:
-    title: "Biolaris Media ist abgestürzt"
+    title: "Buvexa ist abgestürzt"
     message: "Ein unerwarteter Fehler ist aufgetreten.\n\nDetails:\n%{details}"
   notification_title: "Vorgang abgeschlossen"
   notification_body: "Die Datei wurde erfolgreich verarbeitet."
@@ -33,8 +33,8 @@ app:
     view: "Ansicht"
     refresh: "Aktualisieren"
   window:
-    settings: "Biolaris Media — Einstellungen"
-    runtime_licenses: "Biolaris Media — Runtime-Lizenzen"
+    settings: "Buvexa — Einstellungen"
+    runtime_licenses: "Buvexa — Runtime-Lizenzen"
 
 paths:
   invalid_input: "Ungültiger Eingabepfad: %{error}"

@@ -30,7 +30,7 @@ describe('openSettingsWindow', () => {
 
     await openSettingsWindow();
 
-    expect(open).toHaveBeenCalledWith('/?window=settings', 'biolaris-settings', 'popup,width=920,height=760');
+    expect(open).toHaveBeenCalledWith('/?window=settings', 'buvexa-settings', 'popup,width=920,height=760');
     expect(invoke).not.toHaveBeenCalled();
   });
 });
@@ -54,7 +54,7 @@ describe('openRuntimeLicensesWindow', () => {
 
     await openRuntimeLicensesWindow();
 
-    expect(open).toHaveBeenCalledWith('/licenses?window=licenses', 'biolaris-runtime-licenses', 'popup,width=900,height=700');
+    expect(open).toHaveBeenCalledWith('/licenses?window=licenses', 'buvexa-runtime-licenses', 'popup,width=900,height=700');
     expect(invoke).not.toHaveBeenCalled();
   });
 });
@@ -88,7 +88,7 @@ describe('startOnboardingFromSettings', () => {
 
     await startOnboardingFromSettings();
 
-    expect(postMessage).toHaveBeenCalledWith('biolaris-start-onboarding', window.location.origin);
+    expect(postMessage).toHaveBeenCalledWith('buvexa-start-onboarding', window.location.origin);
     expect(close).toHaveBeenCalled();
     expect(invoke).not.toHaveBeenCalled();
   });

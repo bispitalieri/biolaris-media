@@ -2,7 +2,7 @@ import {invoke, isTauri} from '@tauri-apps/api/core';
 
 const openSettingsWindow = async () => {
   if (!isTauri()) {
-    window.open('/?window=settings', 'biolaris-settings', 'popup,width=920,height=760');
+    window.open('/?window=settings', 'buvexa-settings', 'popup,width=920,height=760');
     return;
   }
 
@@ -15,7 +15,7 @@ const openSettingsWindow = async () => {
 
 const openRuntimeLicensesWindow = async () => {
   if (!isTauri()) {
-    window.open('/licenses?window=licenses', 'biolaris-runtime-licenses', 'popup,width=900,height=700');
+    window.open('/licenses?window=licenses', 'buvexa-runtime-licenses', 'popup,width=900,height=700');
     return;
   }
 
@@ -25,7 +25,7 @@ const openRuntimeLicensesWindow = async () => {
 const startOnboardingFromSettings = async () => {
   if (!isTauri()) {
     if (window.opener) {
-      window.opener.postMessage('biolaris-start-onboarding', window.location.origin);
+      window.opener.postMessage('buvexa-start-onboarding', window.location.origin);
       window.close();
     } else {
       window.location.href = '/?onboarding=1';

@@ -2,7 +2,7 @@
 
 [🇬🇧 English](CONTRIBUTING.md) | 🇮🇹 Italiano
 
-Grazie per l’interesse in Biolaris Media. Bug report, documentazione, correzioni e nuove funzionalità sono tutti benvenuti.
+Grazie per l’interesse in Buvexa. Bug report, documentazione, correzioni e nuove funzionalità sono tutti benvenuti.
 
 ## Prima di iniziare
 

@@ -4,13 +4,13 @@
 
 ## Scaricare una release
 
-Scarica gli installer aggiornati da [GitHub Releases](https://github.com/bispitalieri/biolaris-media/releases). Scegli il pacchetto corrispondente al sistema operativo e all’architettura:
+Scarica gli installer aggiornati da [GitHub Releases](https://github.com/bispitalieri/buvexa/releases). Scegli il pacchetto corrispondente al sistema operativo e all’architettura:
 
 | Piattaforma | Pacchetto | Note |
 | --- | --- | --- |
 | Windows x64 | `.exe` | Avvia l’installer e segui le istruzioni. |
-| macOS Apple silicon | `.dmg` `darwin-aarch64` | Apri l’immagine disco e installa Biolaris Media. |
-| macOS Intel | `.dmg` `darwin-x86_64` | Apri l’immagine disco e installa Biolaris Media. |
+| macOS Apple silicon | `.dmg` `darwin-aarch64` | Apri l’immagine disco e installa Buvexa. |
+| macOS Intel | `.dmg` `darwin-x86_64` | Apri l’immagine disco e installa Buvexa. |
 | Linux x64 | `.AppImage`, `.deb` o `.rpm` | Avvia l’AppImage oppure installa il pacchetto con il gestore della tua distribuzione. |
 
 I nomi dei file includono versione e architettura; consulta gli asset della release desiderata invece di fare affidamento su un vecchio nome.

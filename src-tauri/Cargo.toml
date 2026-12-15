@@ -1,13 +1,13 @@
 [package]
-name = "biolaris_media"
+name = "buvexa"
 version = "1.1.10"
 license = "AGPL-3.0-only"
 description = "Local media conversion and compression suite — images, video, audio, and PDF tools"
-authors = ["Biolaris contributors"]
+authors = ["Buvexa contributors"]
 edition = "2021"
 
 [lib]
-name = "biolaris_media_lib"
+name = "buvexa_lib"
 # Tauri desktop builds only need the DLL and the rlib. Keeping a staticlib in the
 # same crate emits a massive PE export table on MinGW, which can overflow the
 # Windows linker limit ("export ordinal too large").

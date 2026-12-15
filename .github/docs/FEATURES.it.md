@@ -2,7 +2,7 @@
 
 [English](FEATURES.md) | [Italiano](FEATURES.it.md)
 
-Questa pagina descrive gli strumenti disponibili nell’interfaccia attuale di Biolaris Media. Le estensioni indicate sono riconosciute o proposte dall’app, ma non garantiscono la decodifica di ogni file: il supporto effettivo dipende dal contenuto del file e dai codec/delegati inclusi nel runtime.
+Questa pagina descrive gli strumenti disponibili nell’interfaccia attuale di Buvexa. Le estensioni indicate sono riconosciute o proposte dall’app, ma non garantiscono la decodifica di ogni file: il supporto effettivo dipende dal contenuto del file e dai codec/delegati inclusi nel runtime.
 
 ## Conversione
 
@@ -54,8 +54,8 @@ Il controllo qualità offre cinque valori da 30 a 70. La compressione può ricod
 - **Organizza pagine PDF:** mostra l’anteprima delle pagine, consente di riordinarle o rimuoverle e salva una copia senza modificare l’originale. Questa schermata è disponibile nell’app desktop Tauri.
 - **Immagini in PDF:** accetta JPEG/JPG/JFIF, PNG, WebP, GIF, BMP e TIFF/TIF. Crea una pagina per immagine con dimensione immagine, A4, US Letter o formato personalizzato, qualità JPEG regolabile e password PDF facoltativa.
 
-Biolaris non sblocca i PDF cifrati. Sblocca il documento con un’altra applicazione prima di aggiungerlo.
+Buvexa non sblocca i PDF cifrati. Sblocca il documento con un’altra applicazione prima di aggiungerlo.
 
 ## Elaborazione locale e rete
 
-La conversione dei media e le operazioni sui file vengono eseguite localmente dall’app desktop. Il modello per rimuovere lo sfondo deve essere scaricato una volta; i download video si collegano necessariamente alla sorgente indicata. Anche la configurazione di sviluppo scarica i binari runtime della piattaforma. Non è richiesto un account né un servizio Biolaris online.
+La conversione dei media e le operazioni sui file vengono eseguite localmente dall’app desktop. Il modello per rimuovere lo sfondo deve essere scaricato una volta; i download video si collegano necessariamente alla sorgente indicata. Anche la configurazione di sviluppo scarica i binari runtime della piattaforma. Non è richiesto un account né un servizio Buvexa online.

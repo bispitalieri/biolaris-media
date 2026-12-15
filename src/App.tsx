@@ -48,7 +48,7 @@ const pageTitleKeys: Record<string, typeof appRoutes[number]['titleKey']> = Obje
   appRoutes.map(({path, titleKey}) => [path, titleKey]),
 );
 
-const ONBOARDING_START_EVENT = 'biolaris-start-onboarding';
+const ONBOARDING_START_EVENT = 'buvexa-start-onboarding';
 
 function NavigationListener() {
   const navigate = useNavigate();

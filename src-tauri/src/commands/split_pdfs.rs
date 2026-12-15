@@ -139,7 +139,7 @@ fn save_split_page_set(
   range_number: usize,
 ) -> Result<PathBuf, String> {
   let parent = input.parent().ok_or("Cartella PDF non valida")?;
-  let temporary = parent.join(format!(".biolaris-split-{}.pdf", Uuid::new_v4()));
+  let temporary = parent.join(format!(".buvexa-split-{}.pdf", Uuid::new_v4()));
   let cleanup = TemporaryFile(temporary.clone());
   let mut file = OpenOptions::new()
     .write(true)
@@ -418,7 +418,7 @@ mod tests {
 
   #[test]
   fn split_outputs_contain_only_the_requested_pages_and_do_not_overwrite() {
-    let directory = std::env::temp_dir().join(format!("biolaris-split-test-{}", Uuid::new_v4()));
+    let directory = std::env::temp_dir().join(format!("buvexa-split-test-{}", Uuid::new_v4()));
     fs::create_dir(&directory).expect("temporary test directory should be created");
     let input = directory.join("report.pdf");
     test_pdf(4)

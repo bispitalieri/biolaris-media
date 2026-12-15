@@ -4,7 +4,7 @@
 
 ## Il nostro impegno
 
-Vogliamo che tutti si sentano accolti nella comunità di Biolaris Media. Trattiamo le persone con rispetto, indipendentemente da età, corporatura, disabilità, etnia, identità ed espressione di genere, esperienza, nazionalità, aspetto, religione o orientamento sessuale.
+Vogliamo che tutti si sentano accolti nella comunità di Buvexa. Trattiamo le persone con rispetto, indipendentemente da età, corporatura, disabilità, etnia, identità ed espressione di genere, esperienza, nazionalità, aspetto, religione o orientamento sessuale.
 
 ## Comportamenti attesi
 

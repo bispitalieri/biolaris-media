@@ -6,7 +6,7 @@ on:
   pull_request:
 
 concurrency:
-  group: biolaris-ci-${{ github.ref }}
+  group: buvexa-ci-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:

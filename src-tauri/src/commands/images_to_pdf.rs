@@ -312,7 +312,7 @@ fn save_pdf(
     let parent = requested_output
         .parent()
         .ok_or("Cartella di output non valida")?;
-    let temporary = parent.join(format!(".biolaris-images-to-pdf-{}.tmp", Uuid::new_v4()));
+    let temporary = parent.join(format!(".buvexa-images-to-pdf-{}.tmp", Uuid::new_v4()));
     let cleanup = TemporaryFile(temporary.clone());
     let mut file = OpenOptions::new()
         .write(true)
@@ -477,7 +477,7 @@ mod tests {
     #[test]
     fn generated_pdf_preserves_input_order_and_requires_password() {
         let directory =
-            std::env::temp_dir().join(format!("biolaris-images-pdf-{}", Uuid::new_v4()));
+            std::env::temp_dir().join(format!("buvexa-images-pdf-{}", Uuid::new_v4()));
         fs::create_dir(&directory).expect("temporary folder should be created");
         let first = directory.join("first.png");
         let second = directory.join("second.png");
@@ -532,7 +532,7 @@ mod tests {
     #[test]
     fn output_names_are_uniquified_without_overwriting() {
         let directory =
-            std::env::temp_dir().join(format!("biolaris-images-pdf-{}", Uuid::new_v4()));
+            std::env::temp_dir().join(format!("buvexa-images-pdf-{}", Uuid::new_v4()));
         fs::create_dir(&directory).expect("temporary folder should be created");
         let requested = directory.join("photo.pdf");
         fs::write(&requested, b"keep existing").expect("existing output should be written");
@@ -556,7 +556,7 @@ mod tests {
     #[test]
     fn jpeg_exif_orientation_is_applied_before_page_layout() {
         let directory =
-            std::env::temp_dir().join(format!("biolaris-images-pdf-{}", Uuid::new_v4()));
+            std::env::temp_dir().join(format!("buvexa-images-pdf-{}", Uuid::new_v4()));
         fs::create_dir(&directory).expect("temporary folder should be created");
         let input = directory.join("sideways.jpg");
         let mut encoded = Vec::new();

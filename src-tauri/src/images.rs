@@ -20,7 +20,7 @@ pub(crate) fn save_background_png(output: &Path, bytes: &[u8]) -> Result<(), Str
   if output.file_name().is_none() {
     return Err(crate::t!("paths.invalid_output_filename"));
   }
-  let temporary = output.with_file_name(format!(".biolaris-{}.tmp", uuid::Uuid::new_v4()));
+  let temporary = output.with_file_name(format!(".buvexa-{}.tmp", uuid::Uuid::new_v4()));
   let result = (|| {
     let mut file = OpenOptions::new().write(true).create_new(true).open(&temporary)
       .map_err(|error| crate::t!("images.png_temp_create_failed", error = error.to_string()))?;

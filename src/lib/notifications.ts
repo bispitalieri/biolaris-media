@@ -15,11 +15,11 @@ export type AppNotification = {
   sourcePath?: string;
 };
 
-export const APP_NOTIFICATION_EVENT = 'biolaris:notification';
-export const APP_JOB_PROGRESS_EVENT = 'biolaris:job-progress';
-export const APP_NOTIFICATION_TARGET_EVENT = 'biolaris:notification-target';
-export const APP_NOTIFICATION_BATCH_SIZE_EVENT = 'biolaris:notification-batch-size';
-export const APP_NOTIFICATION_NAVIGATE_EVENT = 'biolaris:notification-navigate';
+export const APP_NOTIFICATION_EVENT = 'buvexa:notification';
+export const APP_JOB_PROGRESS_EVENT = 'buvexa:job-progress';
+export const APP_NOTIFICATION_TARGET_EVENT = 'buvexa:notification-target';
+export const APP_NOTIFICATION_BATCH_SIZE_EVENT = 'buvexa:notification-batch-size';
+export const APP_NOTIFICATION_NAVIGATE_EVENT = 'buvexa:notification-navigate';
 let nextNotificationId = 0;
 export const createAppNotificationId = () => ++nextNotificationId;
 let nextNotificationBatchId = 0;

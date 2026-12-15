@@ -1,8 +1,8 @@
 {
-  "name": "biolaris-media",
+  "name": "buvexa",
   "version": "1.1.10",
   "private": true,
-  "description": "Open-source desktop app for local media conversion and compression",
+  "description": "Buvexa — Everything. Locally. Convert and work with media files, images, and PDFs on your desktop.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
@@ -65,14 +65,14 @@
   "author": {
     "email": "biagio.spitalieri@gmail.com",
     "name": "bspitalieri",
-    "url": "https://github.com/bispitalieri/biolaris-media"
+    "url": "https://github.com/bispitalieri/buvexa"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/bispitalieri/biolaris-media.git"
+    "url": "https://github.com/bispitalieri/buvexa.git"
   },
   "bugs": {
-    "url": "https://github.com/bispitalieri/biolaris-media/issues"
+    "url": "https://github.com/bispitalieri/buvexa/issues"
   },
-  "homepage": "https://github.com/bispitalieri/biolaris-media#readme"
+  "homepage": "https://github.com/bispitalieri/buvexa#readme"
 }

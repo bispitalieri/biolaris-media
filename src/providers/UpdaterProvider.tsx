@@ -11,8 +11,8 @@ import {notifySystem} from '@/lib/notifications';
 import {formatMegabytes} from '@/lib/format';
 import type {ParseKeys} from "i18next";
 
-const UPDATE_STATE_KEY = 'biolaris-updater-state';
-const RELEASES_URL = 'https://github.com/bispitalieri/biolaris-media/releases/latest';
+const UPDATE_STATE_KEY = 'buvexa-updater-state';
+const RELEASES_URL = 'https://github.com/bispitalieri/buvexa/releases/latest';
 const CHECK_INTERVALS = { '5m': 5 * 60_000, daily: 24 * 60 * 60_000, weekly: 7 * 24 * 60 * 60_000 } as const;
 
 type PersistedUpdateState = {

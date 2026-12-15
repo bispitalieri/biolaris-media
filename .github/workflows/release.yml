@@ -5,7 +5,7 @@ on:
     tags: [ "v*" ]
 
 concurrency:
-  group: biolaris-release-${{ github.ref }}
+  group: buvexa-release-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -109,7 +109,7 @@ jobs:
       contents: write
 
     env:
-      BIOLARIS_RUNTIME_REPOSITORY: bispitalieri/biolaris-runtime
+      BUVEXA_RUNTIME_REPOSITORY: bispitalieri/buvexa-runtime
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       CARGO_TERM_COLOR: always
 
@@ -187,10 +187,10 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: v__VERSION__
-          releaseName: "Biolaris Media v__VERSION__"
+          releaseName: "Buvexa v__VERSION__"
           releaseDraft: true
           args: --target ${{ matrix.target }}
-          releaseAssetNamePattern: "biolaris-media_[version]_[platform]-[arch][ext]"
+          releaseAssetNamePattern: "buvexa_[version]_[platform]-[arch][ext]"
 
   publish:
     name: Publish GitHub release

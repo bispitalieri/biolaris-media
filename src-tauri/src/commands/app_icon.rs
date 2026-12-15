@@ -83,7 +83,7 @@ fn create_app_icons_sync(request: AppIconRequest) -> Result<AppIconResult, Strin
     if !enabled {
       continue;
     }
-    let root = parent.join(format!("biolaris-appicon-{system}"));
+    let root = parent.join(format!("buvexa-appicon-{system}"));
     fs::create_dir_all(&root).map_err(io_error)?;
     let platform_dir = root.join(system);
     fs::create_dir_all(&platform_dir).map_err(io_error)?;

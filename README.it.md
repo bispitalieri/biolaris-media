@@ -1,44 +1,45 @@
 <div align="center">
-  <img src="src-tauri/icons/icon.png" alt="Icona dell'app Biolaris Media" width="112">
-  <h1>Biolaris Media</h1>
+  <img src="src-tauri/icons/icon.png" alt="Icona dell'app Buvexa" width="112">
+  <h1>Buvexa</h1>
+  <p><strong>Everything. Locally.</strong></p>
   <p><strong>Strumenti multimediali, direttamente sul tuo desktop.</strong></p>
   <p>Una raccolta desktop, local-first, per convertire e comprimere file multimediali e lavorare con immagini e PDF.</p>
   <p><strong>🇮🇹 Italiano</strong> · <a href="README.md">🇬🇧 English</a></p>
   <p>
-    <a href="https://github.com/bispitalieri/biolaris-media/releases">
-      <img alt="Ultima release" src="https://img.shields.io/github/v/release/bispitalieri/biolaris-media?display_name=tag">
+    <a href="https://github.com/bispitalieri/buvexa/releases">
+      <img alt="Ultima release" src="https://img.shields.io/github/v/release/bispitalieri/buvexa?display_name=tag">
     </a>
-    <a href="https://github.com/bispitalieri/biolaris-media/releases">
-      <img alt="Download delle release GitHub" src="https://img.shields.io/github/downloads/bispitalieri/biolaris-media/total">
+    <a href="https://github.com/bispitalieri/buvexa/releases">
+      <img alt="Download delle release GitHub" src="https://img.shields.io/github/downloads/bispitalieri/buvexa/total">
     </a>
     <a href="LICENSE">
-      <img alt="Licenza: AGPL-3.0-only" src="https://img.shields.io/github/license/bispitalieri/biolaris-media">
+      <img alt="Licenza: AGPL-3.0-only" src="https://img.shields.io/github/license/bispitalieri/buvexa">
     </a>
-    <a href="https://github.com/bispitalieri/biolaris-media/actions/workflows/ci.yml">
-      <img alt="Stato CI" src="https://img.shields.io/github/actions/workflow/status/bispitalieri/biolaris-media/ci.yml?branch=main&label=CI">
+    <a href="https://github.com/bispitalieri/buvexa/actions/workflows/ci.yml">
+      <img alt="Stato CI" src="https://img.shields.io/github/actions/workflow/status/bispitalieri/buvexa/ci.yml?branch=main&label=CI">
     </a>
-    <a href="https://github.com/bispitalieri/biolaris-media/issues">
-      <img alt="Issue aperte" src="https://img.shields.io/github/issues/bispitalieri/biolaris-media">
+    <a href="https://github.com/bispitalieri/buvexa/issues">
+      <img alt="Issue aperte" src="https://img.shields.io/github/issues/bispitalieri/buvexa">
     </a>
-    <a href="https://github.com/bispitalieri/biolaris-media/graphs/contributors">
-      <img alt="Contributors" src="https://img.shields.io/github/contributors/bispitalieri/biolaris-media">
+    <a href="https://github.com/bispitalieri/buvexa/graphs/contributors">
+      <img alt="Contributors" src="https://img.shields.io/github/contributors/bispitalieri/buvexa">
     </a>
-    <a href="https://github.com/bispitalieri/biolaris-media">
-      <img alt="Repo size" src="https://img.shields.io/github/repo-size/bispitalieri/biolaris-media">
+    <a href="https://github.com/bispitalieri/buvexa">
+      <img alt="Repo size" src="https://img.shields.io/github/repo-size/bispitalieri/buvexa">
     </a>
-    <a href="https://github.com/bispitalieri/biolaris-media/commits/main">
-      <img alt="Last commit" src="https://img.shields.io/github/last-commit/bispitalieri/biolaris-media">
+    <a href="https://github.com/bispitalieri/buvexa/commits/main">
+      <img alt="Last commit" src="https://img.shields.io/github/last-commit/bispitalieri/buvexa">
     </a>
-    <a href="https://deps.rs/repo/github/bispitalieri/biolaris-media">
-      <img alt="Rust dependencies" src="https://deps.rs/repo/github/bispitalieri/biolaris-media/status.svg">
+    <a href="https://deps.rs/repo/github/bispitalieri/buvexa">
+      <img alt="Rust dependencies" src="https://deps.rs/repo/github/bispitalieri/buvexa/status.svg">
     </a>
-    <a href="https://github.com/bispitalieri/biolaris-media/releases">
+    <a href="https://github.com/bispitalieri/buvexa/releases">
       <img alt="Windows supportato" src="https://img.shields.io/badge/Windows-supported-0078D4?logo=windows&logoColor=white">
     </a>
-    <a href="https://github.com/bispitalieri/biolaris-media/releases">
+    <a href="https://github.com/bispitalieri/buvexa/releases">
       <img alt="macOS supportato" src="https://img.shields.io/badge/macOS-supported-000000?logo=apple&logoColor=white">
     </a>
-    <a href="https://github.com/bispitalieri/biolaris-media/releases">
+    <a href="https://github.com/bispitalieri/buvexa/releases">
       <img alt="Linux supportato" src="https://img.shields.io/badge/Linux-supported-FCC624?logo=linux&logoColor=black">
     </a>
   </p>
@@ -46,7 +47,7 @@
     <a href="#anteprima">Anteprima</a> ·
     <a href="#funzionalità">Funzionalità</a> ·
     <a href="#tech-stack">Tech Stack</a> ·
-    <a href="#perché-biolaris">Perché Biolaris?</a> ·
+    <a href="#perché-buvexa">Perché Buvexa?</a> ·
     <a href="#alternative">Alternative</a> ·
     <a href="#download">Download</a> ·
     <a href="#compilare-dai-sorgenti">Compilare dai sorgenti</a> ·
@@ -55,9 +56,9 @@
   </p>
 </div>
 
-Biolaris riunisce in un’unica applicazione desktop strumenti di uso quotidiano per file multimediali. Scegli uno strumento, aggiungi i file, configura le opzioni e segui l’avanzamento delle operazioni. Conversione ed elaborazione avvengono sul tuo computer: i file non vengono inviati a un servizio di conversione online.
+Buvexa riunisce in un’unica applicazione desktop strumenti di uso quotidiano per file multimediali. Scegli uno strumento, aggiungi i file, configura le opzioni e segui l’avanzamento delle operazioni. Conversione ed elaborazione avvengono sul tuo computer: i file non vengono inviati a un servizio di conversione online.
 
-> **Stato delle release:** consulta la [pagina Releases](https://github.com/bispitalieri/biolaris-media/releases) per la versione attuale. I formati supportati variano in base allo strumento e ai codec inclusi; i limiti noti sono descritti nella [guida alle funzionalità](.github/docs/FEATURES.it.md).
+> **Stato delle release:** consulta la [pagina Releases](https://github.com/bispitalieri/buvexa/releases) per la versione attuale. I formati supportati variano in base allo strumento e ai codec inclusi; i limiti noti sono descritti nella [guida alle funzionalità](.github/docs/FEATURES.it.md).
 
 ## Anteprima
 
@@ -66,13 +67,13 @@ Gli screenshot qui sotto mostrano l’app attuale: l’area di conversione princ
 <table>
   <tr>
     <td align="center">
-      <img src=".github/docs/images/ScreenShot_1.png" alt="Schermata di conversione di Biolaris Media con navigazione degli strumenti e coda di file locale" width="100%">
+      <img src=".github/docs/images/ScreenShot_1.png" alt="Area di conversione di Buvexa con coda di file locale" width="100%">
       <br><strong>Converti i media nell’area desktop locale</strong>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src=".github/docs/images/ScreenShot_4.png" alt="Organizzatore di pagine PDF di Biolaris Media con anteprime e controlli di riordino" width="100%">
+      <img src=".github/docs/images/ScreenShot_4.png" alt="Organizzatore di pagine PDF di Buvexa con anteprime e controlli di riordino" width="100%">
       <br><strong>Visualizza, riordina e organizza le pagine PDF</strong>
     </td>
   </tr>
@@ -117,17 +118,17 @@ Consulta la [guida alle funzionalità e ai formati](.github/docs/FEATURES.it.md)
 | i18n | i18next + react-i18next |
 | CI/CD | GitHub Actions (4 piattaforme) |
 
-## Perché Biolaris?
+## Perché Buvexa?
 
-Biolaris riunisce conversione multimediale, strumenti per immagini e utility PDF in un’interfaccia desktop nativa. L’elaborazione resta sul tuo computer; Rust e Tauri alimentano l’app desktop per le build attualmente pubblicate per Windows, macOS e Linux. Il progetto è open source con licenza AGPL-3.0-only.
+Buvexa riunisce conversione multimediale, strumenti per immagini e utility PDF in un’interfaccia desktop nativa. L’elaborazione resta sul tuo computer; Rust e Tauri alimentano l’app desktop per le build attualmente pubblicate per Windows, macOS e Linux. Il progetto è open source con licenza AGPL-3.0-only.
 
 ### Elaborazione locale
 
-Biolaris è un’app desktop nativa realizzata con Tauri 2, Rust, React e TypeScript. Gli strumenti multimediali inclusi elaborano i file selezionati localmente. Al primo utilizzo, la rimozione dello sfondo scarica il modello (circa 183 MB), che viene poi eseguito localmente sulla CPU; per scaricare video serve una connessione Internet. Consulta le [istruzioni di installazione e primo avvio](.github/docs/INSTALLATION.it.md).
+Buvexa è un’app desktop nativa realizzata con Tauri 2, Rust, React e TypeScript. Gli strumenti multimediali inclusi elaborano i file selezionati localmente. Al primo utilizzo, la rimozione dello sfondo scarica il modello (circa 183 MB), che viene poi eseguito localmente sulla CPU; per scaricare video serve una connessione Internet. Consulta le [istruzioni di installazione e primo avvio](.github/docs/INSTALLATION.it.md).
 
 ## Alternative
 
-| Funzionalità | Biolaris | CloudConvert | HandBrake |
+| Funzionalità | Buvexa | CloudConvert | HandBrake |
 | --- | --- | --- | --- |
 | Elaborazione locale | ✅ | ❌ | ✅ |
 | Immagini + Video + Audio + PDF | ✅ | ✅ | ❌ |
@@ -139,7 +140,7 @@ Biolaris è un’app desktop nativa realizzata con Tauri 2, Rust, React e TypeSc
 
 ## Download
 
-Scarica l’app dalla [pagina ufficiale GitHub Releases](https://github.com/bispitalieri/biolaris-media/releases). Le release attuali includono pacchetti per Windows x64, macOS (Apple silicon e Intel) e Linux x64. Scegli il pacchetto adatto al tuo sistema; i nomi esatti cambiano a ogni release.
+Scarica l’app dalla [pagina ufficiale GitHub Releases](https://github.com/bispitalieri/buvexa/releases). Le release attuali includono pacchetti per Windows x64, macOS (Apple silicon e Intel) e Linux x64. Scegli il pacchetto adatto al tuo sistema; i nomi esatti cambiano a ogni release.
 
 | Piattaforma | Pacchetti disponibili |
 | --- | --- |
@@ -149,15 +150,15 @@ Scarica l’app dalla [pagina ufficiale GitHub Releases](https://github.com/bisp
 
 Consulta le [istruzioni di installazione](.github/docs/INSTALLATION.it.md) per i dettagli sui pacchetti e la risoluzione dei problemi.
 
-Apri **Impostazioni → Componenti di terze parti** per consultare nomi, autori e identificatori delle licenze del runtime incluso nella tua build. Il catalogo viene generato con ogni asset runtime da [biolaris-runtime](https://github.com/bispitalieri/biolaris-runtime).
+Apri **Impostazioni → Componenti di terze parti** per consultare nomi, autori e identificatori delle licenze del runtime incluso nella tua build. Il catalogo viene generato con ogni asset runtime da [buvexa-runtime](https://github.com/bispitalieri/buvexa-runtime).
 
 ## Compilare dai sorgenti
 
 Installa Node.js, Rust stable/Cargo e i prerequisiti nativi di Tauri per il tuo sistema operativo. Poi esegui:
 
 ```sh
-git clone https://github.com/bispitalieri/biolaris-media.git
-cd biolaris-media
+git clone https://github.com/bispitalieri/buvexa.git
+cd buvexa
 npm ci
 npm run dev:tauri
 ```
@@ -173,18 +174,18 @@ Per creare una build desktop, esegui `npm run tauri:build`; per compilare solo i
 - [Politica di sicurezza](.github/SECURITY.it.md)
 - [Codice di condotta](.github/CODE_OF_CONDUCT.it.md)
 
-La documentazione è mantenuta in questo repository; Biolaris non ha un sito o un portale documentale separato.
+La documentazione è mantenuta in questo repository; la pagina di presentazione è pubblicata dal branch [`gh-pages`](https://github.com/bispitalieri/buvexa/tree/gh-pages).
 
 ## Contribuire
 
-[![Good first issues](https://img.shields.io/github/issues/bispitalieri/biolaris-media/good%20first%20issue)](https://github.com/bispitalieri/biolaris-media/labels/good%20first%20issue)
-[![Help wanted](https://img.shields.io/github/issues/bispitalieri/biolaris-media/help%20wanted)](https://github.com/bispitalieri/biolaris-media/labels/help%20wanted)
+[![Good first issues](https://img.shields.io/github/issues/bispitalieri/buvexa/good%20first%20issue)](https://github.com/bispitalieri/buvexa/labels/good%20first%20issue)
+[![Help wanted](https://img.shields.io/github/issues/bispitalieri/buvexa/help%20wanted)](https://github.com/bispitalieri/buvexa/labels/help%20wanted)
 
-Segnala bug e proponi miglioramenti tramite le [GitHub Issues](https://github.com/bispitalieri/biolaris-media/issues). Per modifiche più ampie, apri prima una issue per discuterne, poi invia una pull request mirata. Leggi la [guida per contribuire](.github/CONTRIBUTING.it.md) e rispetta il [Codice di condotta](.github/CODE_OF_CONDUCT.it.md). Per le vulnerabilità, segui in privato la [politica di sicurezza](.github/SECURITY.it.md).
+Segnala bug e proponi miglioramenti tramite le [GitHub Issues](https://github.com/bispitalieri/buvexa/issues). Per modifiche più ampie, apri prima una issue per discuterne, poi invia una pull request mirata. Leggi la [guida per contribuire](.github/CONTRIBUTING.it.md) e rispetta il [Codice di condotta](.github/CODE_OF_CONDUCT.it.md). Per le vulnerabilità, segui in privato la [politica di sicurezza](.github/SECURITY.it.md).
 
-## Sostieni Biolaris
+## Sostieni Buvexa
 
-Se Biolaris Media ti è utile, valuta la possibilità di supportarne lo sviluppo:
+Se Buvexa ti è utile, valuta la possibilità di supportarne lo sviluppo:
 
 <div align="center">
 
@@ -195,8 +196,8 @@ Se Biolaris Media ti è utile, valuta la possibilità di supportarne lo sviluppo
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=bispitalieri/biolaris-media&type=Date)](https://star-history.com/#bispitalieri/biolaris-media&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=bispitalieri/buvexa&type=Date)](https://star-history.com/#bispitalieri/buvexa&Date)
 
 ## Licenza
 
-Biolaris Media è distribuito secondo i termini della licenza **AGPL-3.0-only**. Consulta il file [LICENSE](LICENSE).
+Buvexa è distribuito secondo i termini della licenza **AGPL-3.0-only**. Consulta il file [LICENSE](LICENSE).

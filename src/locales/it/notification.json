@@ -9,7 +9,7 @@
   "notificationWarningTitle": "Avviso",
   "notificationWarningBody": "Controlla il risultato dell'operazione.",
   "notificationInfoTitle": "Informazione",
-  "notificationInfoBody": "Biolaris Media ha un nuovo aggiornamento.",
+  "notificationInfoBody": "Buvexa ha un nuovo aggiornamento.",
   "notificationPendingTitle": "Operazione in corso",
   "notificationPendingBody": "È in esecuzione un'operazione multimediale.",
   "notificationPendingProgress": "Avanzamento totale: {{progress}}% ({{completed}}/{{total}})",

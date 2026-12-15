@@ -14,8 +14,8 @@ The release workflow lists the Linux packages used for CI builds in [`.github/wo
 ## Install and run
 
 ```sh
-git clone https://github.com/bispitalieri/biolaris-media.git
-cd biolaris-media
+git clone https://github.com/bispitalieri/buvexa.git
+cd buvexa
 npm ci
 make dev-tauri
 ```
@@ -47,7 +47,7 @@ The `rust-check`, `rust-test`, `rust-clippy`, `rust-fmt-check`, `rust-build`, `r
 
 ## Runtime tools
 
-The downloader first looks for a matching, checksummed runtime bundle in the published `runtime-latest` prerelease of [bispitalieri/biolaris-runtime](https://github.com/bispitalieri/biolaris-runtime/releases). If a compatible bundle is unavailable, the script downloads and verifies its configured tools individually. The runtime includes FFmpeg/FFprobe, ImageMagick, Poppler utilities, and `yt-dlp`. Windows runtime bundles also include libvips, which the current app does not invoke.
+The downloader first looks for a matching, checksummed runtime bundle in the published `runtime-latest` prerelease of [bispitalieri/buvexa-runtime](https://github.com/bispitalieri/buvexa-runtime/releases). If a compatible bundle is unavailable, the script downloads and verifies its configured tools individually. The runtime includes FFmpeg/FFprobe, ImageMagick, Poppler utilities, and `yt-dlp`. Windows runtime bundles also include libvips, which the current app does not invoke.
 
 The app stages only host-platform binaries under `src-tauri/binaries/runtime-current/` before Tauri development/build commands. Do not commit downloaded runtime binaries.
 

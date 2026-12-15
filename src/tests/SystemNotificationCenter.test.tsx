@@ -20,7 +20,7 @@ function renderNotificationCenter(route = '/convert') {
 describe('system notification center', () => {
   afterEach(() => {
     vi.useRealTimers();
-    window.localStorage.removeItem('biolaris-settings');
+    window.localStorage.removeItem('buvexa-settings');
   });
 
   it('automatically dismisses error toasts after 1.5 seconds', () => {
@@ -68,7 +68,7 @@ describe('system notification center', () => {
   });
 
   it('keeps in-app notifications enabled when desktop notifications are disabled', async () => {
-    window.localStorage.setItem('biolaris-settings', JSON.stringify({
+    window.localStorage.setItem('buvexa-settings', JSON.stringify({
       general: {desktopNotifications: false},
     }));
     renderNotificationCenter();
@@ -89,13 +89,13 @@ describe('system notification center', () => {
     fireEvent.click(screen.getByRole('button', {name: i18n.t('notification:notificationBell')}));
 
     const navigateListener = vi.fn();
-    window.addEventListener('biolaris:notification-navigate', navigateListener);
+    window.addEventListener('buvexa:notification-navigate', navigateListener);
     fireEvent.click(screen.getByRole('button', {name: /Error[\s\S]*Fourth line with the full details/}));
     expect(navigateListener).toHaveBeenCalledOnce();
     expect(navigateListener.mock.calls[0]?.[0]).toMatchObject({
       detail: {route: '/convert', sourcePath: '/long/queue/file.mp4'},
     });
-    window.removeEventListener('biolaris:notification-navigate', navigateListener);
+    window.removeEventListener('buvexa:notification-navigate', navigateListener);
   });
 
   it('keeps the inbox above scrolling content and closes it on outside pointer input', () => {

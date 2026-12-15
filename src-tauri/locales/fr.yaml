@@ -3,11 +3,11 @@ app:
     show_settings: "Impossible d'afficher la fenêtre des paramètres : %{error}"
     focus_settings: "Impossible d'activer la fenêtre des paramètres : %{error}"
     open_settings: "Impossible d'ouvrir la fenêtre des paramètres : %{error}"
-    startup: "Erreur au démarrage de Biolaris : %{error}"
+    startup: "Erreur au démarrage de Buvexa : %{error}"
     unsupported_locale: "Langue non prise en charge : %{locale}"
     menu_update: "Impossible de mettre à jour le menu de l'application : %{error}"
   crash:
-    title: "Biolaris Media a cessé de fonctionner"
+    title: "Buvexa a cessé de fonctionner"
     message: "Une erreur inattendue s'est produite.\n\nDétails :\n%{details}"
   notification_title: "Opération terminée"
   notification_body: "Le fichier a été traité avec succès."
@@ -33,8 +33,8 @@ app:
     view: "Présentation"
     refresh: "Actualiser"
   window:
-    settings: "Biolaris Media — Paramètres"
-    runtime_licenses: "Biolaris Media — Licences d'exécution"
+    settings: "Buvexa — Paramètres"
+    runtime_licenses: "Buvexa — Licences d'exécution"
 
 paths:
   invalid_input: "Chemin d'entrée non valide : %{error}"

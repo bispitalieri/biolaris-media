@@ -33,7 +33,7 @@ describe('RuntimeLicensesScreen', () => {
 
   it('loads and displays runtime license entries', async () => {
     const entries = [
-      {name: 'Media tool', author: 'Biolaris', license: 'MIT'},
+      {name: 'Media tool', author: 'Buvexa', license: 'MIT'},
       {name: 'Dependency', author: 'Contributor', license: 'BSD-3-Clause', dependencyOf: 'Media tool'},
     ];
     vi.mocked(invoke).mockImplementation(async <T,>() => entries as T);

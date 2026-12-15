@@ -60,7 +60,7 @@ declare module 'i18next' {
 
 function getInitialLanguage(): string {
   try {
-    const saved = window.localStorage.getItem('biolaris-language');
+    const saved = window.localStorage.getItem('buvexa-language');
     if (saved && saved in languageNames) return saved;
   } catch {
     // English is the default when local storage is unavailable.
@@ -94,7 +94,7 @@ i18n.on('languageChanged', (language) => {
   document.documentElement.lang = language;
   syncBackendLocale(language);
   try {
-    window.localStorage.setItem('biolaris-language', language);
+    window.localStorage.setItem('buvexa-language', language);
   } catch {
     // The selected language still applies for the current session.
   }

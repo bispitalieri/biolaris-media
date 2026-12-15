@@ -362,7 +362,7 @@ pub(crate) async fn run_slideshow(
       input.clone()
     } else {
       if temporary_directory.is_none() {
-        let path = std::env::temp_dir().join(format!("biolaris-slideshow-{}", Uuid::new_v4()));
+        let path = std::env::temp_dir().join(format!("buvexa-slideshow-{}", Uuid::new_v4()));
         std::fs::create_dir(&path)
           .map_err(|error| format!("Creazione cartella temporanea non riuscita: {error}"))?;
         temporary_directory = Some(TemporaryDirectory(path));
@@ -443,7 +443,7 @@ pub(crate) async fn run_slideshow(
   let filter_graph = filters.join(";");
   let total_duration = slideshow_inputs.iter().map(|input| input.duration).sum::<f64>();
   let temporary_output =
-    TemporaryFile(output.with_file_name(format!(".biolaris-slideshow-{}.mp4", Uuid::new_v4())));
+    TemporaryFile(output.with_file_name(format!(".buvexa-slideshow-{}.mp4", Uuid::new_v4())));
   args.extend([
     "-filter_complex".into(),
     filter_graph,

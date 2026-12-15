@@ -5,11 +5,11 @@ import {useTranslation} from 'react-i18next';
 import {settingsCardClass, matchesSearch} from '../utils';
 
 const aboutResourceRows = [
-  {title: 'aboutRateTitle', description: 'aboutRateDescription', url: 'https://github.com/bispitalieri/biolaris-media', icon: faStar, tone: 'gold'},
-  {title: 'aboutRepositoryTitle', description: 'aboutRepositoryDescription', url: 'https://github.com/bispitalieri/biolaris-media', icon: faCode, tone: 'blue'},
-  {title: 'aboutReleasesTitle', description: 'aboutReleasesDescription', url: 'https://github.com/bispitalieri/biolaris-media/releases', icon: faDownload, tone: 'green'},
-  {title: 'aboutDocumentationTitle', description: 'aboutDocumentationDescription', url: 'https://github.com/bispitalieri/biolaris-media#readme', icon: faBookOpen, tone: 'purple'},
-  {title: 'aboutIssuesTitle', description: 'aboutIssuesDescription', url: 'https://github.com/bispitalieri/biolaris-media/issues', icon: faBug, tone: 'orange'},
+  {title: 'aboutRateTitle', description: 'aboutRateDescription', url: 'https://github.com/bispitalieri/buvexa', icon: faStar, tone: 'gold'},
+  {title: 'aboutRepositoryTitle', description: 'aboutRepositoryDescription', url: 'https://github.com/bispitalieri/buvexa', icon: faCode, tone: 'blue'},
+  {title: 'aboutReleasesTitle', description: 'aboutReleasesDescription', url: 'https://github.com/bispitalieri/buvexa/releases', icon: faDownload, tone: 'green'},
+  {title: 'aboutDocumentationTitle', description: 'aboutDocumentationDescription', url: 'https://github.com/bispitalieri/buvexa#readme', icon: faBookOpen, tone: 'purple'},
+  {title: 'aboutIssuesTitle', description: 'aboutIssuesDescription', url: 'https://github.com/bispitalieri/buvexa/issues', icon: faBug, tone: 'orange'},
   {title: 'aboutAuthorTitle', description: 'aboutAuthorDescription', url: 'https://github.com/bispitalieri', icon: faUser, tone: 'cyan'},
 ] as const;
 

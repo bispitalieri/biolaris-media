@@ -23,7 +23,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Versione di Biolaris Media
+      label: Versione di Buvexa
     validations:
       required: true
   - type: input

@@ -12,7 +12,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import {useTranslation} from 'react-i18next';
 
-const ONBOARDING_COMPLETE_KEY = 'biolaris-onboarding-complete';
+const ONBOARDING_COMPLETE_KEY = 'buvexa-onboarding-complete';
 
 export function isOnboardingComplete(): boolean {
   try {

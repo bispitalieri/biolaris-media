@@ -306,7 +306,7 @@ mod tests {
   #[test]
   fn runtime_alias_reuses_the_source_executable() -> Result<(), Box<dyn std::error::Error>> {
     let root =
-      std::env::temp_dir().join(format!("biolaris-runtime-alias-{}", uuid::Uuid::new_v4()));
+      std::env::temp_dir().join(format!("buvexa-runtime-alias-{}", uuid::Uuid::new_v4()));
     fs::create_dir_all(&root)?;
     let source = root.join("ffmpeg");
     let alias = root.join("cache").join("ffprobe");

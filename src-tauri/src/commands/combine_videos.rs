@@ -88,7 +88,7 @@ async fn run(app: &tauri::AppHandle, id: &str, inputs: &[PathBuf], infos: &[Vide
     "avi" => args.extend(["-c:v".into(), "ffv1".into(), "-level".into(), "3".into(), "-c:a".into(), "pcm_s16le".into()]),
     _ => args.extend(["-c:v".into(), "libx264".into(), "-preset".into(), "medium".into(), "-crf".into(), "0".into(), "-c:a".into(), "aac".into()]),
   }
-  let temporary = output.with_file_name(format!(".biolaris-combine-{}.{}", Uuid::new_v4(), format));
+  let temporary = output.with_file_name(format!(".buvexa-combine-{}.{}", Uuid::new_v4(), format));
   // passthrough keeps every frame timestamp; output is variable-frame-rate
   // when the sources use different frame rates instead of forcing 30 fps.
   args.extend(["-pix_fmt".into(), "yuv444p".into(), "-fps_mode".into(), "passthrough".into(), "-progress".into(), "pipe:1".into(), "-nostats".into(), temporary.to_string_lossy().into_owned()]);

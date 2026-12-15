@@ -81,6 +81,6 @@ fn show_crash_dialog(app: &AppHandle, message: &str) {
     if result.is_err() {
         // The app is likely in the process of terminating — the dialog couldn't be
         // shown.  Fall back to stderr logging.
-        eprintln!("Biolaris Media crashed:\n{}", message);
+        eprintln!("Buvexa crashed:\n{}", message);
     }
 }

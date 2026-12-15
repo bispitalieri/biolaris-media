@@ -1,17 +1,17 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "identifier": "io.github.bispitalieri.biolaris-media",
+  "identifier": "io.github.bispitalieri.buvexa",
   "bundle": {
     "targets": ["deb", "rpm", "appimage"],
     "category": "Utility",
-    "shortDescription": "Convert and organize media and PDF files locally.",
-    "longDescription": "A local desktop toolbox for converting and compressing media, working with images, and organizing PDF files.",
+    "shortDescription": "Everything. Locally. Media and PDF tools for your desktop.",
+    "longDescription": "Buvexa brings media conversion, compression, image tools, and PDF utilities to your desktop. Everything is processed locally.",
     "linux": {
       "deb": {
-        "desktopTemplate": "packages/linux/Biolaris-Media.desktop"
+        "desktopTemplate": "packages/linux/Buvexa.desktop"
       },
       "rpm": {
-        "desktopTemplate": "packages/linux/Biolaris-Media.desktop"
+        "desktopTemplate": "packages/linux/Buvexa.desktop"
       }
     }
   }

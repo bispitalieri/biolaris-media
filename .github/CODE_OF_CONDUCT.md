@@ -4,7 +4,7 @@
 
 ## Our commitment
 
-Everyone should feel welcome in the Biolaris Media community. Treat people with respect, whatever their age, body size, disability, ethnicity, gender identity or expression, experience, nationality, appearance, religion, or sexual orientation.
+Everyone should feel welcome in the Buvexa community. Treat people with respect, whatever their age, body size, disability, ethnicity, gender identity or expression, experience, nationality, appearance, religion, or sexual orientation.
 
 ## Expected behavior
 

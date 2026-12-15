@@ -63,7 +63,7 @@ async fn render_pages(
   last_page: u32,
   scale: u32,
 ) -> Result<Vec<PdfPagePreview>, String> {
-  let temporary = std::env::temp_dir().join(format!("biolaris-pdf-preview-{}", Uuid::new_v4()));
+  let temporary = std::env::temp_dir().join(format!("buvexa-pdf-preview-{}", Uuid::new_v4()));
   fs::create_dir(&temporary)
     .map_err(|error| format!("Impossibile creare la cartella delle anteprime: {error}"))?;
   let _cleanup = TemporaryDirectory(temporary.clone());
@@ -197,7 +197,7 @@ fn organized_output_candidate(input: &Path, suffix: u64) -> Result<PathBuf, Stri
 
 fn save_without_overwrite(document: &mut Document, input: &Path) -> Result<PathBuf, String> {
   let parent = input.parent().ok_or("Cartella PDF non valida")?;
-  let temporary = parent.join(format!(".biolaris-organized-{}.pdf", Uuid::new_v4()));
+  let temporary = parent.join(format!(".buvexa-organized-{}.pdf", Uuid::new_v4()));
   let cleanup = TemporaryFile(temporary.clone());
   let mut file = OpenOptions::new()
     .write(true)
@@ -371,7 +371,7 @@ mod tests {
 
   #[test]
   fn organizing_keeps_only_requested_pages_in_requested_order() {
-    let directory = std::env::temp_dir().join(format!("biolaris-pdf-test-{}", Uuid::new_v4()));
+    let directory = std::env::temp_dir().join(format!("buvexa-pdf-test-{}", Uuid::new_v4()));
     fs::create_dir(&directory).expect("temporary test directory should be created");
     let input = directory.join("report.pdf");
     test_pdf(4).save(&input).expect("input PDF should be saved");
@@ -399,7 +399,7 @@ mod tests {
 
   #[test]
   fn organizing_rejects_empty_duplicate_and_out_of_range_selections() {
-    let directory = std::env::temp_dir().join(format!("biolaris-pdf-test-{}", Uuid::new_v4()));
+    let directory = std::env::temp_dir().join(format!("buvexa-pdf-test-{}", Uuid::new_v4()));
     fs::create_dir(&directory).expect("temporary test directory should be created");
     let input = directory.join("report.pdf");
     test_pdf(2).save(&input).expect("input PDF should be saved");

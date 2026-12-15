@@ -149,7 +149,7 @@ describe('SettingsScreen', () => {
 
     fireEvent.change(search, {target: {value: 'informazioni'}});
     fireEvent.click(screen.getByRole('button', {name: /Repository GitHub/}));
-    expect(open).toHaveBeenCalledWith('https://github.com/bispitalieri/biolaris-media');
+    expect(open).toHaveBeenCalledWith('https://github.com/bispitalieri/buvexa');
   });
 
   it('places runtime licenses in the information section', () => {

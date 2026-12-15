@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Biolaris Media",
-  "identifier": "io.github.bispitalieri.biolaris-media",
+  "productName": "Buvexa",
+  "identifier": "io.github.bispitalieri.buvexa",
   "bundle": {
     "targets": ["app", "dmg"],
     "macOS": {

@@ -1,5 +1,5 @@
 {
-  "description": "Personaliza Biolaris Media según tus preferencias.",
+  "description": "Personaliza Buvexa según tus preferencias.",
   "categories": "Categorías de configuración",
   "searchPlaceholder": "Buscar en ajustes...",
   "noSearchResults": "Ningún ajuste coincide con la búsqueda.",
@@ -32,9 +32,9 @@
   "accentColorCustom": "Elegir un color de acento personalizado",
   "accentColorReset": "Restablecer",
   "launchAtStartup": "Iniciar al arrancar",
-  "launchAtStartupDescription": "Inicia Biolaris Media cuando inicies sesión en tu equipo.",
+  "launchAtStartupDescription": "Inicia Buvexa cuando inicies sesión en tu equipo.",
   "updates": "Actualizaciones de software",
-  "updatesDescription": "Busca actualizaciones firmadas de Biolaris Media en GitHub Releases.",
+  "updatesDescription": "Busca actualizaciones firmadas de Buvexa en GitHub Releases.",
   "checkUpdates": "Buscar actualizaciones",
   "checkingUpdates": "Buscando…",
   "automaticUpdates": "Buscar actualizaciones automáticamente",
@@ -95,8 +95,8 @@
   "aboutFilesDescription": "El renombrado automático está activado de forma predeterminada; si se desactiva, un nombre existente produce un error.",
   "aboutUpdatesTitle": "Las actualizaciones requieren versiones firmadas",
   "aboutUpdatesDescription": "El actualizador consulta GitHub Releases y está configurado para exigir versiones firmadas.",
-  "aboutServiceTitle": "Sin cuenta ni servicio alojado de Biolaris",
-  "aboutServiceDescription": "La app no requiere una cuenta ni un servicio alojado de Biolaris para procesar archivos.",
+  "aboutServiceTitle": "Sin cuenta ni servicio alojado de Buvexa",
+  "aboutServiceDescription": "La app no requiere una cuenta ni un servicio alojado de Buvexa para procesar archivos.",
   "aboutTechnicalTitle": "Limitaciones conocidas y notas técnicas",
   "aboutTechnicalDescription": "Comportamiento previsto y restricciones de las herramientas de procesamiento.",
   "aboutFormatsTitle": "La compatibilidad de formatos puede variar",
@@ -110,7 +110,7 @@
   "aboutOutputTitle": "La eliminación del fondo requiere una descarga inicial",
   "aboutOutputDescription": "El modelo BiRefNet Lite ocupa unos 183 MB; después se usa localmente y se ejecuta en la CPU.",
   "aboutLinkOpenError": "No se pudo abrir el enlace en el navegador predeterminado.",
-  "licenseNoticeCopyright": "Copyright © 2026 Colaboradores de Biolaris.",
+  "licenseNoticeCopyright": "Copyright © 2026 Colaboradores de Buvexa.",
   "licenseNoticeTerms": "Este programa se proporciona sin garantía y está licenciado bajo la GNU AGPL v3. Puedes redistribuirlo y modificarlo bajo esos términos.",
   "licenseNoticeLink": "Ver la licencia"
 }

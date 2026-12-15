@@ -1,5 +1,5 @@
 {
-  "description": "Customize Biolaris Media to fit your preferences.",
+  "description": "Customize Buvexa to fit your preferences.",
   "categories": "Settings categories",
   "searchPlaceholder": "Search settings...",
   "noSearchResults": "No settings match your search.",
@@ -32,9 +32,9 @@
   "accentColorCustom": "Choose a custom accent color",
   "accentColorReset": "Reset",
   "launchAtStartup": "Launch at startup",
-  "launchAtStartupDescription": "Start Biolaris Media when you sign in to your computer.",
+  "launchAtStartupDescription": "Start Buvexa when you sign in to your computer.",
   "updates": "Software updates",
-  "updatesDescription": "Check GitHub Releases for signed updates to Biolaris Media.",
+  "updatesDescription": "Check GitHub Releases for signed updates to Buvexa.",
   "checkUpdates": "Check for updates",
   "checkingUpdates": "Checking…",
   "automaticUpdates": "Check for updates automatically",
@@ -95,8 +95,8 @@
   "aboutFilesDescription": "Automatic output renaming is enabled by default; when disabled, an existing name causes an error instead.",
   "aboutUpdatesTitle": "Updates require signed versions",
   "aboutUpdatesDescription": "The updater checks GitHub Releases and is configured to require signed update versions.",
-  "aboutServiceTitle": "No Biolaris account or hosted service",
-  "aboutServiceDescription": "The app does not require an account or a hosted Biolaris processing service.",
+  "aboutServiceTitle": "No Buvexa account or hosted service",
+  "aboutServiceDescription": "The app does not require an account or a hosted Buvexa processing service.",
   "aboutTechnicalTitle": "Known limitations & Technical notes",
   "aboutTechnicalDescription": "Expected behavior and constraints of the processing tools.",
   "aboutFormatsTitle": "Format support varies",
@@ -110,7 +110,7 @@
   "aboutOutputTitle": "Background removal needs a first download",
   "aboutOutputDescription": "The BiRefNet Lite model download is about 183 MB; it is then used locally and runs on the CPU.",
   "aboutLinkOpenError": "Could not open this link in your default browser.",
-  "licenseNoticeCopyright": "Copyright © 2026 Biolaris contributors.",
+  "licenseNoticeCopyright": "Copyright © 2026 Buvexa contributors.",
   "licenseNoticeTerms": "This program is provided without warranty and is licensed under the GNU AGPL v3. You may redistribute and modify it under those terms.",
   "licenseNoticeLink": "View the license"
 }

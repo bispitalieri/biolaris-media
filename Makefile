@@ -19,7 +19,7 @@ VERSION ?=
 
 help:
 	@printf '%s\n' \
-		'Biolaris Media - available commands:' \
+		'Buvexa - available commands:' \
 		'  make dev                     Starts Vite' \
 		'  make build                   Type-checks and builds the frontend' \
 		'  make test                    Runs frontend tests' \

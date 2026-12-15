@@ -11,7 +11,7 @@ import {spawnSync} from "node:child_process";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const binariesDir = join(projectRoot, "src-tauri", "binaries");
-const runtimeRepository = "bispitalieri/biolaris-runtime";
+const runtimeRepository = process.env.BUVEXA_RUNTIME_REPOSITORY || "bispitalieri/buvexa-runtime";
 const runtimeReleaseTag = "runtime-latest";
 const maxDownloadBytes = 400 * 1024 * 1024;
 const requiredTools = ["ffmpeg", "ffprobe", "magick", "convert", "pdftoppm", "pdfunite", "yt-dlp"];
@@ -27,7 +27,7 @@ function parseArgs(args) {
   for (let index = 0; index < args.length; index += 1) {
     const arg = args[index];
     if (arg === "--help" || arg === "-h") {
-      console.log("Uso: node scripts/download-binaries.mjs [--target <rust-target-triple>] [--force]\nScarica l'ultima release stabile di biolaris-runtime per il sistema host; riutilizza i binari validi già presenti.\n--force  Scarica di nuovo la release più recente.");
+      console.log("Uso: node scripts/download-binaries.mjs [--target <rust-target-triple>] [--force]\nScarica l'ultima release stabile di buvexa-runtime per il sistema host; riutilizza i binari validi già presenti.\n--force  Scarica di nuovo la release più recente.");
       process.exit(0);
     }
     if (arg === "--force") {
@@ -79,7 +79,7 @@ async function hasValidRuntime(prefix, target) {
 }
 
 function githubHeaders(extra = {}) {
-  const headers = {Accept: "application/vnd.github+json", "User-Agent": "biolaris-binary-downloader", "X-GitHub-Api-Version": "2022-11-28", ...extra};
+  const headers = {Accept: "application/vnd.github+json", "User-Agent": "buvexa-binary-downloader", "X-GitHub-Api-Version": "2022-11-28", ...extra};
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
   if (token) headers.Authorization = "Bearer " + token;
   return headers;
@@ -130,10 +130,15 @@ async function installLatestRuntime(target, scratch) {
   const release = await (await fetchOk(apiUrl, githubHeaders())).json();
   if (release.draft) throw new Error("La release runtime-latest è una bozza e non è scaricabile pubblicamente.");
 
-  const archiveName = "biolaris-runtime-" + target + ".tar.gz";
-  const archive = release.assets?.find((asset) => asset.name === archiveName);
+  // Keep old runtime-latest assets usable until the first Buvexa runtime bundle is published.
+  const archiveNames = [
+    "buvexa-runtime-" + target + ".tar.gz",
+    "biolaris-runtime-" + target + ".tar.gz",
+  ];
+  const archive = release.assets?.find((asset) => archiveNames.includes(asset.name));
+  const archiveName = archive?.name ?? archiveNames[0];
   const checksum = release.assets?.find((asset) => asset.name === archiveName + ".sha256");
-  if (!archive || !checksum) throw new Error("La release " + release.tag_name + " non contiene gli asset runtime richiesti per " + target + ".");
+  if (!archive || !checksum) throw new Error("La release " + release.tag_name + " non contiene gli asset buvexa-runtime richiesti per " + target + ".");
 
   const checksumText = await (await fetchOk(checksum.browser_download_url, {Accept: "text/plain"})).text();
   const match = checksumText.trim().match(/^([a-f0-9]{64})(?:\s+\*?(.+))?$/i);
@@ -143,7 +148,7 @@ async function installLatestRuntime(target, scratch) {
   if (digest && digest !== expectedHash) throw new Error("Il digest GitHub non corrisponde al checksum di " + archiveName + ".");
 
   const archivePath = join(scratch, archiveName);
-  console.log("Scarico biolaris-runtime " + release.tag_name + " per " + target + "...");
+  console.log("Scarico buvexa-runtime " + release.tag_name + " per " + target + "...");
   await downloadFile(archive.browser_download_url, archivePath, expectedHash);
   const extracted = join(scratch, "runtime");
   await mkdir(extracted, {recursive: true});
