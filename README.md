@@ -1,8 +1,11 @@
 <div align="center">
   <img src="src-tauri/icons/icon.png" alt="Buvexa app icon" width="112">
   <h1>Buvexa</h1>
-  <p><strong>Everything. Locally.</strong></p>
-  <p>A local-first desktop toolbox for converting, compressing, and working with media files, images, and PDFs.</p>
+  <h3>All your media tools. One desktop app.</h3>
+  <p><strong>No cloud. No subscriptions. Open source.</strong></p>
+  <p>A cross-platform desktop toolbox for media conversion,
+compression, image processing and PDF utilities.</p>
+<p>Everything runs locally on your machine.</p>
   <p><a href="README.it.md">🇮🇹 Italiano</a> · <strong>🇬🇧 English</strong></p>
   <p>
     <a href="https://github.com/bispitalieri/buvexa/releases">
@@ -28,9 +31,6 @@
     </a>
     <a href="https://github.com/bispitalieri/buvexa/commits/main">
       <img alt="Last commit" src="https://img.shields.io/github/last-commit/bispitalieri/buvexa">
-    </a>
-    <a href="https://deps.rs/repo/github/bispitalieri/buvexa">
-      <img alt="Rust dependencies" src="https://deps.rs/repo/github/bispitalieri/buvexa/status.svg">
     </a>
   </p>
   <p>
