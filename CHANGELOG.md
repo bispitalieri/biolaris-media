@@ -1,8 +1,18 @@
+## [1.1.12] - 2026-12-17
+
+### 🚀 Features
+
+- *(images)* Add native SVG-to-ICO conversion
+
+### 📚 Documentation
+
+- *(readme)* Update header description and remove dependency badge
 ## [1.1.11] - 2026-12-17
 
 ### ⚙️ Miscellaneous Tasks
 
 - Rename Biolaris Media to Buvexa
+- Release v1.1.11
 ## [1.1.10] - 2026-12-13
 
 ### 🚀 Features
