@@ -35,7 +35,7 @@ export const MEDIA_FORMATS: Record<MediaCategory, OutputFormat[]> = {
 
 export const initialSettings: AppSettings = {
   general: {
-    language: 'en',
+    language: 'system',
     theme: 'system',
     accentColor: DEFAULT_ACCENT_COLOR,
     launchAtStartup: false,

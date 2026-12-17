@@ -126,7 +126,7 @@ jobs:
             target: x86_64-pc-windows-msvc
 
           - platform: macOS ARM64
-            os: macos-26
+            os: macos-15
             target: aarch64-apple-darwin
 
           - platform: macOS x64

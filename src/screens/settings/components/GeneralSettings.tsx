@@ -36,11 +36,12 @@ export function GeneralSettings({settings, searchQuery, autostartAvailable, auto
 
   return (
     <div className="space-y-4">
-      {matchesSearch(searchQuery, t('language'), t('languageDescription')) && <section className={settingsCardClass}>
+      {matchesSearch(searchQuery, t('language'), t('languageDescription'), t('languageSystem')) && <section className={settingsCardClass}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <CardHeading icon={faLanguage} title={t('language')} description={t('languageDescription')} color="text-blue-400" compact />
           <div className="w-full sm:w-48">
             <SelectControl value={settings.general.language} onChange={(event) => onLanguageChange(event.target.value)} aria-label={t('language')}>
+              <option value="system">{t('languageSystem')}</option>
               {languageOptions.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
             </SelectControl>
           </div>

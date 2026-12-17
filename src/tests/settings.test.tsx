@@ -42,6 +42,13 @@ describe('accent color settings', () => {
     expect(document.documentElement.style.getPropertyValue('--accent-text')).toBe('#111113');
   });
 
+  it('defaults to following the system language and retains legacy language selections', () => {
+    expect(loadAppSettings().general.language).toBe('system');
+
+    window.localStorage.setItem('buvexa-language', 'it');
+    expect(loadAppSettings().general.language).toBe('it');
+  });
+
   it('updates the theme immediately and provides a contrast-safe accent for light surfaces', () => {
     const settings = loadAppSettings();
     settings.general.theme = 'light';

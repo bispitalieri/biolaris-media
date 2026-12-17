@@ -21,6 +21,7 @@
   "shortcutsNote": "Le scorciatoie funzionano solo nell'app desktop (Tauri).",
   "generalDescription": "Lingua, aspetto e avvio dell'applicazione.",
   "languageDescription": "Lingua usata nell'interfaccia.",
+  "languageSystem": "Segui la lingua di sistema",
   "theme": "Tema",
   "themeDescription": "Scegli l'aspetto dell'applicazione.",
   "themeSystem": "Segui il sistema",

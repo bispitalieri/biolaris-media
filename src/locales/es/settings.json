@@ -21,6 +21,7 @@
   "shortcutsNote": "Shortcuts work only in the desktop app (Tauri).",
   "generalDescription": "Idioma, apariencia e inicio de la app.",
   "languageDescription": "Idioma utilizado en toda la interfaz.",
+  "languageSystem": "Seguir el idioma del sistema",
   "theme": "Tema",
   "themeDescription": "Elige la apariencia de la app.",
   "themeSystem": "Seguir el sistema",

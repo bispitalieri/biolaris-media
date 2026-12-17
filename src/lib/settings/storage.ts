@@ -31,11 +31,11 @@ export function loadAppSettings(): AppSettings {
   const general = isRecord(source.general) ? source.general : {};
   const media = isRecord(source.media) ? source.media : {};
   const mergeAudio = isRecord(source.mergeAudio) ? source.mergeAudio : {};
-  let legacyLanguage = 'en';
+  let legacyLanguage = 'system';
   try {
-    legacyLanguage = window.localStorage.getItem('buvexa-language') ?? 'en';
+    legacyLanguage = window.localStorage.getItem('buvexa-language') ?? 'system';
   } catch {
-    // Keep the built-in default when local storage is unavailable.
+    // Follow the system when local storage is unavailable.
   }
 
   const VALID_AUDIO_FORMATS: readonly MergeAudioFormat[] = [

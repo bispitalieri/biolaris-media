@@ -1,4 +1,4 @@
-import i18n from '../i18n';
+import {applyLanguagePreference} from '../i18n';
 import {DEFAULT_ACCENT_COLOR, isHexColor, type AppSettings, type ThemePreference} from './model';
 
 function getAccentColors(hexColor: string) {
@@ -52,7 +52,5 @@ export function applyAppSettings(settings: AppSettings) {
   root.style.setProperty('--accent-link', accent.link);
   root.style.setProperty('--accent-rgb', accent.rgb);
   root.style.setProperty('--accent-soft', `rgba(${accent.rgb}, 0.14)`);
-  if (i18n.resolvedLanguage !== settings.general.language) {
-    void i18n.changeLanguage(settings.general.language);
-  }
+  applyLanguagePreference(settings.general.language);
 }

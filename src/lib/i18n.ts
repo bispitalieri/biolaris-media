@@ -2,6 +2,7 @@
 import i18n from 'i18next';
 import {initReactI18next} from 'react-i18next';
 import {invoke, isTauri} from '@tauri-apps/api/core';
+import {locale as getSystemLocale} from '@tauri-apps/plugin-os';
 
 type LocaleValue = string | {[key: string]: LocaleValue};
 type LocaleFile = Record<string, LocaleValue>;
@@ -28,6 +29,38 @@ export const languageNames = Object.fromEntries(
     return typeof languageName === 'string' ? [[code, languageName] as const] : [];
   }),
 ) as Record<string, string>;
+
+export const SYSTEM_LANGUAGE = 'system';
+
+function isAvailableLanguage(language: string): boolean {
+  return Object.prototype.hasOwnProperty.call(languageNames, language);
+}
+
+export function resolveSystemLanguage(preferredLanguages: readonly string[] = getSystemLanguages()): string {
+  for (const locale of preferredLanguages) {
+    const language = resolveLocaleLanguage(locale);
+    if (language) return language;
+  }
+  return 'en';
+}
+
+function resolveLocaleLanguage(locale: string): string | undefined {
+  const language = locale.trim().replace('_', '-').split('-')[0]?.toLowerCase();
+  return language && isAvailableLanguage(language) ? language : undefined;
+}
+
+export function resolveSystemLanguageWithFallback(
+  systemLocale: string | null | undefined,
+  preferredLanguages: readonly string[] = getSystemLanguages(),
+): string {
+  const systemLanguage = systemLocale ? resolveLocaleLanguage(systemLocale) : undefined;
+  return systemLanguage ?? resolveSystemLanguage(preferredLanguages);
+}
+
+function getSystemLanguages(): readonly string[] {
+  if (typeof navigator === 'undefined') return [];
+  return navigator.languages.length > 0 ? navigator.languages : [navigator.language];
+}
 
 declare module 'i18next' {
   interface CustomTypeOptions {
@@ -58,14 +91,37 @@ declare module 'i18next' {
   }
 }
 
-function getInitialLanguage(): string {
+function getInitialLanguagePreference(): string {
+  try {
+    const savedSettings = window.localStorage.getItem('buvexa-settings');
+    if (savedSettings) {
+      const parsed: unknown = JSON.parse(savedSettings);
+      if (typeof parsed === 'object' && parsed !== null && 'general' in parsed) {
+        const general = parsed.general;
+        if (typeof general === 'object' && general !== null && 'language' in general) {
+          const language = general.language;
+          if (typeof language === 'string' && (language === SYSTEM_LANGUAGE || isAvailableLanguage(language))) {
+            return language;
+          }
+        }
+      }
+    }
+  } catch {
+    // Continue with the legacy preference when settings are unavailable.
+  }
   try {
     const saved = window.localStorage.getItem('buvexa-language');
-    if (saved && saved in languageNames) return saved;
+    if (saved && isAvailableLanguage(saved)) return saved;
   } catch {
-    // English is the default when local storage is unavailable.
+    // Follow the system when local storage is unavailable.
   }
-  return 'en';
+  return SYSTEM_LANGUAGE;
+}
+
+function resolveLanguagePreference(preference: string): string {
+  return preference === SYSTEM_LANGUAGE
+    ? resolveSystemLanguage()
+    : isAvailableLanguage(preference) ? preference : 'en';
 }
 
 function syncBackendLocale(language: string) {
@@ -76,7 +132,9 @@ function syncBackendLocale(language: string) {
 }
 
 i18n.use(initReactI18next);
-const initialLanguage = getInitialLanguage();
+let languagePreference = getInitialLanguagePreference();
+let systemLanguageRequest = 0;
+const initialLanguage = resolveLanguagePreference(languagePreference);
 document.documentElement.lang = initialLanguage;
 void i18n.init({
   resources,
@@ -88,16 +146,54 @@ void i18n.init({
 }).then(() => {
   document.documentElement.lang = i18n.resolvedLanguage ?? 'en';
   syncBackendLocale(i18n.resolvedLanguage ?? 'en');
+  void refreshSystemLanguage();
 });
 
 i18n.on('languageChanged', (language) => {
   document.documentElement.lang = language;
   syncBackendLocale(language);
-  try {
-    window.localStorage.setItem('buvexa-language', language);
-  } catch {
-    // The selected language still applies for the current session.
+  if (languagePreference !== SYSTEM_LANGUAGE) {
+    try {
+      window.localStorage.setItem('buvexa-language', language);
+    } catch {
+      // The selected language still applies for the current session.
+    }
   }
+});
+
+export function applyLanguagePreference(preference: string) {
+  languagePreference = preference === SYSTEM_LANGUAGE || isAvailableLanguage(preference)
+    ? preference
+    : SYSTEM_LANGUAGE;
+  const language = resolveLanguagePreference(languagePreference);
+  if (i18n.resolvedLanguage !== language) void i18n.changeLanguage(language);
+  if (languagePreference === SYSTEM_LANGUAGE) {
+    void refreshSystemLanguage();
+  } else {
+    systemLanguageRequest += 1;
+  }
+}
+
+async function refreshSystemLanguage() {
+  if (!isTauri() || languagePreference !== SYSTEM_LANGUAGE) return;
+
+  const request = ++systemLanguageRequest;
+  try {
+    const systemLocale = await getSystemLocale();
+    if (request !== systemLanguageRequest || languagePreference !== SYSTEM_LANGUAGE) return;
+
+    const language = resolveSystemLanguageWithFallback(systemLocale);
+    if (i18n.resolvedLanguage !== language) await i18n.changeLanguage(language);
+  } catch {
+    if (request !== systemLanguageRequest || languagePreference !== SYSTEM_LANGUAGE) return;
+
+    const language = resolveSystemLanguage();
+    if (i18n.resolvedLanguage !== language) await i18n.changeLanguage(language);
+  }
+}
+
+window.addEventListener('languagechange', () => {
+  if (languagePreference === SYSTEM_LANGUAGE) applyLanguagePreference(SYSTEM_LANGUAGE);
 });
 
 export default i18n;

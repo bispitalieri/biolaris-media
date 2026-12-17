@@ -88,6 +88,7 @@ const translations: Record<string, string> = {
   accentColorReset: 'Ripristina',
   language: 'Lingua',
   languageDescription: 'Lingua usata nell’interfaccia.',
+  languageSystem: 'Segui la lingua di sistema',
   defaultOutputFormat: 'Formato di output predefinito',
   defaultOutputFormatDescription: 'Formato iniziale per {{category}}',
   qualityByFormat: 'Qualità per formato',
@@ -110,6 +111,20 @@ vi.mock('react-i18next', async () => {
 });
 
 describe('SettingsScreen', () => {
+  it('lets the user follow the system language or choose an available language', () => {
+    updateSettingsMock.mockClear();
+    render(<SettingsScreen />);
+
+    const languageSelect = screen.getByRole('combobox', {name: 'Lingua'});
+    expect(languageSelect).toHaveValue('system');
+    expect(screen.getByRole('option', {name: 'Segui la lingua di sistema'})).toHaveValue('system');
+    expect(screen.getByRole('option', {name: 'Italiano'})).toHaveValue('it');
+
+    fireEvent.change(languageSelect, {target: {value: 'system'}});
+    const update = updateSettingsMock.mock.calls[updateSettingsMock.mock.calls.length - 1]?.[0];
+    expect(update?.(loadAppSettings()).general.language).toBe('system');
+  });
+
   it('updates the accent color from presets and the custom picker', () => {
     updateSettingsMock.mockClear();
     render(<SettingsScreen />);
