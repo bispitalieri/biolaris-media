@@ -68,6 +68,7 @@ images:
   png_save_failed: "Impossibile salvare il PNG: %{error}"
   no_converter: "Nessun convertitore immagine disponibile (magick/convert)"
   convert_failed: "Conversione ImageMagick non riuscita: %{diagnostics}"
+  svg_input_too_large: "Il file SVG supera il limite di 32 MiB"
 
 conversion:
   quality_invalid: "La qualità deve essere valida"
