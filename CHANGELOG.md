@@ -1,3 +1,8 @@
+## [1.1.13] - 2026-12-17
+
+### 🚀 Features
+
+- *(i18n)* Follow system language by default
 ## [1.1.12] - 2026-12-17
 
 ### 🚀 Features
@@ -7,6 +12,10 @@
 ### 📚 Documentation
 
 - *(readme)* Update header description and remove dependency badge
+
+### ⚙️ Miscellaneous Tasks
+
+- Release v1.1.12
 ## [1.1.11] - 2026-12-17
 
 ### ⚙️ Miscellaneous Tasks
