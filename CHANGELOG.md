@@ -1,3 +1,8 @@
+## [1.1.11] - 2026-12-17
+
+### ⚙️ Miscellaneous Tasks
+
+- Rename Biolaris Media to Buvexa
 ## [1.1.10] - 2026-12-13
 
 ### 🚀 Features
@@ -13,6 +18,10 @@
 - *(frontend)* Consolidate duplicated progress and file utilities
 - *(settings)* Simplify settings tab descriptions
 - *(frontend)* Split settings into modules and consolidate providers
+
+### ⚙️ Miscellaneous Tasks
+
+- Release v1.1.10
 ## [1.1.9] - 2026-12-11
 
 ### 🚀 Features
